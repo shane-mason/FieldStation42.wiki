@@ -1,0 +1,17 @@
+There are multiple ways to auto-start programs on the Raspberry Pi - in this tutorial we will focus on a single method using the desktop environment auto-start. We'll do this by creating an entry in the desktops autostart folder at `/etc/xdg/autostart/`
+
+Create the desktop file using nano editor (you can use any editor you like)
+
+`sudo nano /etc/xdg/autostart/fieldstation42.desktop`
+
+and add the following content to the new file:
+
+```
+[Desktop Entry]
+Name=FieldStation42
+Exec=/usr/bin/bash /path/to/repo/FieldStation42/fs42/hot_start.sh
+```
+
+where `/path/to/repo/` is a valid path to where you cloned the repository.
+
+To save the file, press `control-o` and then press enter. To exit nano, press `control-x`. 
