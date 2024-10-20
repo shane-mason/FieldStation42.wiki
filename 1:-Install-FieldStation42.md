@@ -6,6 +6,9 @@ FieldStation42 will run on any Linux install, including Raspberry Pi and Windows
 * Ensure Python 3 is installed and up-to-date - FieldStation42 is written in python and needs this to run at all
     * `sudo apt-get install python3`
 
+### Note on Raspberry Pi
+If you are using a Raspberry Pi, ensure you are using the latest version of Raspian desktop - a fresh install will work best.
+
 ## Step 1: Clone the Repo
 Clone the repo from github using the standard git command:
 
