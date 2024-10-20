@@ -12,6 +12,6 @@ Name=FieldStation42
 Exec=/usr/bin/bash /path/to/repo/FieldStation42/fs42/hot_start.sh
 ```
 
-where `/path/to/repo/` is a valid path to where you cloned the repository.
+where `/path/to/repo/` is a valid path to where you cloned the repository. `hot_start.sh` expects that the repository is cloned into `/home/username/FieldStation42` - if this is not where your repo lives, you will need to edit `hot_start.sh` to point to your location.
 
 To save the file, press `control-o` and then press enter. To exit nano, press `control-x`. 
