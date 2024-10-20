@@ -42,6 +42,7 @@ As you add more channels, they will each have their own sub-folders with their o
         * primetime
         * music
 
+## Additional Information
 
 ### Sub-Folders in content directories
 When content directories contain sub-folders, they will be scanned for mp4 media and added to the tags content. Movie files in these directories will be treated like content from the main directory. This feature is useful for mixing in seasonal or holiday content as well as for combining content from multiple sources.
