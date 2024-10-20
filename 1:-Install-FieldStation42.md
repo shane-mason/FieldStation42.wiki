@@ -27,7 +27,7 @@ This is the working folder for your installation - all commands should be run fr
 ## Step 2: Run the install script
 From the `FieldStation42` folder, run the following command:
 
-`./install.sh`
+`bash install.sh`
 
 This will install python dependencies and create runtime and catalog folders, so that now the folder will look like:
 
