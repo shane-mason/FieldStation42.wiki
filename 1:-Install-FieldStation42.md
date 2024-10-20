@@ -12,6 +12,10 @@ If you are using a Raspberry Pi, ensure you are using the latest version of Rasp
 ## Step 1: Clone the Repo
 Clone the repo from github using the standard git command:
 
+`git clone https://github.com/shane-mason/FieldStation42`
+ 
+or, if you have github client installed:
+
 `gh repo clone shane-mason/FieldStation42`
 
 This will create a folder named `FieldStation42` with the following files inside:
