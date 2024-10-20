@@ -8,6 +8,8 @@ To build the schedule, run:
 
 This process will load each stations catalog and uses the schedule configuration to build a series of .json files in the station's configured `runtime_dir` of the form `day_hour.json` - for example: saturday_10.json would be the schedule for saturday at 10:00 am. These json files are essentially playlists that relate directly to the `saturday`->`10`; a random video with a low play count from the directory specified by the tag will be picked as the base video. If it is less than 30 minutes long, a second video will be selected from the same directory to round out the hour. Commercials and station bumps cut into playlist to build out to the full hour timeslot. Several different scheduling strategies are used to cut-in commercials and bumps, depending on the amount of time needed to fill. Selected shows have their playcounts incremented so they are less likely to be selected next.
 
+Important Note: This step will be incorporated with the player and not required to run individually soon. When that happens, if there is no schedule or the schedule is out of date, the player will generate a new schedule before playing.
+
 ## Example Schedule
 The following shows an example start for an hourly scheduling block. The base video here is `some_cartoon_V1-003.mp4` and it will play for 440 seconds before 3 commercials will come on. Then, `some_cartoon_V1-003.mp4` will be started where it left off and play for 440 seconds, before another commercial break will start.
 
