@@ -57,4 +57,10 @@ In many cases, it wont make sense to put content directly in the catalog folder 
 
 `ln -s /path/to/the/content/channel1 catalog/channel1`
 
-Another approach is to specify the path in the station configuration - but remember that the program assumes all paths are relative to the top-level of the repo.
+Another approach is to specify the path in the station configuration - but remember that the program assumes all paths are relative to the top-level of the repo checkouu.
+
+### Adding New Content
+
+The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` with th `--rebuild_catalog` option specified. This will cause the program to ignore the catalog file on disk and construct a new catalog.
+
+`python3 station_42.py --rebuild_catalog`
