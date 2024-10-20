@@ -24,6 +24,10 @@ This will create a folder named `FieldStation42` with the following files inside
 
 This is the working folder for your installation - all commands should be run from inside this folder and all file paths in station configuration files are relative from this location.
 
+FieldStation42 is growing fast, so there will be new features added frequently. To keep up with latest updates, make a backup of your working folder and pull changes from the repository. To pull changes, go to the top level of the repository and issue:
+
+`git pull`
+
 ## Step 2: Run the install script
 From the `FieldStation42` folder, run the following command:
 
