@@ -1,6 +1,8 @@
 This is where we bring it all together.
 
-Each channel is a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory.
+Each channel is a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in alphabetical order.
+
+## Channel Configuration Section
 
 Here is the beginning of an example configuration for Channel1 that we made content for in the last section
 
@@ -33,7 +35,7 @@ Here is the beginning of an example configuration for Channel1 that we made cont
 
 Note on tags listed in `two_hour` slots - these videos can be any length under 2 hours. The shorter they are, the more commercials and bumps that will be added to pad.
 
-#### Schedule Configuration
+## Schedule Configuration Section
 Schedules are configured in the `'monday'` through ``sunday'` elements of station_conf and have the following structure:
 
 ```
