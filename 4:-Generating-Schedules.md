@@ -1,4 +1,4 @@
-Station schedules span Monday-Sunday and are stored in the station's configured `runtime_dir`. To generate a new schedule for the current week, change to the top level of the report and activate the python virtual environment with:
+Channels need schedules to run - station schedules span Monday-Sunday and are stored in the station's configured `runtime_dir`. To generate a new schedule for the current week, change to the top level of the report and activate the python virtual environment with:
 
 `source env/bin/activate`
 
