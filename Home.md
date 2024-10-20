@@ -1,5 +1,6 @@
 Welcome to the FieldStation42 wiki!
 
+# Install & Configure
 FieldStation42 is an alpha-software product - which means that it is just at the beginning of development as a working prototype. As such, the install and setup process requires multiple steps and some amount of technical know-how. The following pages are designed to get you going on this journey but are not complete nor comprehensive yet. We rely on people like you to give us feedback when something needs better documentation. Use the [Issues](https://github.com/shane-mason/FieldStation42/issues) tab above to file a ticket if you get stuck or find incorrect or incomplete documentation.
 
 * [1: Install FieldStation42](https://github.com/shane-mason/FieldStation42/wiki/1:-Install-FieldStation42)
@@ -7,3 +8,7 @@ FieldStation42 is an alpha-software product - which means that it is just at the
 * [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
 * [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
 * [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
+
+# Advanced Topics
+
+* [5: Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
