@@ -50,3 +50,7 @@ The following shows an example start for an hourly scheduling block. The base vi
 *NOTE:* The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` with th `--rebuild_catalog` option specified. This will cause the program to ignore the catalog file on disk and construct a new catalog.
 
 `python3 station_42.py --rebuild_catalog`
+
+## Next Steps
+
+* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
