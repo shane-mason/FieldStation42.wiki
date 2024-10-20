@@ -70,3 +70,20 @@ Schedules are configured in the `'monday'` through ``sunday'` elements of statio
     },
 ```
 In generalized terms, we use a scheme where the hours number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag`
+
+## Additional Details
+
+### About station runtime directories
+This is where each stations schedule will be stored and read from. You will need to create these directories if they do not exist.
+
+### About Station Catalogs
+Station catalogs are a binary representation of the video files stored in the stations content directories. When weekly schedules are being created, if a stations does not have a catalog.bin file, one will be created by recursively searching the stations configured `content_dir` for mp4 files. Each video file is inspected for length and other metadata and stored by indexed tags (directory names) in the station's configured `catalog_path`.
+
+*NOTE:* If you update your content, you will need to rebuild the catalog using `station_42.py` with the `--rebuild_catalog` option specified.
+
+### About Sign Off events
+A signoff event is specified by assigning a time slot to `{'event' : 'signoff'}` and will cause the video file specified by `sign_off_video` to be played once at the top of the hour. If `off_air_video` is specified, then the remainder of the hour will be filled by looping `off_air_video`.
+
+### About Off Air time
+If a time slot is not specified, it will be considered as off-air for schedule creation. If `off_air_video` is specified, then the slot will be filled by looping `off_air_video`.
+
