@@ -28,4 +28,10 @@ This will install python dependencies and create runtime and catalog folders, so
 
 The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules.
 
+## Next Steps:
+Now that you have the system installed, the next steps will be to:
 
+* Add station content to the catalog folder
+* Configure stations
+* Generate a schedule
+* Run the player & watch TV
