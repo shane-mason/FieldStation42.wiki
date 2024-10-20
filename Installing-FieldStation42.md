@@ -1,9 +1,9 @@
 ## Step 0: Install Linux
 FieldStation42 will run on any Linux install, including Raspberry Pi and Windows Linux Subsystem. Update your system to the latest version and:
 
-* Ensure MPV is installed and operational
+* Ensure MPV is installed and operational - FieldStation42 uses MPV for movie playback
     * `sudo apt-get install mpv`
-* Ensure Python 3 is installed and up-to-date
+* Ensure Python 3 is installed and up-to-date - FieldStation42 is written in python and needs this to run at all
     * `sudo apt-get install python3`
 
 ## Step 1: Clone the Repo
