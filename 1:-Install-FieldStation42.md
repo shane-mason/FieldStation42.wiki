@@ -34,7 +34,7 @@ The newly created catalog folder can be used to store channel content and the ru
 ## Next Steps:
 Now that you have the system installed, the next steps will be to:
 
-* Add station content to the catalog folder
-* Configure stations
-* Generate a schedule
-* Run the player & watch TV
+* [2: Add station content](https://github.com/shane-mason/FieldStation42/wiki/2:-Add-Station-Content)
+* [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
+* [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
