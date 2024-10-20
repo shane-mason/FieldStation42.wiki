@@ -87,3 +87,5 @@ A signoff event is specified by assigning a time slot to `{'event' : 'signoff'}`
 ### About Off Air time
 If a time slot is not specified, it will be considered as off-air for schedule creation. If `off_air_video` is specified, then the slot will be filled by looping `off_air_video`.
 
+* [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
