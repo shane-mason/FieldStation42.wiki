@@ -15,3 +15,33 @@ FieldStation42 uses a directory (folder) structure to tag content per station an
         * sports
 
 FieldStation42 attempts to be as flexible as possible and doesn't force any particular folder names - the names of your folders are completely up to you. Channel configuration will use the folder names as 'tags' to schedule based on the channel configuration.
+
+As you add more channels, they will each have their own sub-folders with their own content.
+
+* catalog
+    * channel1
+        * bumps
+        * cartoon
+        * commercials
+        * daytime
+        * late
+        * morning
+        * primetime
+        * sports
+    * channel2
+        * bumps
+        * cartoon
+        * commercials
+        * daytime
+        * late
+        * documentary
+        * primetime
+        * music
+
+
+### What if my content is on a different disk?
+In many cases, it wont make sense to put content directly in the catalog folder due to disk space issues. In these cases, one approach is to use symbolic links to make it look like the content is in that directory:
+
+`ln -s /path/to/the/content/channel1 catalog/channel1`
+
+Another approach is to specify the path in the station configuration - but remember that the program assumes all paths are relative to the top-level of the repo.
