@@ -1,3 +1,10 @@
+## Step 0: Install Linux
+FieldStation42 will run on any Linux install, including Raspberry Pi and Windows Linux Subsystem. Update your system to the latest version and:
+
+* Ensure MPV is installed and operational
+    * `sudo apt-get install mpv`
+* Ensure Python 3 is installed and up-to-date
+    * `sudo apt-get install python3`
 
 ## Step 1: Clone the Repo
 Clone the repo from github using the standard git command:
