@@ -64,3 +64,8 @@ Another approach is to specify the path in the station configuration - but remem
 The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` with th `--rebuild_catalog` option specified. This will cause the program to ignore the catalog file on disk and construct a new catalog.
 
 `python3 station_42.py --rebuild_catalog`
+
+## Next Steps
+* [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
+* [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
