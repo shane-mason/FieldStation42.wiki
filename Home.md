@@ -6,4 +6,4 @@ We are revamping our documentation:
 * [2: Add station content](https://github.com/shane-mason/FieldStation42/wiki/2:-Add-Station-Content)
 * [3: Configuring channels](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
 * [4: Generating schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
-* [5: Watching TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watching-TV)
+* [5: Watching TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
