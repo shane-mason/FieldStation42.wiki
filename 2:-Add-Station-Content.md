@@ -54,7 +54,8 @@ The program expects content to have an mp4 extension, though this could easily b
 FieldStation42 uses one-hour show blocks by default - which can be made up of:
 * One show that is over 30 minutes but under 60 minutes
 * Two shows that are under 30 minutes each
-The scheduler will pad the episodes with commercials to a 60 minute duration.
+
+The scheduler will pad time by cutting commercials into the episodes so they hit the 60 minute duration.
 
 Clip shows are another one hour block type. Instead of being made by cutting commercials into a main episode, they are made by stitching short clips together with commercials in between. These are useful for situations where you don't want a commercial cut into the middle of a segment (like in a music video or sketch comedy) or when you don't have full episodes but still want parts of the show to play. Clip shows should be in their own folders.
 
