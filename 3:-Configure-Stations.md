@@ -32,7 +32,7 @@ Here is the beginning of an example configuration for Channel1 that we made cont
     'off_air_video': "catalog/off_air_pattern.mp4",
 ...
 ```
-Let's take a close look at these configuration options:
+Let's take a closer look at these configuration options:
 
 * `network_name`: The display name for the station and can be any valid text string.
 * `catalog_path`: FieldStation42 generated this file after it inspecting videos stored in the content folders - it is a binary file that stored metadata about each video and is used to generate schedules. Each station should have a uniquely named catalog_path.
