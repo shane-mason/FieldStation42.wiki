@@ -32,6 +32,18 @@ Here is the beginning of an example configuration for Channel1 that we made cont
     'off_air_video': "catalog/off_air_pattern.mp4",
 ...
 ```
+Let's take a close look at these configuration options:
+`network_name`: The display name for the station and can be any valid text string.
+`catalog_path`: FieldStation42 generated this file after it inspecting videos stored in the content folders - it is a binary file that stored metadata about each video and is used to generate schedules. Each station should have a uniquely named catalog_path.
+`content_dir`: The top level folder for your stations content. See the section on content for more information on how these folders should be laid out.
+`runtime_dir`: Path to the folder that will be used to store the weekly schedule for the station. Its a good practice to leave this inside a folder like `runtime/channel_name` unless you have a good reason to do something different. If the folder doesn't exist, FieldStation42 will attempt to create it.
+`schedule_path`: Path to the binary representation of the schedule. This is used by the user interface (UX) to view station schedules. Its a good practice to name this `runtime/channel_name_schedule.bin` unless you have a good reason.
+`commercial_dir`: Path to the folder that holds commercials for the station. This folder should be a sub-folder of `content_dir`. This folder should contain a mix of content with duration between 15 to 90 seconds each.
+`bump_dir`: Path to the folder that hold station promos and bumps for the station. This folder should be a sub-folder of `content_dir` and should contain a mix of content with duration between 2 and 90 seconds to enable schedules that fit to the time slots.
+`clip_shows`: A list of folders inside `content_dir` that should be treated as a clip show. Clip shows are different from regular shows in that instead of being made of full episodes that get commercials cut into them, they are made up of shorter clips that will be put together with commercials between them. You should want this when its important that commercials don't get put into the middle of a segment - like a music video or sketch comedy.
+`two_hour`: A list of folders inside `content_dir` that contain feature length content (like movies) that are up to two hours in length. Content in these directories will be padded to a two hour block rather than the normal 1 hour.
+`sign_off_video`: A video that will be played once for the channel if a sign-off event is specified. This might be the national anthem, a station promo or whatever works for you. It should be under 1 hour in length. The remainder of the hour that has the sign off event will be filled with the `off_air_video`.
+`off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 
 Note on tags listed in `two_hour` slots - these videos can be any length under 2 hours. The shorter they are, the more commercials and bumps that will be added to pad.
 
