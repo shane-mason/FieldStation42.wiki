@@ -10,6 +10,8 @@ Here is the beginning of an example configuration for Channel1 that we made cont
 {station_conf : {
     # basic human readable name for the channel
     'network_name' : "Channel1",
+    # the number of the channel - used for ordering stations
+    "channel_number": 1,
     # path to the catalog binary file to be stored
     'catalog_path' : "catalog/channel1_catalog.bin",
     # root directory for content for this station
@@ -35,6 +37,7 @@ Here is the beginning of an example configuration for Channel1 that we made cont
 Let's take a closer look at these configuration options:
 
 * `network_name`: The display name for the station and can be any valid text string.
+* `channel_number`: The number of the channel on the dial - this is used for ordering channels when switching channels.
 * `catalog_path`: FieldStation42 generated this file after it inspecting videos stored in the content folders - it is a binary file that stored metadata about each video and is used to generate schedules. Each station should have a uniquely named catalog_path.
 * `content_dir`: The top level folder for your stations content. See the section on content for more information on how these folders should be laid out.
 * `runtime_dir`: Path to the folder that will be used to store the weekly schedule for the station. Its a good practice to leave this inside a folder like `runtime/channel_name` unless you have a good reason to do something different. If the folder doesn't exist, FieldStation42 will attempt to create it.
