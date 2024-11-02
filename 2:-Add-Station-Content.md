@@ -49,7 +49,13 @@ As you add more channels, they will each have their own sub-folders with their o
 When content directories contain sub-folders, they will be scanned for mp4 media and added to the tags content. Movie files in these directories will be treated like content from the main directory. This feature is useful for mixing in seasonal or holiday content as well as for combining content from multiple sources.
 
 ### Content format and duration
-The program expects content to have an mp4 extension, though this could easily be extended if there are use cases.
+The program expects content in the following formats:
+* mp4 
+* mpg 
+* mpeg 
+* avi 
+* mov
+* mkv
 
 FieldStation42 uses one-hour show blocks by default - which can be made up of:
 * One show that is over 30 minutes but under 60 minutes
