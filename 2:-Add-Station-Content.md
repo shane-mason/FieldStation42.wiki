@@ -43,10 +43,10 @@ As you add more channels, they will each have their own sub-folders with their o
         * primetime
         * music
 
-## Additional Information
+## Sub-Folders
 
 ### Sub-Folders in content directories
-When content directories contain sub-folders, they will be scanned for mp4 media and added to the tags content. Movie files in these directories will be treated like content from the main directory. This feature is useful for mixing in seasonal or holiday content as well as for combining content from multiple sources.
+When content directories contain sub-folders, they will be scanned for media and added to the tag's content. Movie files in these directories will be treated like content from the main directory. This feature is useful for mixing in seasonal or holiday content as well as for combining content from multiple sources.
 
 ### Sub-Folders as content hints
 Subfolders, when specially named, can be used to restrict content to certain times.
@@ -62,7 +62,7 @@ Content in sub-folders with a date range and works across year boundary. Some ex
 * Sub-folder with name `December 1 - December 25` would only be played between the first day of December through the 25th day of December.
 * Sub-folder with name `November 15 - April 10` would only be played between November 15 through April 19th.
 
-### Content format and duration
+## Content format and durations
 The program expects content in the following formats:
 * mp4 
 * mpg 
