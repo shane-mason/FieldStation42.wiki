@@ -81,12 +81,15 @@ Clip shows are another one hour block type. Instead of being made by cutting com
 
 Feature length blocks of up to 2 hours are supported in folders listed in the `two_hour` configuration for each station. Do not mix one hour block content in folders with content over one hour. 
 
+## Commercials & Bumps
+To pad shows correctly so they start and end on the hour and half-hour, FieldStation42 works best if you have a variety of commercials and bumps. Commercials are typically 15 to 60 seconds. Bumps are things like station identifications and can range anywhere from a second to a minute. The scheduler will try hard to pad video playtime to be accurate on time boundaries, but without a variety of content in the commercial and bump folders, there may be short gaps at the hour boundary during playback. 
+
 ### What if my content is on a different disk?
 In many cases, it wont make sense to put content directly in the catalog folder due to disk space issues. In these cases, one approach is to use symbolic links to make it look like the content is in that directory:
 
 `ln -s /path/to/the/content/channel1 catalog/channel1`
 
-Another approach is to specify the path in the station configuration - but remember that the program assumes all paths are relative to the top-level of the repo checkouu.
+Another approach is to specify the path in the station configuration - but remember that the program assumes all paths are relative to the top-level of the repo checkout.
 
 ### Adding New Content
 
