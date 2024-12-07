@@ -12,4 +12,4 @@ FieldStation42 is an alpha-software product - which means that it is just at the
 # Advanced Topics
 
 * [Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
-* [Experimental: Guide Channel ](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel)
+* [Experimental: Scrolling Guide Channel ](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel)
