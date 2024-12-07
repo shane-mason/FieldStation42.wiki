@@ -3,7 +3,7 @@ Note: The guide channel is highly experimental and is currently only included in
 If you have already installed FieldStation42, you will need to update dependencies:
 
 `env/bin/pip3 install PySide6`
-
+`sudo apt-get install libwebp-dev`
 
 Copy `guide.json` from `confs/examples/` into `confs` 
 
