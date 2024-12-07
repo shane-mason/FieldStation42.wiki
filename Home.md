@@ -5,10 +5,11 @@ FieldStation42 is an alpha-software product - which means that it is just at the
 
 * [1: Install FieldStation42](https://github.com/shane-mason/FieldStation42/wiki/1:-Install-FieldStation42)
 * [2: Add station content](https://github.com/shane-mason/FieldStation42/wiki/2:-Add-Station-Content)
-* [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
+* [3: Configure stations - General ](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
 * [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
 * [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
 
 # Advanced Topics
 
-* [5: Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
+* [Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
+* [Experimental: Guide Channel ](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel)
