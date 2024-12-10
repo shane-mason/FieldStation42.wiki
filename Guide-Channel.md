@@ -12,24 +12,49 @@ Copy `guide.json` from `confs/examples/` into `confs`
 
 `cp confs/examples/guide.json confs/`
 
+The example configuration provides the minimum configuration to enable the guide channel with the default view.
+
 ```
 {"station_conf" : {
     "network_name" : "Guide",
     "network_type" : "guide",
     "channel_number": 3,
     "runtime_dir" : "runtime/guide",
-    "content_dir" : "catalog/indie42_catalog/commercial/December",
-    "messages" : [
-        "<b>FieldStation42</b><br>Now with Cable Mode.",
-        "<b>Cheers!</b><br>From all of us to you.",
-        "<b>Cable Mode</b><br>from FieldStation42"
-    ],
-    "center_messages" : true,
-    "template" : "90s.html",
-    "full_screen" : false,
-    "window_height": 480,
-    "window_width": 720,
-    "window_x": 0,
-    "window_y": 0
+    "content_dir" : "catalog/indie42_catalog/commercial/December"
 }}
 ```
+
+The default parameters can be overridden - the following parameters are available:
+
+```
+    "width" : w
+    "height": h
+
+    "top_bg" : "blue3"
+    "bottom_bg" : "blue4"
+
+    "pad" : 10
+
+    "messages" : ["Hello FieldStation42\nGuide preview", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."]
+    "message_rotation_rate" : 10
+    "message_fg" : "white"
+    "message_font_family" : "Arial" 
+    "message_font_size" : 25
+
+    "network_font_family" : "Arial"
+    "network_font_size" : 12
+
+    "schedule_font_family" : "Arial"
+    "schedule_font_size" : 12
+    "schedule_highlight_fg" : "yellow"
+    "schedule_fg" : "white"
+
+    "schedule_border_width" : 4
+    "schedule_border_relief" : "raised"
+
+    "footer_messages" : ["You are watching FieldStation42", "Now with cable mode."]
+    "footer_height" : 50
+
+    "schedule_row_count" : 3
+```
+
