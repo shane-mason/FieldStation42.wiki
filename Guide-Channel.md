@@ -24,36 +24,36 @@ The example configuration provides the minimum configuration to enable the guide
 }}
 ```
 
-The default parameters can be overridden - the following parameters are available:
+The default parameters can be overridden - the following parameters (shown with their default values) are available:
 
 ```
-    "width" : w
-    "height": h
+    "width" : 720,
+    "height": 480,
 
-    "top_bg" : "blue3"
-    "bottom_bg" : "blue4"
+    "top_bg" : "blue3",
+    "bottom_bg" : "blue4",
 
-    "pad" : 10
+    "pad" : 10,
 
-    "messages" : ["Hello FieldStation42\nGuide preview", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."]
-    "message_rotation_rate" : 10
-    "message_fg" : "white"
-    "message_font_family" : "Arial" 
-    "message_font_size" : 25
+    "messages" : ["Hello FieldStation42\nGuide preview", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
+    "message_rotation_rate" : 10,
+    "message_fg" : "white",
+    "message_font_family" : "Arial", 
+    "message_font_size" : 25,
 
-    "network_font_family" : "Arial"
-    "network_font_size" : 12
+    "network_font_family" : "Arial",
+    "network_font_size" : 12,
 
-    "schedule_font_family" : "Arial"
-    "schedule_font_size" : 12
-    "schedule_highlight_fg" : "yellow"
-    "schedule_fg" : "white"
+    "schedule_font_family" : "Arial",
+    "schedule_font_size" : 12,
+    "schedule_highlight_fg" : "yellow",
+    "schedule_fg" : "white",
 
-    "schedule_border_width" : 4
-    "schedule_border_relief" : "raised"
+    "schedule_border_width" : 4,
+    "schedule_border_relief" : "raised",
 
-    "footer_messages" : ["You are watching FieldStation42", "Now with cable mode."]
-    "footer_height" : 50
+    "footer_messages" : ["You are watching FieldStation42", "Now with cable mode."],
+    "footer_height" : 50,
 
     "schedule_row_count" : 3
 ```
