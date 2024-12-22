@@ -16,7 +16,7 @@ The example configuration provides the minimum configuration to enable the guide
 }}
 ```
 
-The default parameters can be overridden. To override a parameter, just put it into the configuration file with the new value. The following parameters (shown with their default values) are available:
+The guide channel's appearance is controlled through a set of parameters. The default parameters can be overridden. To override a parameter, just put it into the configuration file with the new value. The following parameters (shown with their default values) are available:
 
 ```
     "width" : 720,
