@@ -20,7 +20,7 @@ or, if you have github client installed:
 
 This will create a folder named `FieldStation42` with the following files inside:
 
-`LICENSE  README.md  confs  docs field_player.py  fs42/  install.sh  station_42.py  ux.py`
+`confs field_player.py install.sh README.md test docs fs42 LICENSE station_42.py  ux.py`
 
 This is the working folder for your installation - all commands should be run from inside this folder and all file paths in station configuration files are relative from this location.
 
