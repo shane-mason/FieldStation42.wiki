@@ -13,7 +13,7 @@ FieldStation42 uses a directory (folder) structure to tag content per station an
 ![folders1](https://github.com/user-attachments/assets/887ac22c-9ea7-4b7d-9c17-cebd7f6e39bd)
 
 
-FieldStation42 attempts to be as flexible as possible and doesn't force any particular folder names - the names of your folders are completely up to you. Channel configuration will use the folder names as 'tags' to schedule based on the channel configuration.
+FieldStation42 attempts to be as flexible as possible and doesn't force any particular folder names - the names of your folders are completely up to you. Channel configuration will use the folder names as 'tags' to schedule based on the channel configuration. From the example above, station2 may have different tags than station1.
 
 ![folders2](https://github.com/user-attachments/assets/6c98cbe3-b9ea-442a-9592-9615326c7f91)
 
