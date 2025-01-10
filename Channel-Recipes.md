@@ -2,7 +2,7 @@ As FieldStation42 has grown and expanded, it has become very powerful and flexib
 
 ## Recipe 1: Traditional network television
 
-In this example, we want to create a station that works like traditional television networks. These types of stations have the following charactaristics:
+In this example, we want to create a channel that works like traditional television networks. These types of stations have the following charactaristics:
 
 * Schedules are rather rigid, almost always ending in 30 minute increments
 * Shows have commercials and bumps interspersed through and between shows 
