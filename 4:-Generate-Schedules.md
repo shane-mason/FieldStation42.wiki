@@ -8,32 +8,24 @@ Liquid Scheduler allows full controls over scheduler increments by introducing t
 ### Generating A Schedule
 The main tool for interacting with schedules is `station_42.py` -
 
+Print the start and end times for schedules for each station with the `-s` or `--schedule` option
 ```
-wrongdog@liquid:~/FieldStation42$ python3 station_42.py --help
-usage: station_42.py [-h] [-c] [-l LOGFILE] [-p PRINTCAT] [-r] [-w] [-m] [-d] [-s] [-t] [-u PRINT_SCHEDULE] [-x] [-v]
+python3 station_42.py -s
+```
 
-FieldStation42 Catalog and Liquid-Schedule Generation
+Add one day to the schedule with the `-d` or `--day` options
+```
+python3 station_42 -d
+```
 
-options:
-  -h, --help            show this help message and exit
-  -c, --check_catalogs  Check catalogs, print report and exit.
-  -l LOGFILE, --logfile LOGFILE
-                        Set logging to use output file - will append each run
-  -p PRINTCAT, --printcat PRINTCAT
-                        Print the catalog for the specified network name and exit
-  -r, --rebuild_catalog
-                        Rebuild catalogs and schedules
-  -w, --add_week        Add one week to all schedules
-  -m, --add_month       Add one month to all schedules
-  -d, --add_day         Add one day to all schedules
-  -s, --schedule        Initialize and align schedules across all stations.
-  -t, --schedule_summary
-                        Summarize schedules across all stations
-  -u PRINT_SCHEDULE, --print_schedule PRINT_SCHEDULE
-                        Print network schedule for current day (for debugging)
-  -x, --delete_schedules
-                        Delete all schedules (but not catalogs)
-  -v, --verbose         Set logging verbosity level to very chatty
+Add one week to the schedule with the `-w` or `--week` options
+```
+python3 station_42 -d
+```
+
+Delete all schedules with the `-x` or `--delete` options
+```
+python3 station_42.py -x
 ```
 
 
