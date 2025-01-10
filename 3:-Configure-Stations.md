@@ -1,6 +1,6 @@
 This is where we bring it all together.
 
-Each channel (or station) is a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in alphabetical order.
+Each channel (or station) is specified as a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in order of their channel number.
 
 ## Channel Configuration Section
 
@@ -106,6 +106,7 @@ A signoff event is specified by assigning a time slot to `{'event' : 'signoff'}`
 
 ### About Off Air time
 If a time slot is not specified, it will be considered as off-air for schedule creation. If `off_air_video` is specified, then the slot will be filled by looping `off_air_video`.
+
 
 * [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
 * [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
