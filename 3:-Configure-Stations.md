@@ -1,6 +1,6 @@
 This is where we bring it all together.
 
-Each channel (or station) is specified as a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in order of their channel number.
+Each channel (or station) is specified as a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in order of their channel number. The guide covers the details of channel configuration. If you are looking for how to get your channel to behave in a specific way, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel).
 
 ## Channel Configuration Section
 
@@ -48,6 +48,8 @@ Let's take a closer look at these configuration options:
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
 
 Note on tags listed in `two_hour` slots - these videos can be any length under 2 hours. The shorter they are, the more commercials and bumps that will be added to pad.
+
+For more details on how to use these configuration options to make the channel behavior what you are looking for, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel)
 
 ## Schedule Configuration Section
 Schedules are configured in the `monday` through `sunday` elements of the station configuration and have the following structure:
