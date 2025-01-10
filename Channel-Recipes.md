@@ -33,7 +33,7 @@ In this scenario, no commercials are used and just a few bumps should be played 
   "break_strategy": "end",
   "commercial_free": true,
 ```
-Setting `schedule_increment` to `5` will cause shows to be padded to end on the 5s (1:00, 1:05, 1:10 etc) (which will ensure that breaks between shows are always less than 5 minutes). Setting `break_strategy:` to `end` will cause all break to happen at the end of the show instead of being interspersed evenly. Finally, setting `commercial_free` to `true` ensures that only bumps will be used to pad times.
+Setting `schedule_increment` to `5` will cause shows to be padded to end in 5 minute increments (1:00, 1:05, 1:10 etc) (which will ensure that breaks between shows are always less than 5 minutes). Setting `break_strategy:` to `end` will cause all break to happen at the end of the show instead of being interspersed evenly. Finally, setting `commercial_free` to `true` ensures that only bumps will be used to pad times.
 
 ## Recipe 3: No Breaks
 
