@@ -33,8 +33,8 @@ Let's take a closer look at these configuration options:
 * `network_name`: The display name for the station and can be any valid text string but MUST be unique across all your stations.
 * `channel_number`: The number of the channel on the dial - this is used for ordering channels when switching channels.
 * `network_type`: The type of network, options include `standard`, `guide` and `loop` - these types are discussed below.
-* `schedule_increment`: Specify in minutes what increments shows should be buffered to. The default is 30 minutes if not set. See details below.
-* `break_strategy`: The strategy that should be used for ads and station breaks when `schedule_increment` is not 0. Options include 'standard' and 'end'.
+* `schedule_increment`: Specify in minutes what increments shows should be buffered to. The default is 30 minutes if not set, which means that shows will be buffered to end in 30 minute increments. If you do not want to use any commercials or bumps at all, set this to 0.
+* `break_strategy`: The strategy that should be used for ads and station breaks when `schedule_increment` is not 0. Options include 'standard' and 'end'. With `standard`, commercials and bumps are interspersed within the show. If set to `end`, all breaks will be put at the end of the show.
 * `catalog_path`: FieldStation42 generates this file after it inspecting videos stored in the content folders - it is a binary file that stored metadata about each video and is used to generate schedules. Each station should have a uniquely named catalog_path.
 * `content_dir`: The top level folder for your stations content. See the section on content for more information on how these folders should be laid out.
 * `commercial_dir`: Path to the folder that holds commercials for the station. This folder should be a sub-folder of `content_dir`. This folder should contain a mix of content with duration between 15 to 90 seconds each.
