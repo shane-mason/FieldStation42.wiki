@@ -1,6 +1,7 @@
 As FieldStation42 has grown and expanded, it has become very powerful and flexible. While this gives a lot of flexibility, it also makes it a bit more complex. In this tutorial, we'll show you how to configure stations for the behavior you are looking for.
 
 ## Recipe 1: Traditional network television
+
 In this example, we want to create a station that works like traditional television networks. These types of stations have the following charactaristics:
 
 * Schedules are rather rigid, almost always ending in 30 minute increments
@@ -21,6 +22,7 @@ This is the default behavior of channels - but can be explicitly specified with 
 `commercial_free` determines if commercials or just bumps should be used to pad the time.
 
 ## Recipe 2: Movie Channel or public broadcasting
+
 In this scenario, no commercials are used and just a few bumps should be played between features. This is the way that movie channels and public broadcasting in the US works.
 
 ```
@@ -31,6 +33,7 @@ In this scenario, no commercials are used and just a few bumps should be played 
 ```
 
 ## Recipe 3: No Breaks
+
 In this scenario, no commercials or bumps are played at all, like in networks like CPAN, public access stations etc. Setting schedule_increment to 0 will result in no breaks at all (regardless of the values of `break_strategy` and `commercial_free`.
 
 ```
@@ -39,6 +42,7 @@ In this scenario, no commercials or bumps are played at all, like in networks li
 ```
 
 ## Recipe 4: Looping Channels
+
 In this scenario, the channel will loop over a set of content, playing each in order. This is similar to how community bulletin boards and informational channels work. 
 
 ```
