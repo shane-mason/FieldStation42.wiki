@@ -24,63 +24,17 @@ python3 station_42 -d
 
 Add one week to the schedule with the `-w` or `--week` options
 ```
-python3 station_42 -d
+python3 station_42 -w
 ```
 
-Delete all schedules with the `-x` or `--delete` options
+Delete all schedules with the `-x` or `--delete_schedules` options
 ```
 python3 station_42.py -x
 ```
 
-
-
-
-To build a schedule, run:
-
-`python3 station_42.py -week`
-
 This process will load each stations catalog and the hints provides in the configuration files to build the schedule, which will be written to a binary file in the station's configured `runtime_dir`
 
-Important Note: This step will be incorporated with the player and not required to run individually soon. When that happens, if there is no schedule or the schedule is out of date, the player will generate a new schedule before playing.
-
-## Example Schedule
-The following shows an example start for an hourly scheduling block. The base video here is `some_cartoon_V1-003.mp4` and it will play for 440 seconds before 3 commercials will come on. Then, `some_cartoon_V1-003.mp4` will be started where it left off and play for 440 seconds, before another commercial break will start.
-
-```
-    [
-    {
-        "path": "catalog/mystation_catalog/cartoon/some_cartoon_V1-0003.mp4",
-        "start": 0,
-        "duration": 440.3
-    },
-    {
-        "path": "catalog/mystation_catalog/commercial/comx00022985.mp4",
-        "start": 0,
-        "duration": 30.76
-    },
-    {
-        "path": "catalog/mystation_catalog/bump/com00096765.mp4",
-        "start": 0,
-        "duration": 20.72
-    },
-    {
-        "path": "catalog/mystation_catalog/bump/com00077020.mp4",
-        "start": 0,
-        "duration": 20.17
-    },
-    {
-        "path": "catalog/mystation_catalog/cartoon/some_cartoon_V1-0003.mp4",
-        "start": 440.3,
-        "duration": 440.3
-    },
-    {
-        "path": "catalog/mystation_catalog/bump/com00057040.mp4",
-        "start": 0,
-        "duration": 23.6
-    },
-...
-```
-## Adding Content
+## Updating Content
 
 *NOTE:* The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` with th `--rebuild_catalog` option specified. This will cause the program to ignore the catalog file on disk and construct a new catalog.
 
