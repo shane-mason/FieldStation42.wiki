@@ -16,10 +16,10 @@ This is the default behavior of channels - but can be explicitly specified with 
   "commercial_free": false,
 ```
 
-`network_type` determines options are "standard" "loop" and "guide" - if not specified it will default to standard.
-`schedule_increment` determines what end time will be scheduled for the show. If set to 30 minutes, shows will always end on the hour or half hour.
-`break_strategy` determines how breaks are scheduled. Setting this to standard means that commercials and bumps will be interspersed through the show, while setting it to 'end' would mean that they are only shown at the end of the feature.
-`commercial_free` determines if commercials or just bumps should be used to pad the time.
+* `network_type` determines options are "standard" "loop" and "guide" - if not specified it will default to standard.
+* `schedule_increment` determines what end time will be scheduled for the show. If set to 30 minutes, shows will always end on the hour or half hour.
+* `break_strategy` determines how breaks are scheduled. Setting this to standard means that commercials and bumps will be interspersed through the show, while setting it to 'end' would mean that they are only shown at the end of the feature.
+* `commercial_free` determines if commercials or just bumps should be used to pad the time.
 
 ## Recipe 2: Movie Channel or public broadcasting
 
