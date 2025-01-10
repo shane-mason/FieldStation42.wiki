@@ -21,6 +21,8 @@ This is the default behavior of channels - but can be explicitly specified with 
 * `break_strategy` determines how breaks are scheduled. Setting this to standard means that commercials and bumps will be interspersed through the show, while setting it to 'end' would mean that they are only shown at the end of the feature.
 * `commercial_free` determines if commercials or just bumps should be used to pad the time.
 
+If you do not specify these values in your configuration file, the defaults shown above will be used.
+
 ## Recipe 2: Movie Channel or public broadcasting
 
 In this scenario, no commercials are used and just a few bumps should be played between features. This is the way that movie channels and public broadcasting in the US works.
