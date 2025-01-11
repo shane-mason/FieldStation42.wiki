@@ -1,6 +1,8 @@
 This is where we bring it all together.
 
-Each channel (or station) is specified as a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in order of their channel number. The guide covers the details of channel configuration. If you are looking for how to get your channel to behave in a specific way, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes).
+Each channel (or station) is specified as a separate json file. Example configurations are provided in the `confs/examples` directory. Just copy the example json up into the `confs/` directory. You will want one json file for each station - stations will be loaded in order of their channel number. The guide covers the details of channel configuration. 
+
+If you are looking for how to get your channel to behave in a specific way, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes).
 
 ## Channel Configuration Section
 
