@@ -81,17 +81,20 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "3": {"event" : "signoff"}
     },
 ```
-In generalized terms, we use a scheme where the hours number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule.
+In generalized terms, we use a scheme where the hours number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule. 
+
 
 ## Additional Details
 
 ### About scheduler_increment
 Liquid Scheduler allows full controls over scheduler increments by introducing the configuration concept of `schedule_increment=N` where N is the number of minutes in duration. Meaning, schedules will be generated to always end on those increments. For example, traditional networks tend to use 30 minute blocks, meaning most shows are 30, 60, 90 or 120 minutes in length, but may occasionally go to longer, but always tend to end on an even increment of 30 minutes. A movie channel may only have 5 minute increments with a few short bumps in between. Other channels may have no buffering, breaks or station identifications at all.
 
+Liquid Scheduler does not have a built-in concept of how long a show should be. When determining what show to play in a specific time slot, it will read the tag hints from the configuration file and then ask the catalog for content that fulfills the hints. The duration of the show is determined by the duration of the video and the value of `schedule_increment`
+
 * By default shows are set to end in 30 minute increments
-* * A 22 minute show will be buffered to 30 minutes in length
-* * A 47 minute show will be buffered to 60 minutes in length
-* * A 78 minute show will be buffered to 90 minutes in length and so on
+* * A 22 minute video will be buffered to 30 minutes in length
+* * A 47 minute video will be buffered to 60 minutes in length
+* * A 78 minute video will be buffered to 90 minutes in length and so on
 * Set `schedule_increment=N` and shows will be be buffered to end in N minute increments
 * * If N=5 a 22 minute show will be 25 min and a 47 min show will be 50 
 * * If N=0, the schedule will not be buffered with commercials or bumps
