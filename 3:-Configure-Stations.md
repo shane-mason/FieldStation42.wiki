@@ -49,8 +49,6 @@ Let's take a closer look at these configuration options:
 * `off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
 
-Note on tags listed in `two_hour` slots - these videos can be any length under 2 hours. The shorter they are, the more commercials and bumps that will be added to pad.
-
 For more details on how to use these configuration options to make the channel behavior what you are looking for, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
 
 ## Schedule Configuration Section
