@@ -20,12 +20,12 @@ python3 station_42.py -s
 
 Add one day to the schedule with the `-d` or `--day` options
 ```
-python3 station_42 -d
+python3 station_42.py -d
 ```
 
 Add one week to the schedule with the `-w` or `--week` options
 ```
-python3 station_42 -w
+python3 station_42.py -w
 ```
 
 Delete all schedules with the `-x` or `--delete_schedules` options
@@ -33,11 +33,11 @@ Delete all schedules with the `-x` or `--delete_schedules` options
 python3 station_42.py -x
 ```
 
-This process will load each stations catalog and the hints provides in the configuration files to build the schedule, which will be written to a binary file in the station's configured `runtime_dir`
+This process will load each station's catalog and the hints provided in the configuration files to build the schedule, which will be written to a binary file in the station's configured `runtime_dir`
 
 ## Updating Content
 
-*NOTE:* The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` with th `--rebuild_catalog` option specified. This will cause the program to ignore the catalog file on disk and construct a new catalog.
+*NOTE:* The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` using the `--rebuild_catalog` option. This will cause the program to ignore the catalog file on disk and construct a new catalog.
 
 `python3 station_42.py --rebuild_catalog`
 
