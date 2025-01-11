@@ -5,6 +5,7 @@ Up to now, FS42 has supported a very naive notion of scheduling: that most shows
 
 Liquid Scheduler allows full controls over scheduler increments by introducing the configuration concept of `schedule_increment=N` where N is the number of minutes in duration. Meaning, schedules will be generated to always end on those increments. For example, traditional networks tend to use 30 minute blocks, meaning most shows are 30, 60, 90 or 120 minutes in length, but may occasionally go to longer, but always tend to end on an even increment of 30 minutes. A movie channel may only have 5 minute increments with a few short bumps in between. Other channels may have no buffering, breaks or station identifications at all.
 
+
 ### Generating A Schedule
 The main tool for interacting with schedules is `station_42.py` - remember to activate the env first with:
 
