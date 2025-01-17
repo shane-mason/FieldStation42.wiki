@@ -59,8 +59,8 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "7":  {"tags": "cartoon"},
         "8":  {"tags": "cartoon"},
         "9":  {"tags": "sitcom"},
-        "10": {"tags" : "sitcom"},
-        "11": {"tags": "sitcom"},
+        "10": {"tags" : "gameshow"},
+        "11": {"tags": "gameshow"},
         "12": {"tags" : "movie"},
         "13": {"tags": "movie"},
         "14": {"tags" : "sitcom"},
@@ -68,7 +68,8 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "16": {"tags" : "sitcom"},
         "17": {"tags" : "movie"},
         "18": {"tags" : "movie"},
-        "19": {"tags" : "sitcom"},
+        "18": {"tags": ["news", "gameshow"]},
+        "19": {"tags": ["gameshow", "sitcom"]},
         "20": {"tags" : "sitcom"},
         "21": {"tags" : "sitcom"},
         "22": {"tags" : "movie"},
@@ -79,8 +80,9 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "3": {"event" : "signoff"}
     },
 ```
-In generalized terms, we use a scheme where the hours number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule. 
+In generalized terms, we use a scheme where the hour number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule. 
 
+If you want to split an hour, you can use a json array of 2 different tags - as seen above `"18": {"tags": ["news", "gameshow"]}`. In this case, at 18:00 a video from the `news` folder will be selected. If it is under an hour in length, an video from the `gameshow` folder will be selected.
 
 ## Additional Details
 
