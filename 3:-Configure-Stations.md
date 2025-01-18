@@ -82,7 +82,9 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
 ```
 In generalized terms, we use a scheme where the hour number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule. 
 
-If you want to split an hour, you can use a json array of 2 different tags - as seen above `"18": {"tags": ["news", "gameshow"]}`. In this case, at 18:00 a video from the `news` folder will be selected. If it is under an hour in length, an video from the `gameshow` folder will be selected next.
+If you want to split an hour, you can use a json array of 2 different tags - as seen above `"18": {"tags": ["news", "gameshow"]}`. In this case, at 18:00 a video from the `news` folder will be selected. If it is under an hour in length, an video from the `gameshow` folder will be selected next. 
+
+In the case of an array of tags with length 2, if the scheduler is looking for a show to play between `:00 and :29.9` minutes past the hour, it will choose a show in the first tag. If it is looking for a show to play between `:30` and `:59.9` minutes past the hour, it will choose from the second tag. If the show selected from the first tag is longer than the hour slot, no show from the second tag will be selected.
 
 ## Additional Details
 
