@@ -36,6 +36,14 @@ Content in sub-folders with a date range and works across year boundary. Some ex
 * Sub-folder with name `December 1 - December 25` would only be played between the first day of December through the 25th day of December.
 * Sub-folder with name `November 15 - April 10` would only be played between November 15 through April 19th.
 
+### Bump Folder - pre & post break hints
+Content in the bump folder use all of the same time hints described above, but also have two special sub-folders to make station breaks more accurate.
+
+* `pre` - clips in this sub-folder (if present) will always be chosen for the first clip in a commercial break
+* `post` - clips in this sub-folder (if present) will always be selected for the last clip in a commercials break
+
+If the `pre` or `post` sub-folders are not present in the bumps folder, regular bump content will be used in its place.
+
 ## Content format and durations
 The program expects content in the following formats:
 * mp4 
