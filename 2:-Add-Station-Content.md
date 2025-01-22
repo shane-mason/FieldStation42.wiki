@@ -17,6 +17,9 @@ FieldStation42 attempts to be as flexible as possible and doesn't force any part
 
 ![folders2](https://github.com/user-attachments/assets/6c98cbe3-b9ea-442a-9592-9615326c7f91)
 
+## About bumps and commercials
+FieldStation42 uses bumps and commercials to pad timing in the schedule and to make the simulation realistic. Generally, you will want to fill these directories with a variety of videos from 2 to 60 seconds long so that the station is able to make accurate schedules. Bumps are equivalent to station promos and messages like "You're watching Indie 42" and "We'll be right back after a word from our sponsor" type of content. There are options to disable commercials and even bumps described in the configuration section.
+
 ## Sub-Folders
 
 ### Sub-Folders in content directories
