@@ -32,6 +32,8 @@ The guide channel's appearance is controlled through a set of parameters. The de
     "message_font_family" : "Arial", 
     "message_font_size" : 25,
 
+    "images": [],
+
     "network_font_family" : "Arial",
     "network_font_size" : 12,
 
@@ -49,3 +51,18 @@ The guide channel's appearance is controlled through a set of parameters. The de
     "schedule_row_count" : 3
 ```
 
+Note on Messages & Images
+
+Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. The following shows an example configuration that overrides these values.
+
+```
+{"station_conf" : {
+    "network_name" : "Guide",
+    "network_type" : "guide",
+    "channel_number": 3,
+    "runtime_dir" : "runtime/guide",
+    "content_dir" : "catalog/indie42_catalog/commercial/December",
+    "messages" : ["FieldStation42\nCable Entertainment", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
+    "images": ["runtime/guide/image0.png", "runtime/guide/image1.png", "runtime/guide/image2.png"] 
+}}
+```
