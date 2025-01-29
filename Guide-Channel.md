@@ -53,7 +53,7 @@ The guide channel's appearance is controlled through a set of parameters. The de
 
 Note on Messages & Images
 
-Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. The following shows an example configuration that overrides these values.
+Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. This way, if you have the same number of images as messages, they will stay aligned. The following shows an example configuration that overrides these values.
 
 ```
 {"station_conf" : {
