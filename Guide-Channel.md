@@ -11,8 +11,7 @@ The example configuration provides the minimum configuration to enable the guide
     "network_name" : "Guide",
     "network_type" : "guide",
     "channel_number": 3,
-    "runtime_dir" : "runtime/guide",
-    "content_dir" : "catalog/indie42_catalog/commercial/December"
+    "runtime_dir" : "runtime/guide"
 }}
 ```
 
