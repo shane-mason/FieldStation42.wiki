@@ -18,6 +18,18 @@ In this example, it will cause the player to tune down one channel:
 {"command": "down", "channel": -1}
 ```
 
+To incorporate this into your own script, just have it write JSON string out to that file. Here is an example in python:
+
+```
+import json
+
+as_object = {"command": "direct", "channel": 42}
+as_str = json.dumps(as_object)
+with open('runtime/channel.socket', 'w') as fp:
+    fp.write(as_str)
+```
+
+
 # Reading Player Status
 
 The player also publishes its current status so that external scripts can monitor. Status is published as JSON onjects to `runtime/play_status.socket`.
