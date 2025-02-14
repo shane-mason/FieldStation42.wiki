@@ -42,11 +42,11 @@ Content in sub-folders with a name that makes a date range will only be played b
 #### Time of day scheduling hints
 Content in sub-folders with time of day as the name will only be scheduled for that time of day. This is especially useful for commercials and bumps - you wouldn't want a beer commercial during Saturday morning cartoons! This only effects sub-folder and will not effect top level folders with the same names.
 
-* morning - content will only be scheduled from 6am to 10am
-* daytime - content will only be scheduled from 10am to 5pm
-* prime - content will only be scheduled from 5pm to 11pm
-* late - content will only be scheduled from 11pm to 2am
-* overnight - content will only be scheduled from 2am and 6am
+* `morning` - content will only be scheduled from 6am to 10am
+* `daytime` - content will only be scheduled from 10am to 5pm
+* `prime` - content will only be scheduled from 5pm to 11pm
+* `late` - content will only be scheduled from 11pm to 2am
+* `overnight` - content will only be scheduled from 2am and 6am
 
 ### Bump Folder - pre & post break hints
 Content in the bump folder use all of the same time hints described above, but also have two special sub-folders to make station breaks more accurate.
