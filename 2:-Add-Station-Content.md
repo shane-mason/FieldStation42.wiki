@@ -26,7 +26,7 @@ FieldStation42 uses bumps and commercials to pad timing in the schedule and to m
 When content directories contain sub-folders, they will be scanned for media and added to the tag's content. Movie files in these directories will be treated like content from the main directory. This feature is useful for mixing in seasonal or holiday content as well as for combining content from multiple sources.
 
 ### Sub-Folders as content hints
-Subfolders, when specially named, can be used to restrict content to certain times.
+Sub-folders under the top-level directory can be used to restrict content to certain times if they have specific names.
 
 #### Monthly based scheduling hints
 Sub-folders with the name of a month will only be played in slots falling in that month. The names need to be fully spelled out (October, not Oct).
@@ -35,9 +35,18 @@ Sub-folders with the name of a month will only be played in slots falling in tha
 Sub-folders with the name of a quarter will only be played during that quarter of the year. Q1 is the first 3 months, Q2 is the second 3 months and so on. Valid quarter names are Q1, Q2, Q3 and Q4.
 
 #### Date range scheduling hints
-Content in sub-folders with a date range and works across year boundary. Some examples include:
+Content in sub-folders with a name that makes a date range will only be played between those dates. This works across year boundary. Some examples include:
 * Sub-folder with name `December 1 - December 25` would only be played between the first day of December through the 25th day of December.
 * Sub-folder with name `November 15 - April 10` would only be played between November 15 through April 19th.
+
+#### Time of day scheduling hints
+Content in sub-folders with time of day as the name will only be scheduled for that time of day. This is especially useful for commercials and bumps - you wouldn't want a beer commercial during Saturday morning cartoons! This only effects sub-folder and will not effect top level folders with the same names.
+
+* morning - content will only be scheduled from 6am to 10am
+* daytime - content will only be scheduled from 10am to 5pm
+* prime - content will only be scheduled from 5pm to 11pm
+* late - content will only be scheduled from 11pm to 2am
+* overnight - content will only be scheduled from 2am and 6am
 
 ### Bump Folder - pre & post break hints
 Content in the bump folder use all of the same time hints described above, but also have two special sub-folders to make station breaks more accurate.
