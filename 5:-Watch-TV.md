@@ -24,3 +24,6 @@ The following command will cause the player to tune up or down respectively
 
 `{"command": "up", "channel": -1}`
 `{"command": "down", "channel": -1}`
+
+
+See [this page](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) for more information about integrating with `channel.socket` and monitoring status from external programs.
