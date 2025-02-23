@@ -13,7 +13,7 @@ The example configuration provides the minimum configuration to enable the guide
     "channel_number": 3,
     "runtime_dir" : "runtime/guide",
     "play_sound" : true,
-    "sound_to_play: "runtime/path/file.mp3"
+    "sound_to_play": "runtime/path/file.mp3"
 }}
 ```
 
