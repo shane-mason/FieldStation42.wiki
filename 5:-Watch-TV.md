@@ -9,10 +9,10 @@ And then run the player with:
 
 It will automatically start playing the scheduled content for the first configured channel.
 
-Note: This will fail if you have not already generated a weekly schedule using `station_42.py`
+Note: This will fail if you have not already generated catalogs and schedules using `station_42.py`
 
 ## Changing the station
-The player listens to the file specified by `channel_socket` in `confs/fieldStation42_conf.py` for commands to change the channel. The field_player monitors this file and will change to the next station configured in `main_config` in `confs/fieldStation42_conf.py` if any content is found there - or you can use the following command to cause the player to change to channel 3:
+The player monitors the plain text file `runtime/channel.socket` for commands to change the channel and will change to the next station configured in `main_config` in `confs/fieldStation42_conf.py` if any content is found there - or you can use the following command to cause the player to change to channel 3:
 
 `echo {\"command\": \"direct\", \"channel\": 3} > runtime/channel.socket`
 
@@ -20,3 +20,7 @@ You can also open `runtime/channel.socket` in a text editor and enter the follow
 
 `{"command": "direct", "channel": 3}`
 
+The following command will cause the player to tune up or down respectively
+
+`{"command": "up", "channel": -1}`
+`{"command": "down", "channel": -1}`
