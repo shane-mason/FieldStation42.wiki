@@ -48,7 +48,7 @@ Let's take a closer look at these configuration options:
 * `sign_off_video`: A video that will be played once for the channel if a sign-off event is specified. This might be the national anthem, a station promo or whatever works for you. It should be under 1 hour in length. The remainder of the hour that has the sign off event will be filled with the `off_air_video`.
 * `off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
-
+* `break_duration`: Target duration for commercial breaks in seconds - defaults to 120 seconds.
 For more details on how to use these configuration options to make the channel behavior what you are looking for, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
 
 ## Schedule Configuration Section
