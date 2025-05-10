@@ -29,3 +29,16 @@ cd ~/FieldStation42
 python3 field_player.py 1>/dev/null 2>/dev/null & disown
 python3 fs42/pi/cable_box.py 1>/dev/null 2>/dev/null & disown
 ```
+
+If you want to be able to view output and see what's happening, this is what I use:
+
+```
+#/usr/bin/bash
+
+cd ~/FieldStation42
+. env/bin/activate
+
+xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
+xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
+```
+This will open 2 xterm windows that will run the scripts and stay open even if the the scripts close.
