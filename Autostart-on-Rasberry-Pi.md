@@ -14,4 +14,18 @@ Exec=/usr/bin/bash /path/to/repo/FieldStation42/fs42/hot_start.sh
 
 where `/path/to/repo/` is a valid path to where you cloned the repository. `hot_start.sh` expects that the repository is cloned into `/home/username/FieldStation42` - if this is not where your repo lives, you will need to edit `hot_start.sh` to point to your location.
 
+If you are using this with the cable box configuration, you would want hotstart.sh to look something like this:
+```
+#/usr/bin/bash
+
+cd ~/FieldStation42
+. env/bin/activate
+
+python3 field_player.py 1>/dev/null 2>/dev/null & disown
+python3 fs42/pi/cable_box.py 1>/dev/null 2>/dev/null & disown
+```
+
+
+
+
 To save the file, press `control-o` and then press enter. To exit nano, press `control-x`. 
