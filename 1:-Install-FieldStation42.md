@@ -36,14 +36,14 @@ From the `FieldStation42` folder, run the following command:
 
 This will install a python virtual environment (required on Raspian), install python dependencies and create runtime and catalog folders. 
 
-Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
+The python virtual environment is required on RaspianOS because it uses a managed python install. You will need to activate this environment before running FieldStation42 (as described in the next sections). Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
 
 ```
 Virtual environment does not contain activate script - this is an error
 Ensure that python3-venv is installed and run the installer again.
 ```
 
-This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above.
+This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above. Generally, is all dependencies are installed, this should be resolved by running the installer again.
 
 The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
 
