@@ -5,7 +5,7 @@ FieldStation42 will run on any Linux install, including Raspberry Pi and Windows
     * `sudo apt-get install mpv`
 * Ensure Python 3 is installed and up-to-date - FieldStation42 is written in python and needs this to run at all
     * `sudo apt-get install python3`
-* Ensure all Python 3 dependencies are install and up-to-date - this is especially important on Raspian Lite
+* Ensure all Python 3 dependencies are installed and up-to-date - this is especially important on Raspian Lite
     * `sudo apt-get install python3-pip`
     * `sudo apt-get install python3-venv`
 
