@@ -1,10 +1,13 @@
 ## Step 0: Install Linux
 FieldStation42 will run on any Linux install, including Raspberry Pi and Windows Linux Subsystem. Update your system to the latest version and:
 
-* Ensure MPV is installed and operational - FieldStation42 uses MPV for movie playback
+* Ensure MPV is installed and operational - FieldStation42 uses MPV for movie playback. Python version 3.10 or higher is required.
     * `sudo apt-get install mpv`
 * Ensure Python 3 is installed and up-to-date - FieldStation42 is written in python and needs this to run at all
     * `sudo apt-get install python3`
+* Ensure all Python 3 dependencies are install and up-to-date - this is especially important on Raspian Lite
+    * `sudo apt-get install python3-pip`
+    * `sudo apt-get install python3-venv`
 
 ### Note on Raspberry Pi
 If you are using a Raspberry Pi, ensure you are using the latest version of Raspian desktop - a fresh install will work best.
@@ -18,9 +21,7 @@ or, if you have github client installed:
 
 `gh repo clone shane-mason/FieldStation42`
 
-This will create a folder named `FieldStation42` with the following files inside:
-
-`confs field_player.py install.sh README.md test docs fs42 LICENSE station_42.py  ux.py`
+This will create a folder named `FieldStation42` with the base contents of the repository.
 
 This is the working folder for your installation - all commands should be run from inside this folder and all file paths in station configuration files are relative from this location.
 
@@ -33,11 +34,18 @@ From the `FieldStation42` folder, run the following command:
 
 `bash install.sh`
 
-This will install python dependencies and create runtime and catalog folders, so that now the folder will look like:
+This will install a python virtual environment (required on Raspian), install python dependencies and create runtime and catalog folders. 
 
-`LICENSE  README.md  catalog  confs  docs  env  field_player.py  fs42  install.sh  runtime  station_42.py  ux.py`
+Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
 
-The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules.
+```
+Virtual environment does not contain activate script - this is an error
+Ensure that python3-venv is installed and run the installer again.
+```
+
+This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above.
+
+The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
 
 ## Next Steps:
 Now that you have the system installed, the next steps will be to:
