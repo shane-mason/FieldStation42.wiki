@@ -31,6 +31,6 @@ and
 ```
 
 ## Remote Control & Scripting
-See [this page](https://github.com/shane-mason/FieldStation42/wiki/Web-Based-Remote) for using the built-in web-based remote control.
+FieldStation42 has a built in remote-control wit a web-based interface. See [this page](https://github.com/shane-mason/FieldStation42/wiki/Web-Based-Remote) for setting up and using the built-in web-based remote control.
 
-See [this page](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) for more information about integrating with `channel.socket` and monitoring status from external programs.
+It also supports integration through scripting. See [this page](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) for more information about integrating with `channel.socket` and monitoring status from external programs.
