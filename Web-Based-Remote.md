@@ -16,4 +16,4 @@ http://192.168.50.77:8000
 You should see the screen similar to the one below. This shows you what channel number and station name is playing and the name of the currently playing video file. You can navigate channel up and down as well as direct tuning. 
 
 
-<img width="404" alt="remote" src="https://github.com/user-attachments/assets/43cafc99-0dfd-4aae-ac82-7de706348998" />
+<img width="300" alt="remote" src="https://github.com/user-attachments/assets/449ffdc4-6bff-4e8d-88fa-25cda565d8f7" />
