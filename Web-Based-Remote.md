@@ -17,3 +17,30 @@ You should see the screen similar to the one below. This shows you the channel n
 
 
 <img width="300" alt="remote" src="https://github.com/user-attachments/assets/449ffdc4-6bff-4e8d-88fa-25cda565d8f7" />
+
+You can add this to `hot_start.sh` to run at startup like this:
+
+```
+#/usr/bin/bash
+
+cd ~/FieldStation42
+. env/bin/activate
+
+python3 field_player.py 1>/dev/null 2>/dev/null & disown
+python3 fs42/command_input.py 1>/dev/null 2>/dev/null & disown
+uvicorn fs42.remote.server:app --host 0.0.0.0 --port 8000 1>/dev/null 2>/dev/null & disown
+```
+
+or, to keep terminal windows open:
+
+```
+#/usr/bin/bash
+
+cd ~/FieldStation42
+. env/bin/activate
+
+xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
+xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
+xterm -bg black -fg blue -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0; bash" &
+
+```
