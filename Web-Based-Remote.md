@@ -16,3 +16,4 @@ http://192.168.50.77:8000
 You should see the screen similar to the one below. This shows you what channel number and station name is playing and the name of the currently playing video file. You can navigate channel up and down as well as direct tuning. 
 
 
+![remote control web interface for fieldstation42](https://github.com/user-attachments/assets/9916492f-5e2a-4d29-9f8c-578d3b748996)
