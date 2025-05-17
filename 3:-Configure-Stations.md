@@ -73,7 +73,7 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "19": {"tags": ["gameshow", "sitcom"]},
         "20": {"tags" : "sitcom"},
         "21": {"tags" : "sitcom"},
-        "22": {"tags" : "movie"},
+        "22": {"tags" : "special", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
         "23": {"tags" : "movie"},
         "0": {"tags" : "late"},
         "1": {"tags" : "late"},
@@ -85,7 +85,32 @@ In generalized terms, we use a scheme where the hour number is used as the key a
 
 If you want to split an hour, you can use a json array of 2 different tags - as seen above `"18": {"tags": ["news", "gameshow"]}`. In this case, at 18:00 a video from the `news` folder will be selected. If it is under an hour in length, an video from the `gameshow` folder will be selected next. 
 
+
+### Multiple Shows Per Slot
 In the case of an array of tags with length 2, if the scheduler is looking for a show to play between `:00 and :29.9` minutes past the hour, it will choose a show in the first tag. If it is looking for a show to play between `:30` and `:59.9` minutes past the hour, it will choose from the second tag. If the show selected from the first tag is longer than the hour slot, no show from the second tag will be selected.
+
+### Start Bumps & End Bumps
+You can specify video files to play at the start of a programming block and/or at the end of a block. This is especially useful for programming blocks that need their own branding. A good example from US Cable would be Toonami or Adult Swim, where the programming blocks started and ended with a specific bump.
+
+The following will play a start and end bump in the same slot:
+
+```
+"20": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
+```
+
+The following will play a start bump in one time slot and an end bump in a different time slot. This pattern wraps a time block in start and end bumps - allowing you to simulate programming blocks like Toonami and Adult Swim.
+
+```
+"22": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4"},
+"23": {"tags" : "adult_swim"},
+"24": {"tags" : "adult_swim", "end_bump": "caps/eb.mp4"},
+```
+
+To use this, file paths are relative to the stations content dir. So, in this case, I have a folder named caps inside of this stations content folder. Use a different folder than your standard bump folder and don't use the folder as a tag, or else your start and end bumps could be used in normal programming. The catalog will scan the time slots in the station config and any start or end bumps it finds referenced will get put into the catalog and then used in scheduling.
+
+There is a caveat:
+
+- Base content duration + start and end bump duration should not exceed the time slot or it will cause a scheduling logic error or schedule overflows
 
 ## Additional Details
 
