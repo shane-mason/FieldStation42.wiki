@@ -30,5 +30,7 @@ and
 {"command": "down", "channel": -1}
 ```
 
+## Remote Control & Scripting
+See [this page](https://github.com/shane-mason/FieldStation42/wiki/Web-Based-Remote) for using the built-in web-based remote control.
 
 See [this page](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) for more information about integrating with `channel.socket` and monitoring status from external programs.
