@@ -28,3 +28,17 @@ Other examples are included in `osd/examples`.
 
 ## Startup Configuration
 You can easily configure the OSD service to start on boot by adding a line to `hot_start.sh` and following the process [described here](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi).
+
+Add the following line to your startup:
+
+```
+DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
+```
+
+Note: If you can start it from the command line, but adding it to `hot_start.sh` doesn't seem to work, you can add a short sleep before startup and it should work fine.
+
+```
+#start the field player and then sleep
+sleep 30
+DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
+```
