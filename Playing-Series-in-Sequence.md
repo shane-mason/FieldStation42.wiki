@@ -6,7 +6,14 @@ FieldStation42 supports playing series in a sequence, based on the alpha-numeric
 
 In this example, we have declared that the videos in `my_show` folder are a series made up of episodes that are in alpha-numeric order on disk. Only files that are considered part of the series should be included in this folder. The folder `my_show` will be read recursively to build out the sequence episode list.
 
-The sequence is named `my_sequence` - and this is important because it will be used to build the unique key for the sequence, which is `<TAG>-<SEQUENCE_NAME>`, or in this case `my_show-my_sequence`. The key to understanding how this works is that each sequence key is increments separately from each other, allowing for a variety of use cases.
+The sequence is named `my_sequence` - and this is important because it will be used to build the unique key for the sequence, which is `<TAG>-<SEQUENCE_NAME>`, or in this case `my_show-my_sequence`. This means that sequence key increments separately from each other, allowing for a variety of use cases described below. 
+
+You can choose any name you want for the sequence, `my_sequence`, `prime` and `daily` are used as examples here, but there is nothing special about those names. Remember, since the sequence key is `<TAG>-<SEQUENCE_NAME>`, the following would increment separately, even though the sequence name `my_sequence` is the same:
+
+```
+"21": {"tags" : "my_show", "sequence": "my_sequence"},
+"21": {"tags" : "another_show", "sequence": "my_sequence"},
+```
 
 After you have added sequences to your configuration file, you have need to scan for them:
 
@@ -19,6 +26,8 @@ If you want to rebuild sequences from scratch (delete existing ones and rescan):
 ```
 python3 station_42.py --rebuild_sequences
 ```
+
+Note: If you are using an older version of the catalog, this will likely fail and you will need to rebuild your catalogs to use this feature.
 
 ## Sequence Use Cases:
 
