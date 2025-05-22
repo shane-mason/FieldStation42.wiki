@@ -50,7 +50,7 @@ Let's take a closer look at these configuration options:
 * `off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
 * `break_duration`: Target duration for commercial breaks in seconds - defaults to 120 seconds.
-* `panscan`: If you want to use [pan and scan](https://en.wikipedia.org/wiki/Pan_and_scan) functionality, define this parameter and set it to the correct float value. There is no default.
+* `panscan`: If you want to use panscan functionality, define this parameter and set it to the correct float value. A value of 1.0 will fill top/bottom ad left/right.
 
 For more details on how to use these configuration options to make the channel behavior what you are looking for, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
 
