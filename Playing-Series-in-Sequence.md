@@ -60,7 +60,7 @@ then, on Friday's, we have this entry:
 "21": {"tags" : "xfiles", "sequence": "prime"},
 ```
 
-In this case, the sequence named `xfile-daily` will increment by 1 each day. Because the sequences have different names, `xfiles-syndication` will not impact the episode ordering in `xfiles-prime`, which will increment by 1 each week.
+In this case, the sequence named `daily` will increment by 1 each day. Because the sequences have different names, `xfiles-daily` will not impact the episode ordering in `xfiles-prime`, which will increment by 1 each week.
 
 ### Shows from series can also be played randomly 
 Handles being able to play the show randomly without effecting any other ongoing sequences. In the example below, a sequence is not specified, so it will not impact the episodes in any sequences.
