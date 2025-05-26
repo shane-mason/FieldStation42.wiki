@@ -48,6 +48,8 @@ Content in sub-folders with time of day as the name will only be scheduled for t
 * `late` - content will only be scheduled from 11pm to 2am
 * `overnight` - content will only be scheduled from 2am and 6am
 
+If you want to change the times or even the names and granularity of the day parts used, you'll find them in `conf/main_config.json`- but be aware that these are set at the program level and will apply to all channels.
+
 ### Bump Folder - pre & post break hints
 Content in the bump folder use all of the same time hints described above, but also have two special sub-folders to make station breaks more accurate.
 
