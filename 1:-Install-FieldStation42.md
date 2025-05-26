@@ -43,10 +43,30 @@ Virtual environment does not contain activate script - this is an error
 Ensure that python3-venv is installed and run the installer again.
 ```
 
-This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above. Generally, is all dependencies are installed, this should be resolved by running the installer again.
+This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above. Generally, if all dependencies are installed, the error above will be resolved by running the installer again.
 
 The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
 
+Note on virtual environments: Raspberry Pi has a managed Python installation which requires the use of virtual environments to install Python dependencies. You will need to always activate the virtual environment in your shell before running any FieldStation42 commands. The process for activating it is very simple, just issue the following in your terminal from the repo folder before starting fs42:
+
+```
+source env/bin/activate
+```
+or 
+
+```
+. env/bin/activate
+```
+
+Both commands tell the shell to adjust paths to use your environment for running python.
+
+If you only use your system for fs42, you can always add this to your `.bashrc` file so that its activated automatically every time you login:
+
+```
+. ~/FieldStation42/env/bin/activate
+```
+
+where `~/FieldStation42/env/bin/activate` is the path to your activate script.
 ## Next Steps:
 Now that you have the system installed, the next steps will be to:
 
