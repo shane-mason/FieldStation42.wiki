@@ -62,6 +62,24 @@ then, on Friday's, we have this entry:
 
 In this case, the sequence named `daily` will increment by 1 each day. Because the sequences have different names, `xfiles-daily` will not impact the episode ordering in `xfiles-prime`, which will increment by 1 each week.
 
+### Sequence start and end points
+In this use case, you want to run multiple sequences of a show, but want them to be on different intervals and playing different parts of the series. Consider the case above, where you want new episodes to play in primetime while old episodes are playing on syndication.
+
+If we want to restrict the daily to older episodes, use the `sequence_start` and `sequence_end` properties. 
+```
+"17": {"tags" : "xfiles", "sequence": "daily", "sequence_start": 0.0, "sequence_end": 0.75},
+```
+
+then, on Friday's, we have this entry:
+
+```
+"21": {"tags" : "xfiles", "sequence": "prime", "sequence_start": 0.75, "sequence_end": 1.0},
+```
+
+In this case, the `xfiles-daily` sequence will start on the first episode and play up-to 75% in the series. The 'xiles-prime` will start at the episode that is 75% of the way through the series and play to the end. 
+
+Series sequences loop after they reach the `sequence_end` back to `sequence_start` and then play again to `sequence_end`.
+
 ### Shows from series can also be played randomly 
 Handles being able to play the show randomly without effecting any other ongoing sequences. In the example below, a sequence is not specified, so it will not impact the episodes in any sequences.
 
