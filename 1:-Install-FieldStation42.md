@@ -47,7 +47,8 @@ This could be common on Raspian Lite installs, so if you see this error, check t
 
 The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
 
-Note on virtual environments: Raspberry Pi has a managed Python installation which requires the use of virtual environments to install Python dependencies. You will need to always activate the virtual environment in your shell before running any FieldStation42 commands. The process for activating it is very simple, just issue the following in your terminal from the repo folder before starting fs42:
+#### Note on the virtual environment
+Raspberry Pi has a managed Python installation which requires the use of virtual environments to install Python dependencies. You will need to always activate the virtual environment in your shell before running any FieldStation42 commands. The process for activating it is very simple, just issue the following in your terminal from the repo folder before starting fs42:
 
 ```
 source env/bin/activate
@@ -67,6 +68,7 @@ If you only use your system for fs42, you can always add this to your `.bashrc` 
 ```
 
 where `~/FieldStation42/env/bin/activate` is the path to your activate script.
+
 ## Next Steps:
 Now that you have the system installed, the next steps will be to:
 
