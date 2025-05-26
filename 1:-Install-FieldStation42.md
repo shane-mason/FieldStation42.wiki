@@ -3,7 +3,7 @@ FieldStation42 will run on any Linux install, including Raspberry Pi and Windows
 
 * Ensure MPV is installed and operational - FieldStation42 uses MPV for movie playback. Python version 3.10 or higher is required.
     * `sudo apt-get install mpv`
-* Ensure Python 3 is installed and up-to-date - FieldStation42 is written in python and needs this to run at all
+* Ensure Python 3 is installed and up-to-date - FieldStation42 is written in Python and requires version 10 or greater to run
     * `sudo apt-get install python3`
 * Ensure all Python 3 dependencies are installed and up-to-date - this is especially important on Raspian Lite
     * `sudo apt-get install python3-pip`
