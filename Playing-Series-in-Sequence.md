@@ -78,7 +78,7 @@ then, on Friday's, we have this entry:
 
 In this case, the `xfiles-daily` sequence will start on the first episode and play up-to 75% in the series. The 'xiles-prime` will start at the episode that is 75% of the way through the series and play to the end. 
 
-Series sequences loop after they reach the `sequence_end` back to `sequence_start` and then play again to `sequence_end`.
+Values are expressed as a percentage of the overall count of episodes in the series. Series sequences loop after they reach the `sequence_end` back to `sequence_start` and then play again to `sequence_end`.
 
 ### Shows from series can also be played randomly 
 Handles being able to play the show randomly without effecting any other ongoing sequences. In the example below, a sequence is not specified, so it will not impact the episodes in any sequences.
