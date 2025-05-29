@@ -74,7 +74,7 @@ The example configuration provides the minimum configuration to enable a loop ch
 
 About `content_dir`: Files in this directory will be read into the catalog when you run `station_42.py` and will be played in alpha-numeric order. 
 
-Recipe 5: The Guide Channel
+## Recipe 5: The Guide Channel
 
 Note: The guide channel is still in development and subject to change.
 
