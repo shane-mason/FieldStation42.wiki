@@ -58,9 +58,9 @@ To get started, copy `loop.json` from `confs/examples/` into `confs`
 
 `cp confs/examples/loop.json confs/`
 
-The example configuration provides the minimum configuration to enable the guide channel with the default view.
+The example configuration provides the minimum configuration to enable a loop channel:
 
-```
+```json
 {"station_conf" : {
     "network_name" : "MyLoop",
     "network_type" : "loop",
