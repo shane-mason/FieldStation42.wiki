@@ -97,7 +97,8 @@ The example configuration provides the minimum configuration to enable the guide
 
 The guide channel's appearance is controlled through a set of parameters. The default parameters can be overridden. To override a parameter, just put it into the configuration file with the new value. The following parameters (shown with their default values) are available:
 
-```
+```json
+    "fullscreen": false
     "width" : 720,
     "height": 480,
 
@@ -131,7 +132,10 @@ The guide channel's appearance is controlled through a set of parameters. The de
     "schedule_row_count" : 3
 ```
 
-Note on Messages & Images
+### Note on Fullscreen
+If fullscreen is set to false, you must set width and height. If fullscreen is set to true, it will ignore width and height.
+
+### Note on Messages & Images
 
 Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. This way, if you have the same number of images as messages, they will stay aligned. The following shows an example configuration that overrides these values.
 
