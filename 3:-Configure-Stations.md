@@ -114,6 +114,15 @@ There is a caveat:
 
 - Base content duration + start and end bump duration should not exceed the time slot or it will cause a scheduling logic error or schedule overflows
 
+### Playing Series in Sequences
+FieldStation42 supports playing series in a sequence, based on the alpha-numeric ordering of the video files on disk. Sequences are named, so that you can have multiple sequences with the same name. Sequences are declared in time slots in your station's configuration file, like so:
+
+```json
+"21": {"tags" : "my_show", "sequence": "my_sequence"},
+```
+
+For more information on how to order your shows to be played as a series, [see this wiki page](https://github.com/shane-mason/FieldStation42/wiki/Playing-Series-in-Sequence).
+
 ## Additional Details
 
 ### About scheduler_increment
