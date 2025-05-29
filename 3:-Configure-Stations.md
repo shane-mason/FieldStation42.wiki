@@ -8,7 +8,7 @@ If you are looking for how to get your channel to behave in a specific way, see 
 
 Here is the beginning of an example configuration for station1 that we made content for in the last section
 
-```
+```json
 {"station_conf" : {
     "network_name" : "station1",
     "channel_number": 1,
@@ -57,7 +57,7 @@ For more details on how to use these configuration options to make the channel b
 ## Schedule Configuration Section
 Schedules are configured in the `monday` through `sunday` elements of the station configuration and have the following structure:
 
-```
+```json
     "monday": {
         "7":  {"tags": "cartoon"},
         "8":  {"tags": "cartoon"},
@@ -96,13 +96,13 @@ You can specify video files to play at the start of a programming block and/or a
 
 The following will play a start and end bump in the same slot:
 
-```
+```json
 "20": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
 ```
 
 The following will play a start bump in one time slot and an end bump in a different time slot. This pattern wraps a time block in start and end bumps - allowing you to simulate programming blocks like Toonami and Adult Swim.
 
-```
+```json
 "22": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4"},
 "23": {"tags" : "adult_swim"},
 "24": {"tags" : "adult_swim", "end_bump": "caps/eb.mp4"},
