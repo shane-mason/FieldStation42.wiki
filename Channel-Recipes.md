@@ -9,7 +9,7 @@ In this example, we want to create a channel that works like traditional televis
 
 This is the default behavior of channels - but can be explicitly specified with the following configuration options:
 
-```
+```json
   "network_type": "standard"
   "schedule_increment": 30,
   "break_strategy": "standard",
@@ -27,7 +27,7 @@ If you do not specify these values in your configuration file, the defaults show
 
 In this scenario, no commercials are used and just a few bumps should be played between features. This is the way that movie channels and public broadcasting in the US works.
 
-```
+```json
   "network_type": "standard"
   "schedule_increment": 5,
   "break_strategy": "end",
@@ -39,7 +39,7 @@ Setting `schedule_increment` to `5` will cause shows to be padded to end in 5 mi
 
 In this scenario, no commercials or bumps are played at all, like in networks like CPAN, public access stations etc. Setting schedule_increment to 0 will result in no breaks at all (regardless of the values of `break_strategy` and `commercial_free`).
 
-```
+```json
   "network_type": "standard"
   "schedule_increment": 0
 ```
@@ -48,7 +48,7 @@ In this scenario, no commercials or bumps are played at all, like in networks li
 
 In this scenario, the channel will loop over a set of content, playing each in order. This is similar to how community bulletin boards and informational channels work. 
 
-```
+```json
 "network_type": "loop"
 ```
 
@@ -139,7 +139,7 @@ If fullscreen is set to false, you must set width and height. If fullscreen is s
 
 Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. This way, if you have the same number of images as messages, they will stay aligned. The following shows an example configuration that overrides these values.
 
-```
+```json
 {"station_conf" : {
     "network_name" : "Guide",
     "network_type" : "guide",
