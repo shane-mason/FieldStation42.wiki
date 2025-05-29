@@ -53,3 +53,24 @@ In this scenario, the channel will loop over a set of content, playing each in o
 ```
 
 Setting network type to loop will override any other values since loop channels do not have commercials or breaks of any kind.
+
+To get started, copy `loop.json` from `confs/examples/` into `confs` 
+
+`cp confs/examples/loop.json confs/`
+
+The example configuration provides the minimum configuration to enable the guide channel with the default view.
+
+```
+{"station_conf" : {
+    "network_name" : "MyLoop",
+    "network_type" : "loop",
+    "channel_number": 2,
+    "runtime_dir" : "runtime/loop",
+    "content_dir" : "catalog/loop",
+    "catalog_path": "catalog/loop.bin",
+    "schedule_path": "runtime/loop_schedule.bin"
+}}
+```
+
+About `content_dir`: Files in this directory will be read into the catalog when you run `station_42.py` and will be played in alpha-numeric order. 
+
