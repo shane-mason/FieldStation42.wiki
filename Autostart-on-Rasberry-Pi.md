@@ -6,7 +6,7 @@ Create the desktop file using nano editor (you can use any editor you like)
 
 and add the following content to the new file:
 
-```
+```ini
 [Desktop Entry]
 Name=FieldStation42
 Exec=/usr/bin/bash /path/to/repo/FieldStation42/fs42/hot_start.sh
@@ -20,7 +20,8 @@ To save the file, press `control-o` and then press enter. To exit nano, press `c
 ## Cable Box Configuration
 
 If you are using this with the cable box configuration, you would want hotstart.sh to look something like this:
-```
+
+```bash
 #/usr/bin/bash
 
 cd ~/FieldStation42
@@ -32,7 +33,7 @@ python3 fs42/pi/cable_box.py 1>/dev/null 2>/dev/null & disown
 
 If you want to be able to view output and see what's happening, this is what I use:
 
-```
+```bash
 #/usr/bin/bash
 
 cd ~/FieldStation42
