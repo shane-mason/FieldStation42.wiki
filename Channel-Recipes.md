@@ -102,6 +102,7 @@ The guide channel's appearance is controlled through a set of parameters. The de
     "fullscreen": false
     "width" : 720,
     "height": 480,
+    "window_decorations" : false
 
     "top_bg" : "blue3",
     "bottom_bg" : "blue4",
@@ -138,6 +139,8 @@ The guide channel's appearance is controlled through a set of parameters. The de
 
 ### Note on Fullscreen
 If fullscreen is set to false, you must set width and height. If fullscreen is set to true, it will ignore width and height.
+
+Setting `window_decorations` to true will cause the guide channel to display with a title bar and buttons to close, minimize and maximize, like a normal window. This is useful for debugging, so is set to false by default.
 
 ### Note on Messages & Images
 
