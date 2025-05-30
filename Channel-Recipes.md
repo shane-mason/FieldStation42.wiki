@@ -132,7 +132,7 @@ The guide channel's appearance is controlled through a set of parameters. The de
 
     "schedule_row_count" : 3,
     
-   "normalize_title": true
+    "normalize_title": true
 
 ```
 
