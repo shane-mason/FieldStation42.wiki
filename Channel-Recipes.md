@@ -98,6 +98,7 @@ The example configuration provides the minimum configuration to enable the guide
 The guide channel's appearance is controlled through a set of parameters. The default parameters can be overridden. To override a parameter, just put it into the configuration file with the new value. The following parameters (shown with their default values) are available:
 
 ```json
+
     "fullscreen": false
     "width" : 720,
     "height": 480,
@@ -129,7 +130,10 @@ The guide channel's appearance is controlled through a set of parameters. The de
     "footer_messages" : ["You are watching FieldStation42", "Now with cable mode."],
     "footer_height" : 50,
 
-    "schedule_row_count" : 3
+    "schedule_row_count" : 3,
+    
+   "normalize_title": true
+
 ```
 
 ### Note on Fullscreen
@@ -150,3 +154,4 @@ Images are displayed on the upper left side of the guide interface, while messag
     "images": ["runtime/guide/image0.png", "runtime/guide/image1.png", "runtime/guide/image2.png"] 
 }}
 ```
+You have to make sure that all these paths exist, or the build will fail or the guide will fail to start.
