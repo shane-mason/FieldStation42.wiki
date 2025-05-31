@@ -43,3 +43,14 @@ xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
 xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
 ```
 This will open 2 xterm windows that will run the scripts and stay open even if the the scripts close.
+
+The following script will run all the services, including OSD and the remote control webapp.
+
+```bash
+xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
+xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
+xterm -bg blue -fg white -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0; bash" &
+sleep 30
+DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
+```
+
