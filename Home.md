@@ -12,7 +12,7 @@ FieldStation42 is an alpha-software product - which means that it is just at the
 # Advanced Topics
 
 * [Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
-* [Experimental: Scrolling Guide Channel ](https://github.com/shane-mason/FieldStation42/wiki/Guide-Channel)
-* [Looping Channels ](https://github.com/shane-mason/FieldStation42/wiki/Loop-Channels)
+* [Channel Recipes ](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
+* [On Screen Display (OSD) ](https://github.com/shane-mason/FieldStation42/wiki/On-Screen-Display-(OSD)-Setup)
 * [Liquid Scheduler ](https://github.com/shane-mason/FieldStation42/wiki/Liquid-Scheduler)
 * [Changing Channel From Script ](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script)
