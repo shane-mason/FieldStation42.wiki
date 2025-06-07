@@ -77,9 +77,9 @@ This parameter enables playing series in a sequence, based on the alpha-numeric 
 
 In this example, we have declared that the videos in my_show folder are a series made up of episodes that are in alpha-numeric order on disk. Only files that are considered part of the series should be included in this folder. The folder my_show will be read recursively to build out the sequence episode list.
 
-```json
+
 #### Sequence start and end points
-```
+
 
 In this use case, you want to run multiple sequences of a show, but want them to be on different intervals and playing different parts of the series. Consider the case above, where you want new episodes to play in primetime while old episodes are playing on syndication.
 
