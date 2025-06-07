@@ -1,6 +1,6 @@
 ## About the Scheduler:
 
-FieldStation42s scheduler was code-named `Liquid Scheduler` due to the conceptual way it works to fill the schedule. The first scheduler only allowed for fixed duration of either 30, 60 or 120 minutes per show to keep schedules aligned. 
+FieldStation42s scheduler was code-named `Liquid Scheduler` due to the conceptual way it works to fill the schedule. The first scheduler only allowed for fixed duration of either 30, 60 or 120 minutes per show to keep schedules aligned. This was a very rigid approach that only supported network style television. Liquid Scheduler lets you make fluid schedules.
 
 ### Flexible Schedule Increments
 
@@ -40,17 +40,17 @@ The FS42 scheduler allows for a broad set of optional time slot configurations, 
 ```
 
 ### Time slot `start_bump` and `end_bump`
-This parameter sets a specific bump to be played at the start of a time slot. The specified bump will be played once at the start of the time slot and wont be repeated (unless its also part of the general bump pool). The same is true for `end_bump`, except it will only be played once at the end of the time slot. 
+These parameters allow you to set specific bumps to play at the start or end of a time slot. For `start_bump`, the specified bump will be played once at the start of the time slot and wont be repeated (unless its also part of the general bump pool). The same is true for `end_bump`, except it will only be played once at the end of the time slot. 
 
 The following will play a start and end bump in the same slot:
 
-```
+```json
 "20": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
 ```
 
 The following will play a start bump in one time slot and an end bump in a different time slot. This pattern wraps a time block in start and end bumps - allowing you to simulate programming blocks like Toonami and Adult Swim.
 
-```
+```json
 "20": {"tags" : "adult_swim", "start_bump": "caps/sb.mp4"},
 "22": {"tags" : "adult_swim"},
 "22": {"tags" : "adult_swim", "end_bump": "caps/eb.mp4"},
@@ -59,5 +59,12 @@ The following will play a start bump in one time slot and an end bump in a diffe
 To use this, file paths are relative to the stations `content_dir`. So, in this case, I have a folder named `caps` inside of this stations content folder. Use a different folder than your standard bump folder and don't use the folder as a tag, or else your start and end bumps could be used in normal programming.  
 
 
-### 
+### Time slot `commercial_dir` and `bump_dir`
+These parameters allow you to set directories to use for break content for a time slot. When used, the station `commercial_dir` or `break_dir` will be overridden and break content will only be pulled from the specified directories.
+
+You can use one, or both on a time slot, as in this Saturday morning cartoons example:
+
+```json
+"8": {"tags" : "saturday_cartoons", "commercial_dir" : "kids_commercials", "bump_dir": "sat_morning_bumps"},
+```
 
