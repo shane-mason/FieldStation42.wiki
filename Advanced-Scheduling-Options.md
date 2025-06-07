@@ -35,7 +35,7 @@ The FS42 scheduler allows for a broad set of optional time slot configurations, 
     "commercial_dir": "extra/myshow_commercials",
     "sequence": "prime",
     "sequence_start": 0.0,
-    "sequence_end": 
+    "sequence_end": 1.0
 },
 ```
 
