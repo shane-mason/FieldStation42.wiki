@@ -68,3 +68,27 @@ You can use one, or both on a time slot, as in this Saturday morning cartoons ex
 "8": {"tags" : "saturday_cartoons", "commercial_dir" : "kids_commercials", "bump_dir": "sat_morning_bumps"},
 ```
 
+### Time slot `sequence`
+This parameter enables playing series in a sequence, based on the alpha-numeric ordering of the video files on disk. Sequences are named, so that you can have multiple sequences with the same name. Sequences are declared in time slots in your station's configuration file, like so:
+
+"21": {"tags" : "my_show", "sequence": "my_sequence"},
+
+In this example, we have declared that the videos in my_show folder are a series made up of episodes that are in alpha-numeric order on disk. Only files that are considered part of the series should be included in this folder. The folder my_show will be read recursively to build out the sequence episode list.
+
+#### Sequence start and end points
+
+In this use case, you want to run multiple sequences of a show, but want them to be on different intervals and playing different parts of the series. Consider the case above, where you want new episodes to play in primetime while old episodes are playing on syndication.
+
+If we want to restrict the daily to older episodes, use the sequence_start and sequence_end properties.
+
+"17": {"tags" : "xfiles", "sequence": "daily", "sequence_start": 0.0, "sequence_end": 0.75},
+
+then, on Friday's, we have this entry:
+
+"21": {"tags" : "xfiles", "sequence": "prime", "sequence_start": 0.75, "sequence_end": 1.0},
+
+In this case, the xfiles-daily sequence will start on the first episode and play up-to 75% in the series. The 'xiles-prime` will start at the episode that is 75% of the way through the series and play to the end.
+
+Values are expressed as a percentage of the overall count of episodes in the series. Series sequences loop after they reach the sequence_end back to sequence_start and then play again to sequence_end.
+
+You can do a lot with sequences, so they are [documented in detail on this page](https://github.com/shane-mason/FieldStation42/wiki/Playing-Series-in-Sequence).
