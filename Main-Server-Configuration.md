@@ -59,8 +59,9 @@ mpv --input-ipc-server=/tmp/mpvsocket --idle --force-window
 
 and then set this in `conf/main_config.json`:
 
+```
 {
     "start_mpv": false
 }
-
+```
 before you start `field_player.py` - this will cause field_player to attach to the running instance you started in the terminal. Now, if MPV is having problems, you can see the output in the terminal.
