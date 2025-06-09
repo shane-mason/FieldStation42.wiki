@@ -48,3 +48,19 @@ Day parts are used in scheduling to restrict some content to specific time of da
         "overnight": {"start_hour": 2, "end_hour": 6}
     },
 ```
+
+### Debugging: Not starting MPV
+
+Sometimes its helpful to debug by starting MPV separately via the command line so you can see its output. You can start MPV with this command:
+
+```
+mpv --input-ipc-server=/tmp/mpvsocket --idle --force-window
+```
+
+and then set this in `conf/main_config.json`:
+
+{
+    "start_mpv": false
+}
+
+before you start `field_player.py` - this will cause field_player to attach to the running instance you started in the terminal. Now, if MPV is having problems, you can see the output in the terminal.
