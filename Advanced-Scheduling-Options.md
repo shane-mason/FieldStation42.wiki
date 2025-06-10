@@ -35,7 +35,8 @@ The FS42 scheduler allows for a broad set of optional time slot configurations, 
     "commercial_dir": "extra/myshow_commercials",
     "sequence": "prime",
     "sequence_start": 0.0,
-    "sequence_end": 1.0
+    "sequence_end": 1.0,
+    "random_tags": true
 },
 ```
 
@@ -67,6 +68,18 @@ You can use one, or both on a time slot, as in this Saturday morning cartoons ex
 ```json
 "8": {"tags" : "saturday_cartoons", "commercial_dir" : "kids_commercials", "bump_dir": "sat_morning_bumps"},
 ```
+
+### Time slot `random_tags`
+
+If tags are a list, this parameter tells the scheduler to select from the list at random. 
+
+```json
+"22": {"tags" : ["drama/show1", "drama/show2"], "random_tags" : true},
+```
+
+In this case, for any show that starts in during the 22:00 hour, the scheduler will randomly choose from the set of tags provided. If the tags are not a list, but a singular string, the `random_tags` parameter is void. 
+
+If this parameter is not set, or is false, the scheduler will select from the first tag for the first half of the slot and from the second for the last half of the slot.
 
 ### Time slot `sequence`
 This parameter enables playing series in a sequence, based on the alpha-numeric ordering of the video files on disk. Sequences are named, so that you can have multiple sequences with the same name. Sequences are declared in time slots in your station's configuration file, like so:
