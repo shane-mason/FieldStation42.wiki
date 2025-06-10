@@ -151,6 +151,31 @@ Station catalogs are a binary representation of the video files stored in the st
 
 *NOTE:* If you update your content, you will need to rebuild the catalog using `station_42.py` with the `--rebuild_catalog` option specified.
 
+### About Clip Shows
+
+By default, clip shows are one-hour long. In this example, `quickstop` will be 30 minutes since it specifies a duration, but `variety` will target 60 minutes as the default.
+
+```json
+"clip_shows" : [{"tags" : "quickstop", "duration": 30}, "variety"}],
+```
+
+In the following case, both will have 30 minute target runtimes:
+
+```json
+"clip_shows" : [{"tags" : "quickstop", "duration": 30}, {"tags" : "variety", "duration": 30}],
+```
+and you can use them alone or together like this in the schedule:
+
+```json
+        "11": {"tags" : "quickstop"},
+        "12": {"tags": ["variety", "quickstop"]},
+        "13": {"tags" : "variety"},
+```
+
+Which will results in 2 episodes of `quickstop` during the 11 slot, an episode of `variety` at noon, an episode of `quickstop` at 12:30 then two episodes of `variety` starting at 13:00 and 13:30.
+
+For the actual target for the duration of main content, it looks at your stations break strategy and then calculates how much of the slot to fill with content clips vs breaks. With a traditional network with commercials and bumps, it will try and fill 73% of the specified minutes with actual content and the rest with breaks. If it is commercial free, it will try to fill 95% and if commercial and break free (where `schedule_increment = 0`), then it will try to fill the entire duration.
+
 ### About Sign Off events
 A signoff event is specified by assigning a time slot to `{'event' : 'signoff'}` and will cause the video file specified by `sign_off_video` to be played once at the top of the hour. If `off_air_video` is specified, then the remainder of the hour will be filled by looping `off_air_video`. These video files are not provided by FieldStation42, so you'll need to add your own if you want to use them in your setup. If you don't want to use them, just remove them from the configurations.
 
