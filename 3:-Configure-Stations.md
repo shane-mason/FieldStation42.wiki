@@ -42,7 +42,11 @@ Let's take a closer look at these configuration options:
 * `content_dir`: The top level folder for your stations content. See the section on content for more information on how these folders should be laid out.
 * `commercial_dir`: Path to the folder that holds commercials for the station. This folder should be a sub-folder of `content_dir`. This folder should contain a mix of content with duration between 15 to 90 seconds each.
 * `bump_dir`: Path to the folder that hold station promos and bumps for the station. This folder should be a sub-folder of `content_dir` and should contain a mix of content with duration between 2 and 90 seconds to enable schedules that fit to the time slots.
-* `clip_shows`: A list of folders inside `content_dir` that should be treated as a clip show. Clip shows are different from regular shows in that instead of being made of full episodes that get commercials cut into them, they are made up of shorter clips that will be put together with commercials between them. You should want this when its important that commercials don't get put into the middle of a segment - like a music video or sketch comedy.
+* `clip_shows`: A list of folders inside `content_dir` that should be treated as a clip show. Clip shows are different from regular shows in that instead of being made of full episodes that get commercials cut into them, they are made up of shorter clips that will be put together with commercials between them. You should want this when its important that commercials don't get put into the middle of a segment - like a music video or sketch comedy. The default duration is one hour. Clip shows can also be a object that specifies a duration in minutes:
+
+```json
+"clip_shows" : [{"tags" : "quickshow", "duration": 30}, "variety"}],
+```
 
 * `runtime_dir`: Path to the folder that will be used to store the weekly schedule for the station. Its a good practice to leave this inside a folder like `runtime/channel_name` unless you have a good reason to do something different. If the folder doesn't exist, FieldStation42 will attempt to create it.
 * `schedule_path`: Path to the binary representation of the schedule. This is used by the user interface (UX) to view station schedules. Its a good practice to name this `runtime/channel_name_schedule.bin` unless you have a good reason.
