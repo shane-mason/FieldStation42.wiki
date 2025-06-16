@@ -1,4 +1,4 @@
-FieldStation42 supports playing series in a sequence, based on the alpha-numeric ordering of the video files on disk. Sequences are named, so that you can have multiple sequences with the same name. Sequences are declared in time slots in your station's configuration file, like so:
+FieldStation42 supports playing series in a sequence, based on the alpha-numeric ordering of the video files on disk. Sequences are named, so that you can have multiple sequences from the same series or show. Sequences are declared in time slots in your station's configuration file, like so:
 
 ```json
 "21": {"tags" : "my_show", "sequence": "my_sequence"},
