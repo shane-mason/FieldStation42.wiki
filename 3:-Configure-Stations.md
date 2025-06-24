@@ -28,6 +28,7 @@ Here is the beginning of an example configuration for station1 that we made cont
     "sign_off_video": "runtime/signoff.mp4",
     "off_air_video": "runtime/off_air_pattern.mp4",
     "standby_image": "runtime/standby.png",
+    "be_right_back_media" : "runtime/brb.png",
 ...
 ```
 Let's take a closer look at these configuration options:
