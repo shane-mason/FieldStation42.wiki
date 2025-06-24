@@ -75,7 +75,6 @@ The scheduler will pad time by cutting commercials into the episodes so they hit
 
 Clip shows are another one hour block type. Instead of being made by cutting commercials into a main episode, they are made by stitching short clips together with commercials in between. These are useful for situations where you don't want a commercial cut into the middle of a segment (like in a music video or sketch comedy) or when you don't have full episodes but still want parts of the show to play. Clip shows should be in their own folders.
 
-Feature length blocks of up to 2 hours are supported in folders listed in the `two_hour` configuration for each station. Do not mix one hour block content in folders with content over one hour. 
 
 ## Commercials & Bumps
 To pad shows correctly so they start and end on the hour and half-hour, FieldStation42 works best if you have a variety of commercials and bumps. Commercials are typically 15 to 60 seconds. Bumps are things like station identifications and can range anywhere from a second to a minute. The scheduler will try hard to pad video playtime to be accurate on time boundaries, but without a variety of content in the commercial and bump folders, there may be short gaps at the hour boundary during playback. 
