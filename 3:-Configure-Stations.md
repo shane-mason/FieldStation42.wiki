@@ -54,6 +54,7 @@ Let's take a closer look at these configuration options:
 * `sign_off_video`: A video that will be played once for the channel if a sign-off event is specified. This might be the national anthem, a station promo or whatever works for you. It should be under 1 hour in length. The remainder of the hour that has the sign off event will be filled with the `off_air_video`.
 * `off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
+* `be_right_back_media`: An image or movie file that will be played if there are small gaps at the end of a show before the next scheduled time. This can happens when it can't find filler content (commercials) to fill short gaps (10 to 20 seconds). Any movie files used for this should be at least 30 seconds long.
 * `break_duration`: Target duration for commercial breaks in seconds - defaults to 120 seconds.
 * `panscan`: If you want to use panscan functionality, define this parameter and set it to the correct float value. A value of 1.0 will fill top/bottom ad left/right.
 
