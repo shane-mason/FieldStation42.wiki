@@ -8,13 +8,13 @@ station_42.py is used to manage catalogs and channels. If you start it with no o
 To build or rebuild catalogs from your station configurations, run `station_42` with the `-r` or `--rebuild_catalogs` option. If you don't specify any network names, all catalogs will be (re)built:
 
 ```
-python3 station_42.py --rebuild_catalogs
+python3 station_42.py --rebuild_catalog
 ```
 
 If you specify one or more valid network names as defined in your station's configuration file. The following will rebuild the catalog for 3 stations: WarpTV, MovieTV and ClassiclTV
 
 ```
-python3 station_42.py --rebuild_catalogs WarpTV MovieTV ClassiclTV
+python3 station_42.py --rebuild_catalog WarpTV MovieTV ClassiclTV
 ```
 
 ## Other Helpful Catalog Arguments
