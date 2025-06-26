@@ -21,13 +21,8 @@ FS42 offers several other helpful arguments for working with catalogs:
 - `-p` or `--print_cat` - this options will print the catalog for the specified station.
 - `-c` or `--check_catalogs` - this option will run basic checks on the specified stations.
 
-| Short| Long        | Description                 |
-| ---- | ----------- | --------------------------- |
-| -p   | --print_cat | Prints the spefic   |
-| -w   | --add_week  | Adds a week to schedule(s)  |
-| -m   | --add_month | Adds a month to schedule(s) |
 
-### Building Schedules
+## Building Schedules
 There are three different options for building scedules
 
 | Short| Long        | Description                 |
@@ -48,7 +43,7 @@ You can also choose one or more specific stations by network name to update:
 python3 station_42.py --add_day WarpTV 
 ```
 
-### Deleting Schedules
+## Deleting Schedules
 To delete schedules, use the `-x` or `--delete_schedules` option. If you don't specify any network names, all schedules will be deleted.
 
 ```
@@ -62,7 +57,7 @@ python3 station_42.py --delete_schedules WarpTV MovieTV ClassiclTV
 ```
 
 
-### Scan Sequences
+## Scan Sequences
 When you add new sequences to your configurations, you'll need to scan for them using the `-a` or `--scan_sequences` options. If you do not specify any network names, all networks will be scanned.
 
 ```
@@ -75,7 +70,7 @@ or you can specify one or more stations by network name:
 python3 station_42.py --scan_sequences WarpTV Indie42
 ```
 
-### Rebuilding Sequences
+## Rebuilding Sequences
 To restart all your sequences, you can use the `-q` or `--rebuild_sequences` option. Just like the other options above, if you don't specify a name, if will rebuild all sequences:
 
 ```
