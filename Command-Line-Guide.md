@@ -18,9 +18,15 @@ python3 station_42.py --rebuild_catalogs WarpTV MovieTV ClassiclTV
 ### Building Schedules
 There are three different options for building scedules
 
-- `-d` or `--add_day`  : adds a day to the schedule
-- `-w` or `--add_week` : adds a week to the schedule
-- `-m` or `--add_month`: adds a month to the schedule
+- `-d` or `--add_day`  : adds a day to the schedule(s)
+- `-w` or `--add_week` : adds a week to the schedule(s)
+- `-m` or `--add_month`: adds a month to the schedule(s)
+
+| Short| Long        |
+| ---- | ----------- |
+| -d   | --add_day   |
+| -w   | --add_week  |
+| -m   | --add_month |
 
 
 ### Deleting Schedules
