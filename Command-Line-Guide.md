@@ -18,10 +18,6 @@ python3 station_42.py --rebuild_catalogs WarpTV MovieTV ClassiclTV
 ### Building Schedules
 There are three different options for building scedules
 
-- `-d` or `--add_day`  : adds a day to the schedule(s)
-- `-w` or `--add_week` : adds a week to the schedule(s)
-- `-m` or `--add_month`: adds a month to the schedule(s)
-
 | Short| Long        | Description                 |
 | ---- | ----------- | --------------------------- |
 | -d   | --add_day   | Adds a day to schedule(s)   |
@@ -53,3 +49,28 @@ You can also specify network names to delete:
 python3 station_42.py --delete_schedules WarpTV MovieTV ClassiclTV
 ```
 
+
+### Scan Sequences
+When you add new sequences to your configurations, you'll need to scan for them using the `-a` or `--scan_sequences` options. If you do not specify any network names, all networks will be scanned.
+
+```
+python3 station_42.py --scan_sequences
+```
+
+or you can specify one or more stations by network name:
+
+```
+python3 station_42.py --scan_sequences WarpTV Indie42
+```
+
+### Rebuilding Sequences
+To restart all your sequences, you can use the `-q` or `--rebuild_sequences` option. Just like the other options above, if you don't specify a name, if will rebuild all sequences:
+
+```
+python3 station_42.py --rebuild_sequences
+```
+or you can specify network names to rebuild sequences for:
+
+```
+python3 station_42.py --rebuild_sequences WarpTV
+```
