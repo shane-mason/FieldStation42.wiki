@@ -22,12 +22,23 @@ There are three different options for building scedules
 - `-w` or `--add_week` : adds a week to the schedule(s)
 - `-m` or `--add_month`: adds a month to the schedule(s)
 
-| Short| Long        |
-| ---- | ----------- |
-| -d   | --add_day   |
-| -w   | --add_week  |
-| -m   | --add_month |
+| Short| Long        | Description                 |
+| ---- | ----------- | --------------------------- |
+| -d   | --add_day   | Adds a day to schedule(s)   |
+| -w   | --add_week  | Adds a week to schedule(s)  |
+| -m   | --add_month | Adds a month to schedule(s) |
 
+If you do not specify any network names, all schedules will be updated. 
+
+```
+python3 station_42.py --add_day
+```
+
+You can also choose one or more specific stations by network name to update:
+
+```
+python3 station_42.py --add_day WarpTV 
+```
 
 ### Deleting Schedules
 To delete schedules, use the `-x` or `--delete_schedules` option. If you don't specify any network names, all schedules will be deleted.
