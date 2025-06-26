@@ -2,6 +2,8 @@
 
 ## Running station_42.py
 
+station_42.py is used to manage catalogs and channels. If you start it with no options or arguments, it will start with a clickable text-based user interface. This interface only covers basic features, the command line exposes the complete capabilities.
+
 ### (Re)Building Catalogs
 To build or rebuild catalogs from your station configurations, run `station_42` with the `-r` or `--rebuild_catalogs` option. If you don't specify any network names, all catalogs will be (re)built:
 
