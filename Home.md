@@ -13,6 +13,7 @@ FieldStation42 is an alpha-software product - which means that it is just at the
 
 * [Advanced Scheduling Options](https://github.com/shane-mason/FieldStation42/wiki/Advanced-Scheduling-Options)
 * [Channel Recipes ](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
+* Command Line Guide
 * [Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
 * [On Screen Display (OSD) ](https://github.com/shane-mason/FieldStation42/wiki/On-Screen-Display-(OSD)-Setup)
 * [Liquid Scheduler ](https://github.com/shane-mason/FieldStation42/wiki/Liquid-Scheduler)
