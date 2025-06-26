@@ -15,6 +15,18 @@ If you specify one or more valid network names as defined in your station's conf
 python3 station_42.py --rebuild_catalogs WarpTV MovieTV ClassiclTV
 ```
 
+## Other Helpful Catalog Arguments
+FS42 offers several other helpful arguments for working with catalogs:
+
+- `-p` or `--print_cat` - this options will print the catalog for the specified station.
+- `-c` or `--check_catalogs` - this option will run basic checks on the specified stations.
+
+| Short| Long        | Description                 |
+| ---- | ----------- | --------------------------- |
+| -p   | --print_cat | Prints the spefic   |
+| -w   | --add_week  | Adds a week to schedule(s)  |
+| -m   | --add_month | Adds a month to schedule(s) |
+
 ### Building Schedules
 There are three different options for building scedules
 
