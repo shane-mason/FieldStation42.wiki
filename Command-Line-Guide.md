@@ -18,12 +18,12 @@ python3 station_42.py --rebuild_catalogs WarpTV MovieTV ClassiclTV
 ## Other Helpful Catalog Arguments
 FS42 offers several other helpful arguments for working with catalogs:
 
-- `-p` or `--print_cat` - this options will print the catalog for the specified station.
+- `-p` or `--printcat` - this options will print the catalog for the specified station.
 - `-c` or `--check_catalogs` - this option will run basic checks on the specified stations.
 
 
 ## Building Schedules
-There are three different options for building scedules
+There are three different options for building schedules
 
 | Short| Long        | Description                 |
 | ---- | ----------- | --------------------------- |
@@ -40,7 +40,7 @@ python3 station_42.py --add_day
 You can also choose one or more specific stations by network name to update:
 
 ```
-python3 station_42.py --add_day WarpTV 
+python3 station_42.py --add_week WarpTV 
 ```
 
 ## Deleting Schedules
@@ -81,3 +81,9 @@ or you can specify network names to rebuild sequences for:
 ```
 python3 station_42.py --rebuild_sequences WarpTV
 ```
+
+## Other Helpful Scheduling Arguments
+FS42 offers several other helpful arguments for working with schedule:
+
+- `-u` or `--print_schedule` - this options will print the schedule for the specified station for the current day.
+- `-s` or `--schedule` - this option will print a summary of schedule extents for each station
