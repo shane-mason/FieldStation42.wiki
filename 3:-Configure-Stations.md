@@ -202,3 +202,9 @@ Scrambled channels apply an FFMPEG filter to the video stream. The following fil
 - `severe_noise` - intense noise with green saturation
 - `wavy` - a neat wavy pattern with good obfuscation
 - `random_block`- random block replacement distortion
+
+Example:
+
+```json
+"video_scramble_fx": "horizontal_line",
+```
