@@ -14,7 +14,9 @@ The following shows the default configuration.
         "overnight": {"start_hour": 2, "end_hour": 6}
     },
     "date_time_format" : "%Y-%m-%dT%H:%M:%S",
-    "time_format" : "%H:%M"
+    "time_format" : "%H:%M",
+    "db_path": "runtime/fs42_fluid.db",
+    "start_mpv": true
 }
 ```
 
