@@ -194,11 +194,11 @@ If a time slot is not specified, it will be considered as off-air for schedule c
 
 Scrambled channels apply an FFMPEG filter to the video stream. The following filters are available:
 
-`horizontal_line` - classic cable horizontal line scrambling
-`diagonal_lines` - deep scrambling effect with good obfuscation
-`static_overlay` - static distortion overlay with rapid effects and pink saturation
-`pixel_block` - heavy pixelation with random blocks
-`color_inversion` - horizontal bars with inverted colors
-`severe_noise` - intense noise with green saturation
-`wavy` - a neat wavy pattern with good obfuscation
-`random_block`- random block replacement distortion
+- `horizontal_line` - classic cable horizontal line scrambling
+- `diagonal_lines` - deep scrambling effect with good obfuscation
+- `static_overlay` - static distortion overlay with rapid effects and pink saturation
+- `pixel_block` - heavy pixelation with random blocks
+- `color_inversion` - horizontal bars with inverted colors
+- `severe_noise` - intense noise with green saturation
+- `wavy` - a neat wavy pattern with good obfuscation
+- `random_block`- random block replacement distortion
