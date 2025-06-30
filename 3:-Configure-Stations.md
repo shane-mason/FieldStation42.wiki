@@ -57,7 +57,7 @@ Let's take a closer look at these configuration options:
 * `be_right_back_media`: An image or movie file that will be played if there are small gaps at the end of a show before the next scheduled time. This can happens when it can't find filler content (commercials) to fill short gaps (10 to 20 seconds). Any movie files used for this should be at least 30 seconds long.
 * `break_duration`: Target duration for commercial breaks in seconds - defaults to 120 seconds.
 * `panscan`: If you want to use panscan functionality in MPV, define this parameter and set it to the correct float value. A value of 1.0 will fill top/bottom ad left/right. 
-* `video_keepaspet`: If you want to tell MPV to not keep the videos aspect ratio, but to try and fill the screen, set this to false. It will be true if not set.
+* `video_keepaspect`: If you want to tell MPV to not keep the videos aspect ratio, but to try and fill the screen, set this to false. It will be true if not set.
 * `video_scramble_fx`: If you want to make the channel into a scrambled channel, set this field to one of the valid values `horizontal_line`, `diagonal_lines`,`static_overlay`,`pixel_block`,`color_inversion`,`severe_noise`,`wavy` or `random_block`. See below for details.
 
 For more details on how to use these configuration options to make the channel behavior what you are looking for, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
