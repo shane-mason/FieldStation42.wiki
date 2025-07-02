@@ -15,11 +15,15 @@ If you are using a Raspberry Pi, ensure you are using the latest version of Rasp
 ## Step 1: Clone the Repo
 Clone the repo from github using the standard git command:
 
-`git clone https://github.com/shane-mason/FieldStation42`
+```
+git clone https://github.com/shane-mason/FieldStation42
+```
  
 or, if you have github client installed:
 
-`gh repo clone shane-mason/FieldStation42`
+```
+gh repo clone shane-mason/FieldStation42
+```
 
 This will create a folder named `FieldStation42` with the base contents of the repository.
 
@@ -27,16 +31,20 @@ This is the working folder for your installation - all commands should be run fr
 
 FieldStation42 is growing fast, so there will be new features added frequently. To keep up with latest updates, make a backup of your working folder and pull changes from the repository. To pull changes, go to the top level of the repository and issue:
 
-`git pull`
+```
+git pull
+```
 
 ## Step 2: Run the install script
 From the `FieldStation42` folder, run the following command:
 
-`bash install.sh`
+```
+bash install.sh
+```
 
 This will install a python virtual environment (required on Raspian), install python dependencies and create runtime and catalog folders. 
 
-The python virtual environment is required on RaspianOS because it uses a managed python install. You will need to activate this environment before running FieldStation42 (as described in the next sections). Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
+The python virtual environment is required with Raspberry Pi OS because it uses a managed python install. You will need to activate this environment before running FieldStation42 (as described in the next sections). Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
 
 ```
 Virtual environment does not contain activate script - this is an error
@@ -47,7 +55,7 @@ This could be common on Raspian Lite installs, so if you see this error, check t
 
 The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
 
-## Note on the virtual environment
+## Notes on Using the Virtual Environment
 Raspberry Pi has a managed Python installation which requires the use of virtual environments to install Python dependencies. You will need to always activate the virtual environment in your shell before running any FieldStation42 commands. The process for activating it is very simple, just issue the following in your terminal from the repo folder before starting fs42:
 
 ```
