@@ -67,6 +67,11 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
 
 ```json
     "monday": {
+        "0": {"tags" : "late"},
+        "1": {"tags" : "late"},
+        "2": {"tags" : "late"},
+        "3": {"event" : "signoff"}
+
         "7":  {"tags": "cartoon"},
         "8":  {"tags": "cartoon"},
         "9":  {"tags": "sitcom"},
@@ -85,10 +90,6 @@ Schedules are configured in the `monday` through `sunday` elements of the statio
         "21": {"tags" : "sitcom"},
         "22": {"tags" : "special", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
         "23": {"tags" : "movie"},
-        "0": {"tags" : "late"},
-        "1": {"tags" : "late"},
-        "2": {"tags" : "late"},
-        "3": {"event" : "signoff"}
     },
 ```
 In generalized terms, we use a scheme where the hour number is used as the key and the value points to a 'tag' or path of the form: `catalog/channel1/tag` - Tags are hints that the scheduler will use to select content as it builds out the schedule. 
