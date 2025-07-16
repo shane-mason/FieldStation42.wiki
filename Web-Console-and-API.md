@@ -15,7 +15,7 @@ General server configurations are available in `main_config.json`, with the defa
 
 To start the server for build-time usage, start station_42 like this:
 
-```json
+```python
 python3 station_42.py --server
 ```
 
