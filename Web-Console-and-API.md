@@ -35,7 +35,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /summary/**
   - Returns a summary of all stations, including catalog and schedule info.
   - **Example:**
-    - `http://localhost:8080/summary/`
+    - `http://localhost:4242/summary/`
   - **Response Type:**
     - Object with key `summary_data` containing a list of station summary objects.
   - **Example Response:**
@@ -63,7 +63,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /summary/stations**
   - Returns a list of all station network names.
   - **Example:**
-    - `http://localhost:8080/summary/stations`
+    - `http://localhost:4242/summary/stations`
   - **Response Type:**
     - Object with key `network_names` containing a list of strings.
   - **Example Response:**
@@ -75,7 +75,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /summary/schedules**
   - Returns schedule summaries for all stations.
   - **Example:**
-    - `http://localhost:8080/summary/schedules`
+    - `http://localhost:4242/summary/schedules`
   - **Response Type:**
     - Object with key `schedule_summaries` containing a list of schedule summary objects.
   - **Example Response:**
@@ -86,7 +86,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /summary/schedules/{network_name}**
   - Returns schedule summary for a specific station.
   - **Example:**
-    - `http://localhost:8080/summary/schedules/PublicDomain`
+    - `http://localhost:4242/summary/schedules/PublicDomain`
   - **Response Type:**
     - Object with key `schedule_summary` containing a schedule summary object.
   - **Example Response:**
@@ -98,7 +98,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /summary/catalogs**
   - Returns catalog entry counts for all stations.
   - **Example:**
-    - `http://localhost:8080/summary/catalogs`
+    - `http://localhost:4242/summary/catalogs`
   - **Response Type:**
     - Object with key `catalog_summaries` containing a list of catalog summary objects.
   - **Example Response:**
@@ -110,7 +110,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /stations/{network_name}**
   - Returns configuration for a specific station.
   - **Example:**
-    - `http://localhost:8080/stations/PublicDomain`
+    - `http://localhost:4242/stations/PublicDomain`
   - **Response Type:**
     - Object with keys `network_name` and `station_config` (station config is a nested object).
   - **Example Response:**
@@ -122,7 +122,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /catalogs/{network_name}**
   - Returns all catalog entries for a station.
   - **Example:**
-    - `http://localhost:8080/catalogs/PublicDomain`
+    - `http://localhost:4242/catalogs/PublicDomain`
   - **Response Type:**
     - Object with keys `network_name` and `catalog_entries` (list of catalog entry objects).
   - **Example Response:**
@@ -133,7 +133,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /catalogs/search/{network_name}?query=foo**
   - Search catalog entries for a station by query string.
   - **Example:**
-    - `http://localhost:8080/catalogs/search/PublicDomain?query=foo`
+    - `http://localhost:4242/catalogs/search/PublicDomain?query=foo`
   - **Response Type:**
     - Object with keys `network_name`, `query`, and `catalog_entries` (list of catalog entry objects).
   - **Example Response:**
@@ -145,7 +145,7 @@ This section describes the endpoints that are currently implemented in the Build
 - **GET /schedules/{network_name}?start=YYYY-MM-DDTHH:MM:SS&end=YYYY-MM-DDTHH:MM:SS**
   - Returns schedule blocks for a station, optionally filtered by start/end ISO datetime.
   - **Example:**
-    - `http://localhost:8080/schedules/PublicDomain?start=2025-07-13T00:00:00&end=2025-07-14T00:00:00`
+    - `http://localhost:4242/schedules/PublicDomain?start=2025-07-13T00:00:00&end=2025-07-14T00:00:00`
   - **Response Type:**
     - Object with keys `network_name` and `schedule_blocks` (list of schedule block objects).
   - **Example Response:**
