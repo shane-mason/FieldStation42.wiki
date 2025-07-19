@@ -17,14 +17,11 @@ Here is the beginning of an example configuration for station1 that we made cont
     "schedule_increment": 30,
     "break_strategy": "standard",
     
-    "catalog_path" : "catalog/indie42_catalog.bin",
     "content_dir" : "catalog/indie42_catalog",
     "commercial_dir" : "commercial",
     "bump_dir" : "bump",
     "clip_shows" : [""],
 
-    "runtime_dir" : "runtime/indie42",
-    "schedule_path": "runtime/indie42_schedule.bin",
     "sign_off_video": "runtime/signoff.mp4",
     "off_air_video": "runtime/off_air_pattern.mp4",
     "standby_image": "runtime/standby.png",
@@ -39,18 +36,15 @@ Let's take a closer look at these configuration options:
 * `schedule_increment`: Specify in minutes what increments shows should be buffered to. The default is 30 minutes if not set, which means that shows will be buffered to end in 30 minute increments. If you do not want to use any commercials or bumps at all, set this to 0.
 * `commercial_free` : Bumps will be used to fill the gaps - no commercials will be used for this station if set to true.
 * `break_strategy`: The strategy that should be used for ads and station breaks when `schedule_increment` is not 0. Options include 'standard' and 'end'. With `standard`, commercials and bumps are interspersed within the show. If set to `end`, all breaks will be put at the end of the show.
-* `catalog_path`: FieldStation42 generates this file after it inspecting videos stored in the content folders - it is a binary file that stored metadata about each video and is used to generate schedules. Each station should have a uniquely named catalog_path.
 * `content_dir`: The top level folder for your stations content. See the section on content for more information on how these folders should be laid out.
-* `commercial_dir`: Path to the folder that holds commercials for the station. This folder should be a sub-folder of `content_dir`. This folder should contain a mix of content with duration between 15 to 90 seconds each.
-* `bump_dir`: Path to the folder that hold station promos and bumps for the station. This folder should be a sub-folder of `content_dir` and should contain a mix of content with duration between 2 and 90 seconds to enable schedules that fit to the time slots.
-* `clip_shows`: A list of folders inside `content_dir` that should be treated as a clip show. Clip shows are different from regular shows in that instead of being made of full episodes that get commercials cut into them, they are made up of shorter clips that will be put together with commercials between them. You should want this when its important that commercials don't get put into the middle of a segment - like a music video or sketch comedy. The default duration is one hour. Clip shows can also be a object that specifies a duration in minutes:
+* `commercial_dir`: Path to the folder that holds commercials for the station. This folder should be a sub-folder of `content_dir`. This folder should contain a mix of content with a duration between 15 and 90 seconds each.
+* `bump_dir`: Path to the folder that hold station promos and bumps for the station. This folder should be a sub-folder of `content_dir` and should contain a mix of content with a duration between 2 and 90 seconds to enable schedules that fit the time slots.
+* `clip_shows`: A list of folders inside `content_dir` that should be treated as a clip show. Clip shows are different from regular shows in that instead of being made of full episodes that get commercials cut into them, they are made up of shorter clips that will be put together with commercials between them. You should want this when commercials mustn't get put into the middle of a segment, like a music video or sketch comedy. The default duration is one hour. Clip shows can also be an object that specifies a duration in minutes:
 
 ```json
 "clip_shows" : [{"tags" : "quickshow", "duration": 30}, "variety"}],
 ```
 
-* `runtime_dir`: Path to the folder that will be used to store the weekly schedule for the station. Its a good practice to leave this inside a folder like `runtime/channel_name` unless you have a good reason to do something different. If the folder doesn't exist, FieldStation42 will attempt to create it.
-* `schedule_path`: Path to the binary representation of the schedule. This is used by the user interface (UX) to view station schedules. Its a good practice to name this `runtime/channel_name_schedule.bin` unless you have a good reason.
 * `sign_off_video`: A video that will be played once for the channel if a sign-off event is specified. This might be the national anthem, a station promo or whatever works for you. It should be under 1 hour in length. The remainder of the hour that has the sign off event will be filled with the `off_air_video`.
 * `off_air_video`: A video that will looped when the station is off air. A station is off air anytime that there is no scheduled content.
 * `standby_image`: A static image that will be played if the station has technical difficulties and can't restart itself within 2 seconds.
