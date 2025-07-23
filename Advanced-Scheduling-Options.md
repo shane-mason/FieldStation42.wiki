@@ -147,7 +147,7 @@ This parameter lets you change the schedule increment for this time slot. For ex
 "21": {"tags": "short_shows", "schedule_increment": 15}
 ```
 
-This only effects the schedule_increment on slots it is declared, otherwise the station level increment is used. You should choose multiple of 60 minutes and ensure all shows in the tag are shorter than the `schedule_increment` or you will likely end up with schedule overrun. 
+This only effects the schedule_increment on slots it is declared, otherwise the station level increment is used. You should choose factors or multiples of 60 minutes (2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 120, 180 and so on) and ensure all shows in the tag are shorter than the `schedule_increment` or you will likely end up with schedule overrun. 
 
 ---
 
