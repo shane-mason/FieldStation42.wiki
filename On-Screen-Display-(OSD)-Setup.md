@@ -1,44 +1,55 @@
-FieldStation42 has a feature that enables you to display the channel number and channel name on channel change. Currently, this needs to be started and ran separately, but future versions will have this integrated with the `field_player` startup.
+# 🖥️ On-Screen Display (OSD) Setup
 
-To run the OSD service, change to the the FielStation42 repo, activate your virtual environment and run the following command:
+FieldStation42 includes an On-Screen Display (OSD) feature to show the channel number and name when you change channels. (Future versions will integrate this with `field_player` startup, but for now, it runs separately.)
 
-```
+---
+
+## ▶️ Running the OSD Service
+
+1. Change to your FieldStation42 repo directory.
+2. Activate your virtual environment.
+3. Start the OSD service:
+
+```sh
 DISPLAY=:0 python3 fs42/osd/main.py
 ```
 
-This will start the OSD service and will update when you change channels.
+The OSD will update automatically when you change channels.
 
-## Configuration
+---
 
-The OSD service is highly configurable, including location, font properties and layout options. The default configuration is located in the FieldStation42 repository at `osd/osd.json`:
+## ⚙️ Configuration
 
-```
+The OSD is highly configurable—location, font, color, and layout can all be customized. The default config is at `osd/osd.json`:
+
+```json
 [
   {
     "halign": "LEFT",
     "valign": "TOP",
     "font_size": 40,
-    "text_color": [ 0, 255, 0, 200 ],
+    "text_color": [0, 255, 0, 200],
     "format_text": "{channel_number} - {network_name}"
   }
 ]
 ```
 
-Other examples are included in `osd/examples`. 
+> More examples: see `osd/examples` in the repo.
 
-## Startup Configuration
-You can easily configure the OSD service to start on boot by adding a line to `hot_start.sh` and following the process [described here](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi).
+---
 
-Add the following line to your startup:
+## 🚦 Startup Configuration
 
-```
+To launch the OSD on boot, add this line to `hot_start.sh` (see the [Autostart guide](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)):
+
+```sh
 DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
 ```
 
-Note: If you can start it from the command line, but adding it to `hot_start.sh` doesn't seem to work, you can add a short sleep before startup and it should work fine.
+> **Tip:** If it works from the command line but not from `hot_start.sh`, add a short sleep before starting:
 
-```
-#start the field player and then sleep
+```sh
+# Start the field player, then wait
 sleep 30
 DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
 ```
