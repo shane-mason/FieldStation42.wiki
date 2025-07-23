@@ -1,46 +1,82 @@
-Channels need schedules to run, and that's where FieldStation42s new 'LiquidScheduler` comes into play.
 
-## Flexible, Fluid Scheduling
-Up to now, FS42 has supported a very naive notion of scheduling: that most shows are 30 minutes, 1 hour or 2 hours in duration. This works perfectly well for traditional broadcast networks, but does not expand to the concepts of cable television with a broader array of network types. 
+# Generating Schedules
 
-Liquid Scheduler allows full controls over scheduler increments by introducing the configuration concept of `schedule_increment=N` where N is the number of minutes in duration. Meaning, schedules will be generated to always end on those increments. For example, traditional networks tend to use 30 minute blocks, meaning most shows are 30, 60, 90 or 120 minutes in length, but may occasionally go to longer, but always tend to end on an even increment of 30 minutes. A movie channel may only have 5 minute increments with a few short bumps in between. Other channels may have no buffering, breaks or station identifications at all.
+FieldStation42 generates and plays schedules just like traditional TV. Schedules are built from each station's catalog, which is created by scanning the station's `content_dir` and mapping files to tags in the configuration.
 
+## 1. Build the Catalog
+After configuring your stations, build the catalog. Always activate the virtual environment first:
 
-### Generating A Schedule
-The main tool for interacting with schedules is `station_42.py` - remember to activate the env first with:
-
-```
+```bash
 source env/bin/activate
 ```
 
-Print the start and end times for schedules for each station with the `-s` or `--schedule` option
-```
-python3 station_42.py -s
+Then build the catalog with:
+
+```bash
+python3 station_42.py --rebuild_catalog
 ```
 
-Add one day to the schedule with the `-d` or `--day` options
-```
-python3 station_42.py -d
+Or use the short option:
+
+```bash
+python3 station_42.py -r
 ```
 
-Add one week to the schedule with the `-w` or `--week` options
-```
-python3 station_42.py -w
-```
+## 2. Generate Schedules
 
-Delete all schedules with the `-x` or `--delete_schedules` options
-```
-python3 station_42.py -x
-```
+Channels need schedules to run, and that's where FieldStation42's 'LiquidScheduler' comes into play.
 
-This process will load each station's catalog and the hints provided in the configuration files to build the schedule, which will be written to a binary file in the station's configured `runtime_dir`
+
+### Flexible, Fluid Scheduling
+LiquidScheduler gives you full control over schedule increments using the `schedule_increment=N` setting (N = minutes). Schedules will always end on these increments. For example:
+- Traditional networks use 30-minute blocks (shows are 30, 60, 90, or 120 minutes, etc.)
+- Movie channels may use 5-minute increments
+- Some channels may have no buffering, breaks, or station IDs at all
+
+
+### Schedule Management Commands
+The main tool for managing schedules is `station_42.py`. (Remember to activate the virtual environment first!)
+
+- **Show schedule start/end times:**
+  ```bash
+  python3 station_42.py -s
+  # or
+  python3 station_42.py --schedule
+  ```
+
+- **Add one day to the schedule:**
+  ```bash
+  python3 station_42.py -d
+  # or
+  python3 station_42.py --day
+  ```
+
+- **Add one week to the schedule:**
+  ```bash
+  python3 station_42.py -w
+  # or
+  python3 station_42.py --week
+  ```
+
+- **Delete all schedules:**
+  ```bash
+  python3 station_42.py -x
+  # or
+  python3 station_42.py --delete_schedules
+  ```
+
+Each command loads the station's catalog and configuration hints to build or update the schedule, which is then written to the system database.
+
 
 ## Updating Content
 
-*NOTE:* The catalog is not rebuilt from the content directory each time you run `station_42.py` since it can take a long time on large collections. If you update your content, you will need to rebuild the catalog using `station_42.py` using the `--rebuild_catalog` option. This will cause the program to ignore the catalog file on disk and construct a new catalog.
+> **Note:** The catalog is not rebuilt automatically every time you run `station_42.py` (to save time on large collections). If you add or update content, rebuild the catalog with:
+>
+> ```bash
+> python3 station_42.py --rebuild_catalog
+> ```
 
-`python3 station_42.py --rebuild_catalog`
 
 ## Next Steps
 
-* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
+- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
