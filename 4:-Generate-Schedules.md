@@ -1,5 +1,5 @@
 
-# Generating Schedules
+# Catalogs & Schedules
 
 FieldStation42 generates and plays schedules just like traditional TV. Schedules are built from each station's catalog, which is created by scanning the station's `content_dir` and mapping files to tags in the configuration.
 
