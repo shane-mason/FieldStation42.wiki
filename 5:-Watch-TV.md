@@ -1,36 +1,61 @@
-## Starting the player
-To start the player, change to the top level of the report and activate the python virtual environment
 
-`source env/bin/activate`
+# Watching TV with FieldStation42
 
-And then run the player with:
+## 1. Start the Player
 
-`python3 field_player.py`
+From the top level of your FieldStation42 folder, activate the Python virtual environment:
 
-It will automatically start playing the scheduled content for the first configured channel.
-
-Note: This will fail if you have not already generated catalogs and schedules using `station_42.py`
-
-## Changing the station
-The player monitors the plain text file `runtime/channel.socket` for commands to change the channel and will change to the next station configured in `main_config` in `confs/fieldStation42_conf.py` if any content is found there - or you can use the following command to cause the player to change to channel 3:
-
-`echo {\"command\": \"direct\", \"channel\": 3} > runtime/channel.socket`
-
-You can also open `runtime/channel.socket` in a text editor and enter the following json snippet (change 3 to whatever number you want to change to)
-
-`{"command": "direct", "channel": 3}`
-
-The following command will cause the player to tune up or down respectively
-
-```
-{"command": "up", "channel": -1}
-```
-and 
-```
-{"command": "down", "channel": -1}
+```bash
+source env/bin/activate
 ```
 
-## Remote Control & Scripting
-FieldStation42 has a built in remote-control wit a web-based interface. See [this page](https://github.com/shane-mason/FieldStation42/wiki/Web-Based-Remote) for setting up and using the built-in web-based remote control.
+Then start the player:
 
-It also supports integration through scripting. See [this page](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) for more information about integrating with `channel.socket` and monitoring status from external programs.
+```bash
+python3 field_player.py
+```
+
+The player will automatically begin playing the scheduled content for the first configured channel.
+
+> **Note:** Make sure you have already generated catalogs and schedules using `station_42.py` before starting the player.
+
+
+## 2. Changing Channels
+
+FieldStation42 offers several ways to change channels:
+
+### A. Web Server API
+By default, the player starts a web server on port 4242 (unless you use the `--noserver` option). You can change channels by visiting or calling these URLs:
+
+- `http://localhost:4242/player/channels/up` &nbsp;→&nbsp; Tune channel up
+- `http://localhost:4242/player/channels/down` &nbsp;→&nbsp; Tune channel down
+- `http://localhost:4242/player/channels/42` &nbsp;→&nbsp; Direct tune to channel 42
+
+### B. Plain Text File Commands
+The player monitors the file `runtime/channel.socket` for channel change commands. You can:
+
+- Change to channel 3:
+  ```bash
+  echo '{"command": "direct", "channel": 3}' > runtime/channel.socket
+  ```
+- Or, open `runtime/channel.socket` in a text editor and enter:
+  ```json
+  {"command": "direct", "channel": 3}
+  ```
+
+- Tune up or down:
+  ```json
+  {"command": "up", "channel": -1}
+  ```
+  ```json
+  {"command": "down", "channel": -1}
+  ```
+
+
+## 3. Remote Control & Scripting
+
+FieldStation42 includes a built-in web-based remote control. See the [Web-Based Remote guide](https://github.com/shane-mason/FieldStation42/wiki/Web-Based-Remote) for setup and usage.
+
+You can also integrate with external scripts and programs:
+- [Web Console and API](https://github.com/shane-mason/FieldStation42/wiki/Web-Console-and-API)
+- [Changing Channel From Script](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) (for using and monitoring `channel.socket`)
