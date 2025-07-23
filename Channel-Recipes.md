@@ -22,10 +22,10 @@ FieldStation42 is powerful and flexible, but that can make configuration a bit c
 
 | Option            | Description                                                                 |
 |-------------------|-----------------------------------------------------------------------------|
-| `network_type`    | "standard" (default), "loop", or "guide"                                   |
-| `schedule_increment` | Show end times (e.g., 30 = on the hour/half-hour)                        |
-| `break_strategy`  | `standard` = breaks throughout, `end` = breaks only at end                  |
-| `commercial_free` | `false` = commercials + bumps, `true` = bumps only                          |
+| network_type    | "standard" (default), "loop", or "guide"                                   |
+| schedule_increment | Show end times (e.g., 30 = on the hour/half-hour)                        |
+| break_strategy  | `standard` = breaks throughout, `end` = breaks only at end                  |
+| commercial_free | `false` = commercials + bumps, `true` = bumps only                          |
 
 *If omitted, these defaults are used.*
 
