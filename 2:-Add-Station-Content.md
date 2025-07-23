@@ -77,16 +77,8 @@ If `pre` or `post` are missing, regular bump content is used instead.
 ## Content Formats and Durations
 
 Supported video formats:
-- mp4
-- mpg
-- mpeg
-- avi
-- mov
-- mkv
+- mp4, mpg, mpeg, avi, mov, mkv, webp
 
-
-
-**Clip shows** are another one-hour block type, made by stitching short clips together with commercials in between. These are useful for music videos, sketch comedy, or when you don't have full episodes. Place clip shows in their own folders.
 
 <img width="290" height="370" alt="fs42_laugh" src="https://github.com/user-attachments/assets/1d43e2bd-20ee-475b-a124-1def695e9645" />
 
