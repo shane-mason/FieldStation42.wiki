@@ -22,10 +22,9 @@ Or use the short option:
 python3 station_42.py -r
 ```
 
-<img width="200" height="200" alt="fs42_brb" src="https://github.com/user-attachments/assets/196343a0-5727-4879-8a87-f3895da46009" />
-
-
 ## 2. Generate Schedules
+
+<img width="200" height="200" alt="fs42_brb" src="https://github.com/user-attachments/assets/196343a0-5727-4879-8a87-f3895da46009" />
 
 Channels need schedules to run, and that's where FieldStation42's 'LiquidScheduler' comes into play.
 
