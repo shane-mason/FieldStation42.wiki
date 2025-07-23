@@ -1,26 +1,33 @@
-FieldStation42 provides a very simple mechanism to allow external scripts and programs to make requests to change the channel. While playing, field_player monitors `runtime/channel.socket` for JSON formatted commands. This is a plain text file, so you can use a text editor to directly enter text or you can write to it directly from a program or script.
+# 📡 Changing Channel from a Script
 
-The following command would cause the player to attempt to change to channel 42. If channel 42 is configured, it will stay on the same channel.
+FieldStation42 makes it easy for external scripts and programs to change the channel. The player (`field_player.py`) monitors `runtime/channel.socket` for JSON-formatted commands. This is a plain text file, so you can use a text editor or write to it from any script.
 
+---
+
+## 🔄 Channel Change Commands
+
+**Direct tune to channel 42:**
+```json
+{"command": "direct", "channel": 42}
 ```
-{"command": "direct", "channel" : 42}
-```
 
-In this example, it will cause the player to tune up one channel:
-
-```
+**Tune up one channel:**
+```json
 {"command": "up", "channel": -1}
 ```
 
-In this example, it will cause the player to tune down one channel:
-
-```
+**Tune down one channel:**
+```json
 {"command": "down", "channel": -1}
 ```
 
-To incorporate this into your own script, just have it write JSON string out to that file. Here is an example in python:
+---
 
-```
+## 🐍 Example: Change Channel from Python
+
+You can write a command to the socket file from your own script. Example in Python:
+
+```python
 import json
 
 as_object = {"command": "direct", "channel": 42}
@@ -29,23 +36,26 @@ with open('runtime/channel.socket', 'w') as fp:
     fp.write(as_str)
 ```
 
+---
 
-# Reading Player Status
+## 📺 Reading Player Status
 
-The player also publishes its current status so that external scripts can monitor. Status is published as JSON onjects to `runtime/play_status.socket`.
+The player also publishes its current status for external scripts to monitor. Status is published as JSON objects to `runtime/play_status.socket`.
 
-In this example, the player is actively playing MyStation on channel 42
-
-```
+**Example: Player is actively playing MyStation on channel 42**
+```json
 {"status": "playing", "network_name": "MyStation", "channel_number": 42, "timestamp": "2025-02-03T08:13:46.431558"}
 ```
-In this example, the player in not playing:
-```
+
+**Example: Player is not playing**
+```json
 {"status": "stopped", "network_name": "", "channel_number": -1, "timestamp": "2025-02-03T08:13:46.431558"}
 ```
 
-# Why use plain text file? Why not a web service or real Unix sockets?
+---
 
-There are some drawbacks to using plain text files for inter-process communication, most notably that there isn't anything preventing read-during-write. If a read is performed on a partial file that is in the process of being written, it could cause an error condition. This is unlikely to happen and I've tried to make the field_player robust to that.
+## ❓ Why Use a Plain Text File?
 
-This problem is solved with IPC mechanisms like Unix sockets and web requests, but I opted for simplicity here because the group of makers that have been working with FieldStation42 come from a broad array of background and I wanted it to be as simple as possible. Since it is a TV simulator, the impacts from the risk are very low. It would be very simple to integrate another IPC mechanism in place, so if you have a use case, post a feature request under the `Issues` tab above.
+Plain text files are simple and accessible for all users, regardless of programming background. While there are some drawbacks (like the risk of reading a file mid-write), FieldStation42 is designed to be robust against these issues. For most use cases, the simplicity outweighs the risks.
+
+> **Tip:** For advanced integration, FieldStation42 also provides a full webserver and API for channel changes and more. See the [Web Console and API guide](https://github.com/shane-mason/FieldStation42/wiki/Web-Console-and-API) for details.
