@@ -39,6 +39,7 @@ Here is the start of an example configuration for `station1`:
 | **network_name** | Display name for the station. Must be unique across all stations. |
 | **channel_number** | The channel number (used for ordering and switching). |
 | **network_type** | Type of network. Options: `standard`, `guide`, `loop`. |
+|**schedule_offset** | Offset in minutes from the start of the hour. If you set this to 5 for example, showtimes will have 5-minute offsets (so 12:05, 12:35, 1:05, and so on)
 | **schedule_increment** | (minutes) Shows are buffered to end on these increments. Default is 30. Set to 0 for no commercials or bumps. |
 | **commercial_free** | If true, only bumps are used to fill gaps (no commercials). |
 | **break_strategy** | How ads and breaks are scheduled. `standard` (interspersed) or `end` (all at end of show). |
