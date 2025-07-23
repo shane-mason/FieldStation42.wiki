@@ -57,7 +57,7 @@ Here is the start of an example configuration for `station1`:
 | **video_scramble_fx** | Set to one of: `horizontal_line`, `diagonal_lines`, `static_overlay`, `pixel_block`, `color_inversion`, `severe_noise`, `wavy`, `random_block` to scramble the channel (see below). |
 
 
-For more details and advanced usage, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes).
+For more details and advanced usage, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes) and [advanced scheduling options](https://github.com/shane-mason/FieldStation42/wiki/Advanced-Scheduling-Options).
 
 
 ## Schedule Configuration
