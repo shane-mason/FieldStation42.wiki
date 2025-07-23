@@ -1,160 +1,180 @@
-As FieldStation42 has grown and expanded, it has become very powerful and flexible. While this gives a lot of flexibility, it also makes it a bit more complex. In this tutorial, we'll show you how to configure stations for the behavior you are looking for.
+# 🍳 Channel Recipes for FieldStation42
 
-## Recipe 1: Traditional network television
+FieldStation42 is powerful and flexible, but that can make configuration a bit complex. This guide provides easy-to-follow "recipes" for common channel behaviors—just copy, tweak, and go!
 
-In this example, we want to create a channel that works like traditional television networks. These types of stations have the following charactaristics:
+---
 
-* Schedules are rather rigid, almost always ending in 30 minute increments
-* Shows have commercials and bumps interspersed through and between shows 
+## 📺 Recipe 1: Traditional Network Television
 
-This is the default behavior of channels - but can be explicitly specified with the following configuration options:
+**Characteristics:**
+- Rigid schedules (shows end on the hour/half-hour)
+- Commercials and bumps between/within shows
 
+**Config Example:**
 ```json
-  "network_type": "standard"
+{
+  "network_type": "standard",
   "schedule_increment": 30,
   "break_strategy": "standard",
-  "commercial_free": false,
+  "commercial_free": false
+}
 ```
 
-* `network_type` determines options are "standard" "loop" and "guide" - if not specified it will default to standard.
-* `schedule_increment` determines what end time will be scheduled for the show. If set to 30 minutes, shows will always end on the hour or half hour.
-* `break_strategy` determines how breaks are scheduled. Setting this to standard means that commercials and bumps will be interspersed through the show, while setting it to 'end' would mean that they are only shown at the end of the feature.
-* `commercial_free` determines if commercials or just bumps should be used to pad the time.
+| Option            | Description                                                                 |
+|-------------------|-----------------------------------------------------------------------------|
+| `network_type`    | "standard" (default), "loop", or "guide"                                   |
+| `schedule_increment` | Show end times (e.g., 30 = on the hour/half-hour)                        |
+| `break_strategy`  | `standard` = breaks throughout, `end` = breaks only at end                  |
+| `commercial_free` | `false` = commercials + bumps, `true` = bumps only                          |
 
-If you do not specify these values in your configuration file, the defaults shown above will be used.
+*If omitted, these defaults are used.*
 
-## Recipe 2: Movie Channel or public broadcasting
+---
 
-In this scenario, no commercials are used and just a few bumps should be played between features. This is the way that movie channels and public broadcasting in the US works.
+## 🎬 Recipe 2: Movie Channel / Public Broadcasting
 
+- No commercials, just a few bumps between features (like HBO, PBS)
+
+**Config Example:**
 ```json
-  "network_type": "standard"
+{
+  "network_type": "standard",
   "schedule_increment": 5,
   "break_strategy": "end",
-  "commercial_free": true,
+  "commercial_free": true
+}
 ```
-Setting `schedule_increment` to `5` will cause shows to be padded to end in 5 minute increments (1:00, 1:05, 1:10 etc) (which will ensure that breaks between shows are always less than 5 minutes). Setting `break_strategy:` to `end` will cause all break to happen at the end of the show instead of being interspersed evenly. Finally, setting `commercial_free` to `true` ensures that only bumps will be used to pad times.
+- `schedule_increment: 5` = breaks < 5 min
+- `break_strategy: end` = all breaks at end
+- `commercial_free: true` = only bumps
 
-## Recipe 3: No Breaks
+---
 
-In this scenario, no commercials or bumps are played at all, like in networks like CPAN, public access stations etc. Setting schedule_increment to 0 will result in no breaks at all (regardless of the values of `break_strategy` and `commercial_free`).
+## 🚫 Recipe 3: No Breaks
 
+- No commercials or bumps (e.g., C-SPAN, public access)
+
+**Config Example:**
 ```json
-  "network_type": "standard"
+{
+  "network_type": "standard",
   "schedule_increment": 0
+}
+```
+- `schedule_increment: 0` = no breaks at all
+
+---
+
+## 🔁 Recipe 4: Looping Channels
+
+- Channel loops over a set of content in order (like bulletin boards)
+
+**Config Example:**
+```json
+{
+  "network_type": "loop"
+}
+```
+- Looping channels ignore other break/commercial settings
+
+**Quick Start:**
+```sh
+cp confs/examples/loop.json confs/
 ```
 
-## Recipe 4: Looping Channels
-
-In this scenario, the channel will loop over a set of content, playing each in order. This is similar to how community bulletin boards and informational channels work. 
-
+**Minimal Loop Channel Config:**
 ```json
-"network_type": "loop"
-```
-
-Setting network type to loop will override any other values since loop channels do not have commercials or breaks of any kind.
-
-To get started, copy `loop.json` from `confs/examples/` into `confs` 
-
-`cp confs/examples/loop.json confs/`
-
-The example configuration provides the minimum configuration to enable a loop channel:
-
-```json
-{"station_conf" : {
-    "network_name" : "MyLoop",
-    "network_type" : "loop",
+{
+  "station_conf": {
+    "network_name": "MyLoop",
+    "network_type": "loop",
     "channel_number": 2,
-    "runtime_dir" : "runtime/loop",
-    "content_dir" : "catalog/loop",
+    "runtime_dir": "runtime/loop",
+    "content_dir": "catalog/loop",
     "catalog_path": "catalog/loop.bin",
     "schedule_path": "runtime/loop_schedule.bin"
-}}
+  }
+}
+```
+- Files in `content_dir` are played in alpha-numeric order.
+
+---
+
+## 🗺️ Recipe 5: The Guide Channel
+
+> **Note:** The guide channel is still in development and may change.
+
+**Quick Start:**
+```sh
+cp confs/examples/guide.json confs/
 ```
 
-About `content_dir`: Files in this directory will be read into the catalog when you run `station_42.py` and will be played in alpha-numeric order. 
-
-## Recipe 5: The Guide Channel
-
-Note: The guide channel is still in development and subject to change.
-
-Copy `guide.json` from `confs/examples/` into `confs` 
-
-`cp confs/examples/guide.json confs/`
-
-The example configuration provides the minimum configuration to enable the guide channel with the default view.
-
+**Minimal Guide Channel Config:**
 ```json
-{"station_conf" : {
-    "network_name" : "Guide",
-    "network_type" : "guide",
+{
+  "station_conf": {
+    "network_name": "Guide",
+    "network_type": "guide",
     "channel_number": 3,
-    "runtime_dir" : "runtime/guide",
-    "play_sound" : true,
+    "runtime_dir": "runtime/guide",
+    "play_sound": true,
     "sound_to_play": "runtime/path/file.mp3"
-}}
+  }
+}
 ```
 
-The guide channel's appearance is controlled through a set of parameters. The default parameters can be overridden. To override a parameter, just put it into the configuration file with the new value. The following parameters (shown with their default values) are available:
+### Guide Channel Appearance Options
 
+Override any of these in your config:
 ```json
-
-    "fullscreen": false
-    "width" : 720,
-    "height": 480,
-    "window_decorations" : false
-
-    "top_bg" : "blue3",
-    "bottom_bg" : "blue4",
-
-    "pad" : 10,
-
-    "messages" : ["Hello FieldStation42\nGuide preview", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
-    "message_rotation_rate" : 10,
-    "message_fg" : "white",
-    "message_font_family" : "Arial", 
-    "message_font_size" : 25,
-
-    "images": [],
-
-    "network_font_family" : "Arial",
-    "network_font_size" : 12,
-
-    "schedule_font_family" : "Arial",
-    "schedule_font_size" : 12,
-    "schedule_highlight_fg" : "yellow",
-    "schedule_fg" : "white",
-
-    "schedule_border_width" : 4,
-    "schedule_border_relief" : "raised",
-
-    "footer_messages" : ["You are watching FieldStation42", "Now with cable mode."],
-    "footer_height" : 50,
-
-    "schedule_row_count" : 3,
-    
-    "normalize_title": true
-
+{
+  "fullscreen": false,
+  "width": 720,
+  "height": 480,
+  "window_decorations": false,
+  "top_bg": "blue3",
+  "bottom_bg": "blue4",
+  "pad": 10,
+  "messages": ["Hello FieldStation42\nGuide preview", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
+  "message_rotation_rate": 10,
+  "message_fg": "white",
+  "message_font_family": "Arial",
+  "message_font_size": 25,
+  "images": [],
+  "network_font_family": "Arial",
+  "network_font_size": 12,
+  "schedule_font_family": "Arial",
+  "schedule_font_size": 12,
+  "schedule_highlight_fg": "yellow",
+  "schedule_fg": "white",
+  "schedule_border_width": 4,
+  "schedule_border_relief": "raised",
+  "footer_messages": ["You are watching FieldStation42", "Now with cable mode."],
+  "footer_height": 50,
+  "schedule_row_count": 3,
+  "normalize_title": true
+}
 ```
 
-### Note on Fullscreen
-If fullscreen is set to false, you must set width and height. If fullscreen is set to true, it will ignore width and height.
+- `fullscreen: true` ignores width/height
+- `window_decorations: true` = normal window (good for debugging)
 
-Setting `window_decorations` to true will cause the guide channel to display with a title bar and buttons to close, minimize and maximize, like a normal window. This is useful for debugging, so is set to false by default.
+#### Messages & Images
+- Images: upper left; Messages: upper right; both rotate at `message_rotation_rate` seconds
+- Match number of images/messages to keep them aligned
 
-### Note on Messages & Images
-
-Images are displayed on the upper left side of the guide interface, while messages are displayed on the upper right. They rotate at the same rate, set to default of 10s. This way, if you have the same number of images as messages, they will stay aligned. The following shows an example configuration that overrides these values.
-
+**Example with custom messages/images:**
 ```json
-{"station_conf" : {
-    "network_name" : "Guide",
-    "network_type" : "guide",
+{
+  "station_conf": {
+    "network_name": "Guide",
+    "network_type": "guide",
     "channel_number": 3,
-    "runtime_dir" : "runtime/guide",
-    "content_dir" : "catalog/indie42_catalog/commercial/December",
-    "messages" : ["FieldStation42\nCable Entertainment", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
-    "images": ["runtime/guide/image0.png", "runtime/guide/image1.png", "runtime/guide/image2.png"] 
-}}
+    "runtime_dir": "runtime/guide",
+    "content_dir": "catalog/indie42_catalog/commercial/December",
+    "messages": ["FieldStation42\nCable Entertainment", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
+    "images": ["runtime/guide/image0.png", "runtime/guide/image1.png", "runtime/guide/image2.png"]
+  }
+}
 ```
-You have to make sure that all these paths exist, or the build will fail or the guide will fail to start.
+> ⚠️ Make sure all paths exist, or the build/guide may fail to start.
