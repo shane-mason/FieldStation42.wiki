@@ -22,7 +22,7 @@ Liquid Scheduler keeps schedules aligned using the `schedule_increment=N` settin
 | 47 min      | 60 min (buffered)            | 50 min (buffered)          |
 | 78 min      | 90 min (buffered)            | 80 min (buffered)          |
 
-> Works with existing configs—no updates required for default.
+> This setting can be overridden at the time-slot level. Read more to learn about setting properties on time slots.
 
 
 ---
@@ -54,6 +54,7 @@ Here’s an example time slot using many advanced parameters:
   "sequence": "prime",
   "sequence_start": 0.0,
   "sequence_end": 1.0,
+  "schedule_increment": 30,
   "random_tags": true,
   "video_scramble_fx": "color_inversion"
 }
@@ -137,6 +138,16 @@ Here, `sequence_start` and `sequence_end` are percentages of the total episode c
 
 > For more, see the [Playing Series in Sequence guide](https://github.com/shane-mason/FieldStation42/wiki/Playing-Series-in-Sequence).
 
+---
+
+## 📺 Time Slot `schedule_increment`
+This parameter lets you change the schedule increment for this time slot. For example, if you want to have 15 minute programming shows for the hour, you can do this:
+
+```json
+"21": {"tags": "short_shows", "schedule_increment": 15}
+```
+
+This only effects the schedule_increment on slots it is declared, otherwise the station level increment is used. You should choose multiple of 60 minutes and ensure all shows in the tag are shorter than the `schedule_increment` or you will likely end up with schedule overrun. 
 
 ---
 
