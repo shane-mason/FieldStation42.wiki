@@ -17,6 +17,8 @@ If you specify one or more valid network names as defined in your station's conf
 python3 station_42.py --rebuild_catalog WarpTV MovieTV ClassiclTV
 ```
 
+Note: Rebuilding a catalog will also delete the schedules for that channel - you will need to add time to schedule after rebuilding.
+
 ## Other Helpful Catalog Arguments
 FS42 offers several other helpful arguments for working with catalogs:
 
