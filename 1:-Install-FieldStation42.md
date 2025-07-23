@@ -1,3 +1,4 @@
+<img width="282" height="370" alt="fs42_thumbsup" src="https://github.com/user-attachments/assets/8fd30b09-d9a2-4c31-a08d-f7b815ae43a2" />
 
 ## Step 0: Prepare Your System
 
@@ -13,7 +14,6 @@ FieldStation42 runs on any modern Linux distribution, including Raspberry Pi OS 
   ```bash
   sudo apt-get install python3
   ```
-<img width="282" height="370" alt="fs42_thumbsup" src="https://github.com/user-attachments/assets/8fd30b09-d9a2-4c31-a08d-f7b815ae43a2" />
 
 - **Python 3 dependencies** (especially important on Raspberry Pi OS Lite):
   ```bash
