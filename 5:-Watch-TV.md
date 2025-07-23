@@ -22,6 +22,8 @@ The player will automatically begin playing the scheduled content for the first 
 
 ## 2. Changing Channels
 
+<img width="212" height="207" alt="fs42_news" src="https://github.com/user-attachments/assets/2bf9d778-4493-4381-b2ba-e110a46ff2d1" />
+
 FieldStation42 offers several ways to change channels:
 
 ### A. Web Server API
