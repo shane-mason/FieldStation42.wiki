@@ -84,15 +84,11 @@ Supported video formats:
 - mov
 - mkv
 
-FieldStation42 uses one-hour show blocks by default. These can be:
-- One show (over 30 minutes, under 60 minutes)
-- Two shows (each under 30 minutes)
 
-The scheduler pads time by inserting commercials so each block hits exactly 60 minutes.
 
 **Clip shows** are another one-hour block type, made by stitching short clips together with commercials in between. These are useful for music videos, sketch comedy, or when you don't have full episodes. Place clip shows in their own folders.
 
-
+<img width="290" height="370" alt="fs42_laugh" src="https://github.com/user-attachments/assets/1d43e2bd-20ee-475b-a124-1def695e9645" />
 
 ## Commercials & Bumps
 
