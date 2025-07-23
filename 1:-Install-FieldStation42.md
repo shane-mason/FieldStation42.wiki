@@ -1,86 +1,106 @@
-## Step 0: Install Linux
-FieldStation42 will run on any Linux install, including Raspberry Pi and Windows Linux Subsystem. Update your system to the latest version and:
 
-* Ensure MPV is installed and operational - FieldStation42 uses MPV for movie playback. After installing, test that your configuration can play video files from the command line.
-    * `sudo apt-get install mpv`
-* Ensure Python 3 is installed and up-to-date - FieldStation42 is written in Python and requires version 10 or greater to run.
-    * `sudo apt-get install python3`
-* Ensure all Python 3 dependencies are installed and up-to-date - this is especially important on Raspian Lite
-    * `sudo apt-get install python3-pip`
-    * `sudo apt-get install python3-venv`
+## Step 0: Prepare Your System
 
-### Note on Raspberry Pi
-If you are using a Raspberry Pi, ensure you are using the latest version of Raspian desktop - a fresh install will work best.
+FieldStation42 runs on any modern Linux distribution, including Raspberry Pi OS and Windows Subsystem for Linux (WSL). Before proceeding, update your system and ensure the following dependencies are installed:
 
-## Step 1: Clone the Repo
-Clone the repo from github using the standard git command:
+- **MPV** (for video playback):
+  ```bash
+  sudo apt-get install mpv
+  ```
+  After installing, test that you can play video files from the command line.
 
-```
+- **Python 3.10 or newer** (FieldStation42 requires Python 3.10+):
+  ```bash
+  sudo apt-get install python3
+  ```
+
+- **Python 3 dependencies** (especially important on Raspberry Pi OS Lite):
+  ```bash
+  sudo apt-get install python3-pip
+  sudo apt-get install python3-venv
+  ```
+
+> **Note for Raspberry Pi users:**
+> Use the latest version of Raspberry Pi OS Desktop for best results. A fresh install is recommended.
+
+
+## Step 1: Clone the Repository
+
+Clone the repository using one of the following commands:
+
+```bash
 git clone https://github.com/shane-mason/FieldStation42
 ```
- 
-or, if you have github client installed:
 
-```
+Or, if you have the GitHub CLI installed:
+
+```bash
 gh repo clone shane-mason/FieldStation42
 ```
 
-This will create a folder named `FieldStation42` with the base contents of the repository.
+This will create a folder named `FieldStation42` containing the project files. All commands should be run from inside this folder. File paths in configuration files are relative to this location.
 
-This is the working folder for your installation - all commands should be run from inside this folder and all file paths in station configuration files are relative from this location.
+To keep up with updates, back up your working folder and pull the latest changes regularly:
 
-FieldStation42 is growing fast, so there will be new features added frequently. To keep up with latest updates, make a backup of your working folder and pull changes from the repository. To pull changes, go to the top level of the repository and issue:
-
-```
+```bash
 git pull
 ```
 
-## Step 2: Run the install script
-From the `FieldStation42` folder, run the following command:
 
-```
+## Step 2: Run the Install Script
+
+From inside the `FieldStation42` folder, run:
+
+```bash
 bash install.sh
 ```
 
-This will install a python virtual environment (required on Raspian), install python dependencies and create runtime and catalog folders. 
+This script will:
+- Create a Python virtual environment (required, especially on Raspberry Pi OS)
+- Install Python dependencies
+- Create `runtime` and `catalog` folders
 
-The python virtual environment is required with Raspberry Pi OS because it uses a managed python install. You will need to activate this environment before running FieldStation42 (as described in the next sections). Note: In some reported cases, python doesn't create the scripts needed to activate the virtual environment runtime. If the installer detects this, it will print out the following error:
+> **Note:**
+> If you see the error below, it usually means `python3-venv` is missing:
+>
+> ```
+> Virtual environment does not contain activate script - this is an error
+> Ensure that python3-venv is installed and run the installer again.
+> ```
+>
+> Install any missing dependencies from Step 0, then re-run the installer.
 
-```
-Virtual environment does not contain activate script - this is an error
-Ensure that python3-venv is installed and run the installer again.
-```
+The `catalog` folder is for your channel content. The `runtime` folder is used by the program to store schedules and media.
 
-This could be common on Raspian Lite installs, so if you see this error, check that all python dependencies have been installed in Step 0 above. Generally, if all dependencies are installed, the error above will be resolved by running the installer again.
 
-The newly created catalog folder can be used to store channel content and the runtime folder is used by the program to store schedules and media.
+## Using the Virtual Environment
 
-## Notes on Using the Virtual Environment
-Raspberry Pi has a managed Python installation which requires the use of virtual environments to install Python dependencies. You will need to always activate the virtual environment in your shell before running any FieldStation42 commands. The process for activating it is very simple, just issue the following in your terminal from the repo folder before starting fs42:
+You must activate the virtual environment before running any FieldStation42 commands. From the repo folder, run:
 
-```
+```bash
 source env/bin/activate
 ```
-or 
-
-```
+or
+```bash
 . env/bin/activate
 ```
 
-Both commands tell the shell to adjust paths to use your environment for running python.
+Both commands will configure your shell to use the correct Python environment.
 
-If you only use your system for fs42, you can always add this to your `.bashrc` file so that its activated automatically every time you login:
+If you use your system primarily for FieldStation42, you can add this line to your `.bashrc` to activate the environment automatically on login:
 
-```
+```bash
 . ~/FieldStation42/env/bin/activate
 ```
 
-where `~/FieldStation42/env/bin/activate` is the path to your activate script.
+Replace the path above if your installation is in a different location.
 
-## Next Steps:
-Now that you have the system installed, the next steps will be to:
 
-* [2: Add station content](https://github.com/shane-mason/FieldStation42/wiki/2:-Add-Station-Content)
-* [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
-* [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
-* [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
+## Next Steps
+
+Once installed, continue with:
+
+- [2: Add station content](https://github.com/shane-mason/FieldStation42/wiki/2:-Add-Station-Content)
+- [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
+- [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
