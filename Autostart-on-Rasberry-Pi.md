@@ -1,10 +1,22 @@
-There are multiple ways to auto-start programs on the Raspberry Pi - in this tutorial we will focus on a single method using the desktop environment auto-start. We'll do this by creating an entry in the desktops autostart folder at `/etc/xdg/autostart/`
+xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
+xterm -bg blue -fg white -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0; bash" &
+sleep 30
 
-Create the desktop file using nano editor (you can use any editor you like)
+# 🚀 Autostart FieldStation42 on Raspberry Pi
 
-`sudo nano /etc/xdg/autostart/fieldstation42.desktop`
+There are several ways to auto-start programs on the Raspberry Pi. This guide covers the most user-friendly method: using the desktop environment's autostart folder.
 
-and add the following content to the new file:
+---
+
+## 1. Create an Autostart Entry
+
+Open a terminal and create a desktop entry using your favorite editor (here we use nano):
+
+```bash
+sudo nano /etc/xdg/autostart/fieldstation42.desktop
+```
+
+Paste the following content:
 
 ```ini
 [Desktop Entry]
@@ -12,39 +24,44 @@ Name=FieldStation42
 Exec=/usr/bin/bash /path/to/repo/FieldStation42/fs42/hot_start.sh
 ```
 
-where `/path/to/repo/` is a valid path to where you cloned the repository. `hot_start.sh` expects that the repository is cloned into `/home/username/FieldStation42` - if this is not where your repo lives, you will need to edit `hot_start.sh` to point to your location.
+Replace `/path/to/repo/` with the actual path to your FieldStation42 repository. By default, `hot_start.sh` expects the repo at `/home/username/FieldStation42`. If your repo is elsewhere, edit `hot_start.sh` to match.
 
-To save the file, press `control-o` and then press enter. To exit nano, press `control-x`. 
+To save in nano: press `Ctrl+O`, then `Enter`. To exit: press `Ctrl+X`.
 
+---
 
-## Cable Box Configuration
+## 2. Cable Box Configuration (Optional)
 
-If you are using this with the cable box configuration, you would want hotstart.sh to look something like this:
+If you're using the cable box setup, your `hot_start.sh` might look like this:
 
 ```bash
-#/usr/bin/bash
-
+#!/usr/bin/bash
 cd ~/FieldStation42
 . env/bin/activate
-
 python3 field_player.py 1>/dev/null 2>/dev/null & disown
 python3 fs42/pi/cable_box.py 1>/dev/null 2>/dev/null & disown
 ```
 
-If you want to be able to view output and see what's happening, this is what I use:
+---
+
+## 3. View Output in XTerm (Optional)
+
+If you want to see output and debug, use this version:
 
 ```bash
-#/usr/bin/bash
-
+#!/usr/bin/bash
 cd ~/FieldStation42
 . env/bin/activate
-
 xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
 xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
 ```
-This will open 2 xterm windows that will run the scripts and stay open even if the the scripts close.
+This opens two xterm windows that stay open even if the scripts exit.
 
-The following script will run all the services, including OSD and the remote control webapp.
+---
+
+## 4. Run All Services (OSD & Remote Control)
+
+To autostart everything, including OSD and the remote control webapp:
 
 ```bash
 xterm -bg black -fg yellow -hold -e "python3 fs42/pi/cable_box.py; bash" &
@@ -53,4 +70,8 @@ xterm -bg blue -fg white -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0
 sleep 30
 DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
 ```
+
+---
+
+> **Tip:** You can further customize your startup scripts to match your setup and preferences. For more advanced options, see the FieldStation42 documentation.
 
