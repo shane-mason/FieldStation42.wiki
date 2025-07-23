@@ -19,7 +19,7 @@ FieldStation42 is in early development (alpha), so setup takes a few steps and a
 
 ---
 
-<img width="419" height="314" alt="fs42_logo" src="https://github.com/user-attachments/assets/d3b16590-214d-494e-8c80-c6b224f9d9e9" />
+<img width="210" height="157" alt="fs42_logo" src="https://github.com/user-attachments/assets/d3b16590-214d-494e-8c80-c6b224f9d9e9" />
 
 ## 🛠️ Advanced Topics
 
