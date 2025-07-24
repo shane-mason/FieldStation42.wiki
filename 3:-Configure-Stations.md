@@ -206,10 +206,6 @@ If a time slot is not specified, it is considered off-air. If `off_air_video` is
 
 ---
 
-- [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
-- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
-
-
 ### About Scrambled Channels
 
 Scrambled channels apply an FFMPEG filter to the video stream. Available filters:
@@ -226,3 +222,8 @@ Example:
 ```json
 "video_scramble_fx": "horizontal_line"
 ```
+
+---
+
+- [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
