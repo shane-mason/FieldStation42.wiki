@@ -217,6 +217,7 @@ Scrambled channels apply an FFMPEG filter to the video stream. Available filters
 - `severe_noise`: intense noise, green saturation
 - `wavy`: wavy pattern, good obfuscation
 - `random_block`: random block replacement distortion
+- `chunky_scramble`: a complex and realistic scramble effect
 
 Example:
 ```json
