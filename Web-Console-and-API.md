@@ -1,6 +1,6 @@
 # 🖥️ FieldStation42 Web Console & API Reference
 
-This guide covers the REST API endpoints provided by the FieldStation42 server (`fs42_server.py`). All endpoints return JSON. Example URLs assume the server is running at `http://localhost:4242`.
+This guide covers the JSON API endpoints provided by the FieldStation42 server (`fs42_server.py`). All endpoints return JSON. Example URLs assume the server is running at `http://localhost:4242`.
 
 ---
 
