@@ -51,6 +51,7 @@ Here’s an example time slot using many advanced parameters:
   "end_bump": "extra/post-myshow.mp4",
   "bump_dir": "extra/myshow_bumps",
   "commercial_dir": "extra/myshow_commercials",
+  "break_stratety": "center",
   "sequence": "prime",
   "sequence_start": 0.0,
   "sequence_end": 1.0,
@@ -119,6 +120,14 @@ Play a series in order, based on the alphanumeric order of video files. Sequence
 
 Only files in the `my_show` folder are included in the sequence. The folder is read recursively to build the episode list.
 
+## 📺 Time Slot `break_strategy`
+
+Override the default break_strategy for a specific time slot, can be one of `standard` (interspersed), `end` (all at end of show) or `center` (all in middle).
+
+**Example: Show with an intermission in the middle**
+```json
+"20": {"tags": "cool_show", "break_strategy": "center"}
+```
 
 
 ### Sequence Start and End Points
