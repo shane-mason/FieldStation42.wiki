@@ -1,7 +1,7 @@
 
 # Catalogs & Schedules
 
-FieldStation42 generates and plays schedules just like traditional TV. Schedules are built from each station's catalog, which is created by scanning the station's `content_dir` and mapping files to tags in the configuration.
+FieldStation42 generates and plays schedules just like traditional TV. Before you can build a schedule though, FS42 needs to know what videos are available by building a catalog by by scanning the station's `content_dir` and mapping files to tags in the configuration. Schedules are built from each station's catalog.
 
 ## 1. Build the Catalog
 After configuring your stations, build the catalog. Always activate the virtual environment first:
