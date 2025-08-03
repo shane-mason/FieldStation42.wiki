@@ -22,6 +22,17 @@ Or use the short option:
 python3 station_42.py -r
 ```
 
+### Using the Web GUI
+You can also use the web interface to build, view and manage catalogs. Just run FieldStation42 with the `--server` option to start the web server:
+```
+python3 station_42.py --server
+```
+and then visit `http://localhost:4242/` in your web browser (replace localhost with the IP address if FS42 is running on a different machine than the web browser.
+
+<img width="2371" height="1572" alt="Screenshot 2025-08-02 at 22-50-54 Catalog - FieldStation42" src="https://github.com/user-attachments/assets/b6831eb1-67fe-4b54-b424-388aa8106288" />
+
+The web GUI will let you rebuild selected catalogs, as well as view catalog summary information and entries.
+
 ## 2. Generate Schedules
 
 <img width="200" height="200" alt="fs42_brb" src="https://github.com/user-attachments/assets/196343a0-5727-4879-8a87-f3895da46009" />
@@ -69,6 +80,12 @@ The main tool for managing schedules is `station_42.py`. (Remember to activate t
 
 Each command loads the station's catalog and configuration hints to build or update the schedule, which is then written to the system database.
 
+### Using the Web GUI
+You can also use the web interface to build, view and manage catalogs. Use the same method as described above to login to the web interface.
+
+<img width="2371" height="1572" alt="Screenshot 2025-08-02 at 22-54-25 Schedule - FieldStation42" src="https://github.com/user-attachments/assets/71647206-9e11-448e-bb1d-f098e0f0e05d" />
+
+The schedule page will let you reset schedule, add time and view schedules.
 
 ## Updating Content
 
