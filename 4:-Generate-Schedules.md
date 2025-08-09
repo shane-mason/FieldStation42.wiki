@@ -61,14 +61,20 @@ The main tool for managing schedules is `station_42.py`. (Remember to activate t
   ```bash
   python3 station_42.py -d
   # or
-  python3 station_42.py --day
+  python3 station_42.py --add_day
   ```
 
 - **Add one week to the schedule:**
   ```bash
   python3 station_42.py -w
   # or
-  python3 station_42.py --week
+  python3 station_42.py --add_week
+  ```
+- **Add one monoth to the schedule:**
+  ```bash
+  python3 station_42.py -m
+  # or
+  python3 station_42.py --add_month
   ```
 
 - **Delete all schedules:**
