@@ -1,6 +1,6 @@
 # 📱 FieldStation42 Remote Controller
 
-Control your FieldStation42 server with any IR remote using Flirc USB or customize keyboard mappings for direct control.
+Control your FieldStation42 server with any IR remote using Flirc USB or customize keyboard mappings for direct control. Since there are a ton of remote controls and different settings, you will likely need to customize this process to work on your system. 
 
 ## 🚀 Quick Start with Flirc USB
 
@@ -94,7 +94,7 @@ KEY_MAPPINGS = {
 Change the FieldStation42 server location:
 ```bash
 # Environment variables
-FS42_HOST=192.168.1.100 FS42_PORT=8080 sudo python3 remote_controller.py
+FS42_HOST=192.168.1.100 FS42_PORT=8080
 
 # Or edit the script directly
 FS42_HOST = '192.168.1.100'
@@ -126,20 +126,6 @@ FS42_PORT = '8080'
 - **Python 3** with pip
 - **FieldStation42** server running
 - **Flirc USB** (recommended) or keyboard access
-
-### Install Dependencies
-```bash
-pip install evdev requests
-```
-
-### Run the Controller
-```bash
-# Standard usage (may need sudo for input device access)
-sudo python3 remote_controller.py
-
-# Custom server location
-FS42_HOST=192.168.1.50 sudo python3 remote_controller.py
-```
 
 ## 🐛 Troubleshooting
 
