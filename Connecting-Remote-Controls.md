@@ -1,6 +1,6 @@
 # 📱 FieldStation42 Remote Controller
 
-Control your FieldStation42 server with any IR remote using Flirc USB or customize keyboard mappings for direct control. Since there are a ton of remote controls and different settings, you will likely need to customize this process to work on your system. 
+Control your FieldStation42 server with any IR remote using Flirc USB or customize keyboard mappings for direct control. Since there are a ton of remote controls and different settings, you will likely need to customize this process to work on your system. The method below for connecting remote controllers with a Flirc USB should also work with a keyboard without Flirc.
 
 ## 🚀 Quick Start with Flirc USB
 
