@@ -60,4 +60,4 @@ FieldStation42 includes a built-in web-based remote control. See the [Web-Based 
 
 You can also integrate with external scripts and programs:
 - [Web Console and API](https://github.com/shane-mason/FieldStation42/wiki/Web-Console-and-API)
-- [Changing Channel From Script](https://github.com/shane-mason/FieldStation42/wiki/Changing-Channel-From-Script) (for using and monitoring `channel.socket`)
+- [Connecting A Remote or App](https://github.com/shane-mason/FieldStation42/wiki/Connecting-Remote-Controls) 
