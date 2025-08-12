@@ -58,6 +58,7 @@ Here’s an example time slot using many advanced parameters:
   "schedule_increment": 30,
   "random_tags": true,
   "video_scramble_fx": "color_inversion"
+  "marathon": {"chance": 0.1, "count": 6}
 }
 ```
 
@@ -174,4 +175,21 @@ To turn off scramble FX for a specific slot (even if set at the station level):
 
 ```json
 "21": {"tags": "free-content", "video_scramble_fx": false}
+```
+
+
+---
+
+## 🌀 Timeslot Marathon
+
+A slot can host a random marathon using the marathon tag. In the example below, there is a 1 in 10 chance that it will spawn a marathon that is 6 episodes long.
+
+```json
+"21": {"tags": "x-files", "marathon": {"chance": 0.1, "count": 6}}
+```
+
+This action will effectively override the schedule for the next 6 hours with episodes from the x-files. If the timeslot hosts a sequence, the ordering will be preserved:
+
+```json
+"21": {"tags": "x-files", "marathon": {"chance": 0.1, "count": 6}, "sequence" : "my_seq"}
 ```
