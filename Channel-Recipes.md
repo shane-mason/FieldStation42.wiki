@@ -59,6 +59,7 @@ FieldStation42 is powerful and flexible, but that can make configuration a bit c
 {
   "network_type": "standard",
   "schedule_increment": 0
+  "commercial_free": true
 }
 ```
 - `schedule_increment: 0` = no breaks at all
