@@ -29,7 +29,6 @@ FieldStation42 is in early development (alpha), so setup takes a few steps and a
 - [🖥️ API & Web GUI](https://github.com/shane-mason/FieldStation42/wiki/Web-Console-and-API)
 - [🔄 Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
 - [🖥️ On Screen Display (OSD)](https://github.com/shane-mason/FieldStation42/wiki/On-Screen-Display-(OSD)-Setup)
-- [💧 Liquid Scheduler](https://github.com/shane-mason/FieldStation42/wiki/Liquid-Scheduler)
 - [🔀 Connecting A Remote Control](https://github.com/shane-mason/FieldStation42/wiki/Connecting-Remote-Controls)
 
 ---
