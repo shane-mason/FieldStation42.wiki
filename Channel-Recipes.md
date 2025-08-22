@@ -208,7 +208,7 @@ ln -s /usr/lib/aarch64-linux-gnu/libtiff.so.6 /usr/lib/aarch64-linux-gnu/libtiff
 To implement the weather channel, we will use `"network_type": "web"` configuration where we point the `web_url` to point to a WeatherStar installation. For this example, we will use [WeatherStar 4000+](https://github.com/netbymatt/ws4kp), but the [international version](https://github.com/mwood77/ws4kp-international) will work as well. 
 
 ### Install WeatherStar Docker
-Using portainer, go to stacks and enter the following:
+The easiest way to manage docker components is using [portainer](https://www.portainer.io/). After installing portainer, go to stacks, create a new stack and enter the following:
 
 ```yaml
 version: '3.8'
