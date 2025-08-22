@@ -195,6 +195,16 @@ The following configuration will create a diagnostics channel:
 ```
 To see what the channel will look like, you can visit the `web_url` in your web browser while the player is running.
 
+NOTE: To use web channels, you will need to ensure that you have ran the installer to pickup pyside dependencies. For Raspberry Pi, you will also need to run the script located at `install/web_reqs.sh` as sudo, which will performs the following:
+```
+apt-get install libwebp7
+ln -s /usr/lib/aarch64-linux-gnu/libwebp.so.7 /usr/lib/aarch64-linux-gnu/libwebp.so.6
+apt-get install minizip
+apt-get install libtiff5-dev
+
+ln -s /usr/lib/aarch64-linux-gnu/libtiff.so.6 /usr/lib/aarch64-linux-gnu/libtiff.so.5
+```
+
 ## 🌤️ Recipe 7: WeatherStar Channel
 To implement the weather channel, we will use `"network_type": "web"` configuration where we point the `web_url` to point to a WeatherStar installation. For this example, we will use [WeatherStar 4000+](https://github.com/netbymatt/ws4kp), but the [international version](https://github.com/mwood77/ws4kp-international) will work as well. 
 
