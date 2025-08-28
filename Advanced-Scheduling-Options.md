@@ -51,7 +51,7 @@ Here’s an example time slot using many advanced parameters:
   "end_bump": "extra/post-myshow.mp4",
   "bump_dir": "extra/myshow_bumps",
   "commercial_dir": "extra/myshow_commercials",
-  "break_stratety": "center",
+  "break_strategy": "center",
   "sequence": "prime",
   "sequence_start": 0.0,
   "sequence_end": 1.0,
