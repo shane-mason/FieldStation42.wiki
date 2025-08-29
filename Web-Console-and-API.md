@@ -227,12 +227,14 @@ POST /player/ticker
 Invoke the news ticker with the specified message.
 
 **Examples:**
+```json
 {
   "message"    : "This is the body text of the message",
   "header"     : "The Header Text",
   "style"      : "fieldstation",
   "iterations" : 2
 }
+```
 
 Where `style` can be one of: `breaking`, `weather`, `sports`, `financial`, `election` or `fieldstation`.
 
