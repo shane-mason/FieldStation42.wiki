@@ -57,7 +57,7 @@ Here’s an example time slot using many advanced parameters:
   "sequence_end": 1.0,
   "schedule_increment": 30,
   "random_tags": true,
-  "video_scramble_fx": "color_inversion"
+  "video_scramble_fx": "color_inversion",
   "marathon": {"chance": 0.1, "count": 6}
 }
 ```
