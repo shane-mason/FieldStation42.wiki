@@ -220,6 +220,24 @@ Change channel. Use a number, "up", or "down".
 - `/player/channels/up` - Channel up
 - `/player/channels/down` - Channel down
 
+#### Show News Ticker Message
+```http
+POST /player/ticker
+```
+Invoke the news ticker with the specified message.
+
+**Examples:**
+{
+  "message"    : "This is the body text of the message",
+  "header"     : "The Header Text",
+  "style"      : "fieldstation",
+  "iterations" : 2
+}
+
+Where `style` can be one of: `breaking`, `weather`, `sports`, `financial`, `election` or `fieldstation`.
+
+Iterations sets the number of times the message will cycle through before the alert disappears.
+
 #### Show Program Guide
 ```http
 POST /player/channels/guide
