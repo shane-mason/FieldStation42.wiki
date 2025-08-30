@@ -193,3 +193,80 @@ This action will effectively override the schedule for the next 6 hours with epi
 ```json
 "21": {"tags": "x-files", "marathon": {"chance": 0.1, "count": 6}, "sequence" : "my_seq"}
 ```
+
+# Named Slot Overrides
+
+As you can see from above, slots are very configurable. This gives you a lot of control, but it can also make your configuration files difficult to maintain. FS42 provides `slot_overrides` to help address this. Here is an example that you might use for a programming block like adult swim.
+
+```json
+"slot_overrides": {
+    "as_block": {
+        "start_bump": "caps/as_sb.mp4",
+        "end_bump": "caps/as_eb.mp4",
+        "bump_dir": "as_bumps",
+        "commercial_dir": "as_commercials",
+        "break_strategy": "end",
+        "schedule_increment": 15,
+        "marathon": {"chance": 0.1, "count": 6}
+    }
+},
+```
+
+In this example, we setup multiple parameters for a slot configuration, that we can later reference in any timeslot we want by referencing it by name in the `overrides` property.
+
+```json
+"22": {"tags" : "adswim", "overrides": "as_block"},
+"23": {"tags" : "adswim", "overrides": "as_block"},
+"0":  {"tags" : "adswim", "overrides": "as_block"},
+"1":  {"tags" : "adswim", "overrides": "as_block"},
+```
+
+This will have the effect of inserting all of the properties defined in `as_block` into the slot's configuration. In this example, we only used properties that make sense for this block, but you can set any property using this method except `tags`, including scramble FX, marathons and sequences.
+
+# Programming Day Templates
+
+Since many stations may have similar programming from day-to-day, FS42 provides `day_templates`, so you can setup the day once and use it multiple times. The example below has one template named `weekday`
+
+```json
+"day_templates" : {
+  "weekday": {
+    "0": {"tags" : "lateshow"},
+    "1": {"tags" : "paid"},
+    "2": {"event" : "signoff"},
+    "7": {"tags": "kids"},
+    "8": {"tags": "kids"},
+    "9": {"tags": "kids"},
+    "10": {"tags" : "gameshow"},
+    "11": {"tags" : "gameshow"},
+    "12": {"tags" : "news"},
+    "13": {"tags" : "soap"},
+    "14": {"tags" : "soap"},
+    "15": {"tags" : "soap"},
+    "16": {"tags" : "cartoon"},
+    "17": {"tags" : "syndication"},
+    "18": {"tags" : "news"},
+    "19": {"tags" : "gameshow"},
+    "20": {"tags" : "sitcom"},
+    "21": {"tags" : "prime"},
+    "22": {"tags" : "prime"},
+    "23": {"tags" : "news"}            
+   }
+},
+```
+
+Later on in the config, rather than copying and pasting that same schedule, you can just reference the name of the template you want to use next to the days you want to use if for:
+
+```json
+"monday": "weekday",
+"tuesday": "weekday",
+"wednesday": "weekday",
+"thursday": "weekday",
+"friday": "weekday",
+"saturday": {
+    "7": {"tags": "cartoon"},
+    "8": {"tags": "cartoon"},
+    "9": {"tags": "cartoon"},
+...
+```
+In this example, we just used one named template, but you can have as many as you want. Using this approach will keep your configuration files for manageable and make updating your schedule easier.
+
