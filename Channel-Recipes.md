@@ -180,7 +180,28 @@ Override any of these in your config:
 ```
 > ⚠️ Make sure all paths exist, or the build/guide may fail to start.
 
-## 🌐 Recipe 6: Web Channel
+## Recipe 6: Streaming Channels (IPTV)
+This is a channel type that will let you play live video streams and web streams. Provided a list of streams, each with a duration and title, it will cycle through each in order.
+
+```json
+{"station_conf" : {
+    "network_name" : "Streamy",
+    "network_type" : "streaming",
+    "channel_number": 10,
+    "runtime_dir" : "runtime/steamy",
+    "content_dir" : "catalog/streamy_content",
+    "catalog_path": "catalog/streamy.bin",
+    "schedule_path": "runtime/streamy_schedule.bin",
+    "network_long_name": "My Streamy Channel",
+    "streams": [
+        {"url": "https://content.jwplatform.com/manifests/vM7nH0Kl.m3u8", "duration": 30, "title": "Tears of Steel"},
+        {"url": "https://dn720306.ca.archive.org/0/items/publici_cast_cherwell_644527/publici_cast_cherwell_644527.mp4", "duration": 30, "title": "City Council"}
+        
+    ]
+}}
+```
+
+## 🌐 Recipe 7: Web Channel
 This is a channel type that uses a web browser component to display a web page - essentially turning any URL into a TV station. To show how this works, we'll make a diagnostics channel based on the FieldStation42 built-in `static/diagnostics.html` that displays system information like memory and cpu usage.
 
 ### 📊 Diagnostic Channel example
