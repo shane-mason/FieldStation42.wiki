@@ -130,6 +130,21 @@ Paths are relative to the station's content directory. Use a separate folder for
 
 **Note:** Base content duration + start/end bump duration must not exceed the time slot, or scheduling errors may occur.
 
+### Auto-Generated Bumps
+To use auto-generated bumps, just add an autobump configuration:
+
+```json
+"autobump": {
+    "title": "Muzik TV",
+    "subtitle": "Just Music Videos",
+    "variation": "retro",
+    "detail1": "All day, every day",
+    "detail2": "80s and 90s hits",
+    "detail3": "On Channel 20",
+    "bg_music": "logo0.mp4
+},
+```
+There are 4 named variations (retro, terminal, modern and corporate) and lots of CSS theme overrides you can set in the config. FieldStation42 ships with 7 sound logos (logo0.mp4 - logo6.mp3) that you can use, or add your own. You can set background images as well as override all CSS. See the [autobump README](https://github.com/shane-mason/FieldStation42/blob/main/fs42/fs42_server/static/bump/README.md) for more details on how to use autobumps.
 
 ### Playing Series in Sequence
 You can play a series in order, based on the alphanumeric order of video files. Sequences are named, so you can have multiple sequences with the same name. Example:
