@@ -20,7 +20,8 @@ FieldStation42 exposes a set of configuration values that affect the entire syst
     "date_time_format": "%Y-%m-%dT%H:%M:%S",
     "time_format": "%H:%M",
     "db_path": "runtime/fs42_fluid.db",
-    "start_mpv": true
+    "start_mpv": true,
+    "normalize_titles": true
 }
 ```
 
