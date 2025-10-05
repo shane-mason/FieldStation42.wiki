@@ -93,7 +93,7 @@ python3 station_42.py --rebuild_sequences WarpTV
 
 ## 📍 Chapter Markers for Commercial Breaks
 
-FieldStation42 can use **chapter markers** embedded in your video files to find ideal insertion points for commercials. When available, chapter markers are used to intelligently place commercial breaks at scene transitions instead of at arbitrary times or at the end of content.
+FieldStation42 can use **chapter markers** embedded in your video files to find the best spots for commercials. When available, chapter markers are used to intelligently place commercial breaks at scene transitions instead of at arbitrary times or at the end of content.
 
 ### Scanning for Chapter Markers
 
@@ -105,7 +105,7 @@ Or scan chapters for specific stations:
 ```bash
 python3 station_42.py --rebuild_catalog WarpTV MovieTV --scan_chapters
 ```
-Tip: Chapter markers are ideal for professionally produced content (TV shows, movies) that already have scene breaks embedded in the file metadata.
+Tip: Chapter markers are often present in content archived from DVD and can be edited by many software programs.
 
 ### How Chapter Markers Work
 
