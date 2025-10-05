@@ -90,7 +90,39 @@ python3 station_42.py --rebuild_sequences WarpTV
 ```
 
 ---
+## 📍 Chapter Markers for Commercial Breaks
 
+FieldStation42 can use **chapter markers** embedded in your video files to find ideal insertion points for commercials. When available, chapter markers are used to intelligently place commercial breaks at scene transitions instead of at arbitrary times or at the end of content.
+
+### Scanning for Chapter Markers
+
+To scan for chapter markers during catalog rebuild:
+```bash
+python3 station_42.py --rebuild_catalog --scan_chapters
+```
+Or scan chapters for specific stations:
+```bash
+python3 station_42.py --rebuild_catalog WarpTV MovieTV --scan_chapters
+```
+Tip: Chapter markers are ideal for professionally produced content (TV shows, movies) that already have scene breaks embedded in the file metadata.
+
+### How Chapter Markers Work
+
+- Chapter markers are detected using ffprobe and stored in runtime/fs42_fluid.db
+- During schedule building, the system checks for cached chapter markers
+- If chapter markers exist, commercials are inserted at those break points
+- If no chapter markers exist, commercials are placed at the end of content
+- Chapter data persists between runs for fast schedule building
+
+### Clearing Cached Chapter Markers
+
+To rescan chapter markers for all videos, clear the cache:
+```bash
+python3 station_42.py --reset_chapters
+```
+Then rebuild catalogs with --scan_chapters to regenerate the cache.
+  
 ## 🛠️ Other Helpful Scheduling Arguments
 - `-u` or `--print_schedule` — Print the schedule for the specified station for the current day
 - `-s` or `--schedule` — Print a summary of schedule extents for each station
+
