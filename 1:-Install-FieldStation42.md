@@ -22,7 +22,7 @@ FieldStation42 runs on any modern Linux distribution, including Raspberry Pi OS 
   ```
 
 > **Note for Raspberry Pi users:**
-> Use the latest version of Raspberry Pi OS Desktop for best results. A fresh install is recommended.
+> Testing with the newest Pi OS (Trixie) is in progress, please use Bookworm until the installer is updated. A fresh install is recommended.
 
 
 ## Step 1: Clone the Repository
