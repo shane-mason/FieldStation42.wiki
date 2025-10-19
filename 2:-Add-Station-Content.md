@@ -549,8 +549,7 @@ FieldStation42/
 Now that your content is organized, you're ready to:
 
 1. **Configure your station** - Define what plays when
-   - See: [Station Configuration Guide](wiki_config.md)
-   - Read: [STATION_CONFIG_README.md](docs/STATION_CONFIG_README.md)
+   - See: [Station Configuration Guide](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
 
 2. **Generate schedules** - Build the programming schedule
    ```bash
