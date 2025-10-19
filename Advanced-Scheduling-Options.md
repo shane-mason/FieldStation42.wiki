@@ -634,7 +634,7 @@ You can mix increments for different programming:
 
 ## Advanced Day Templates
 
-You already learned basic day templates in the [Station Configuration Guide](USER_CONFIG_V2.md). Here are advanced techniques.
+You already learned basic day templates in the [Station Configuration Guide](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations). Here are advanced techniques.
 
 ### Mixing Templates with Custom Schedules
 
