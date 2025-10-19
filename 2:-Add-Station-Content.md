@@ -542,32 +542,6 @@ FieldStation42/
 3. Subsequent rebuilds are faster (only checks new/changed files)
 4. Consider organizing into multiple smaller channels instead of one huge channel
 
-
-
-## Next Steps
-
-Now that your content is organized, you're ready to:
-
-1. **Configure your station** - Define what plays when
-   - See: [Station Configuration Guide](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
-
-2. **Generate schedules** - Build the programming schedule
-   ```bash
-   python3 station_42.py --add_week your_channel_name
-   ```
-
-3. **Start broadcasting** - Launch your channel
-   ```bash
-   python3 station_42.py
-   ```
-
-## Additional Resources
-
-- **GitHub Wiki**: [FieldStation42 Wiki](https://github.com/shane-mason/FieldStation42/wiki)
-- **Channel Recipes**: Creative configuration examples
-- **Advanced Scheduling**: Sequences, marathons, and complex scheduling
-- **Community Support**: GitHub Issues and Discussions
-
 ## Quick Reference: File Organization Checklist
 
 Before building your catalog, verify:
@@ -583,5 +557,14 @@ Before building your catalog, verify:
 - [ ] Ready to run `python3 station_42.py --rebuild_catalog`
 
 **Note:** For loop channels or continuous play channels (`schedule_increment: 0`), you may not need commercial or bump folders at all.
+
+## Next Steps
+
+Now that your content is organized, you're ready to:
+
+- [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
+- [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
+- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
+   ```
 
 Good luck building your station! 📺
