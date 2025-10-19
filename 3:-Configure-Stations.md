@@ -1,247 +1,518 @@
+# Station Configuration Guide
 
-# Configuring Stations
+This guide will help you create your first TV station configuration. If you're new to JSON files, don't worry—we'll walk through everything step by step.
 
-Each channel (or station) is defined by a separate JSON file. Example configurations are provided in the `confs/examples` directory. Copy an example JSON file into the `confs/` directory and edit it for your station. You will want one JSON file per station. Stations are loaded in order of their `channel_number`.
+**Note:** This guide focuses on **standard TV networks** (scheduled programming with commercials/bumps). FieldStation42 also supports other network types like web channels, program guides, looping playlists, and external streams. See [STATION_CONFIG_README.md](STATION_CONFIG_README.md) for complete documentation on all network types.
 
-For advanced behaviors and tips, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes).
+## What You Need to Know About JSON
 
+JSON is a simple text format for storing settings. Here are the key rules:
 
-## Channel Configuration
+- **Use double quotes** around text: `"network_name"` not `'network_name'`
+- **Commas** separate items, but don't put one after the last item
+- **Curly braces** `{ }` group related settings
+- **Square brackets** `[ ]` create lists
+- **No comments allowed** - can't use `//` like in other languages
 
-Here is the start of an example configuration for `station1`:
+### Common Mistakes to Avoid
+- ❌ Trailing comma: `"channel_number": 5,` ← remove this comma if it's the last item
+- ❌ Missing quotes: `network_name: "MyTV"` ← should be `"network_name": "MyTV"`
+- ❌ Single quotes: `'network_name'` ← must use double quotes: `"network_name"`
+- ❌ Comments in file: `// this is my channel` ← JSON doesn't support comments
+
+## Quick Start: Your First Channel
+
+The simplest possible station configuration needs **2 required fields plus all 7 days defined**:
 
 ```json
 {
   "station_conf": {
-    "network_name": "station1",
-    "channel_number": 1,
-    "network_type": "standard",
-    "schedule_increment": 30,
-    "break_strategy": "standard",
-    "content_dir": "catalog/indie42_catalog",
-    "commercial_dir": "commercial",
-    "bump_dir": "bump",
-    "clip_shows": [""],
-    "sign_off_video": "runtime/signoff.mp4",
-    "off_air_video": "runtime/off_air_pattern.mp4",
-    "standby_image": "runtime/standby.png",
-    "be_right_back_media": "runtime/brb.png"
-    // ...
+    "network_name": "My First Channel",
+    "channel_number": 5,
+    "content_dir": "catalog/my_videos",
+
+    "monday": {},
+    "tuesday": {},
+    "wednesday": {},
+    "thursday": {},
+    "friday": {},
+    "saturday": {},
+    "sunday": {}
   }
 }
 ```
 
-### Configuration Options Explained
+**Important:** All standard networks must define all 7 days (monday through sunday). Use empty `{}` for days with no programming.
 
+### What This Does
+- Creates a channel called "My First Channel"
+- Assigns it to channel number 5
+- Has all 7 days defined (required for standard networks)
+- The channel will be **off-air** since no hours are scheduled
+- Uses default settings (30-minute blocks, standard commercials, etc.)
 
-| Option | Description |
-|--------|-------------|
-| **network_name** | (Required) Display name for the station. Must be unique across all stations. |
-| **channel_number** | (Required) The channel number (used for ordering and switching). |
-| **network_type** | (Required) Type of network. Options: `standard`, `guide`, `loop`. |
-|**schedule_offset** | Offset in minutes from the start of the hour. If you set this to 5 for example, showtimes will have 5-minute offsets (so 12:05, 12:35, 1:05, and so on)
-| **schedule_increment** | (minutes) Shows are buffered to end on these increments. Default is 30. Set to 0 for no commercials or bumps. For more details, see [advanced scheduling options](https://github.com/shane-mason/FieldStation42/wiki/Advanced-Scheduling-Options). |
-| **commercial_free** | If true, only bumps are used to fill gaps (no commercials). |
-| **break_strategy** | How ads and breaks are scheduled. `standard` (interspersed), `end` (all at end of show) and `center` (all in middle). |
-| **content_dir** | (Required) Top-level folder for this station's content. |
-| **commercial_dir** | (Required unless commercial_free) Folder for commercials (should be a subfolder of `content_dir`). Include a mix of 15–90 second clips. |
-| **bump_dir** | (Required) Folder for station promos/bumps (should be a subfolder of `content_dir`). Include a mix of 2–90 second clips. |
-| **clip_shows** | List of folders inside `content_dir` to treat as clip shows and optional duration for the show. |
-| **sign_off_video** | Video played once for a sign-off event (e.g., national anthem, promo). Should be under 1 hour. The rest of the hour is filled with `off_air_video`. |
-| **off_air_video** | Looped video when the station is off-air (no scheduled content). |
-| **standby_image** | Static image shown if the station has technical difficulties and can't restart within 2 seconds. |
-| **be_right_back_media** | Image or video played for small gaps (10–20 seconds) at the end of a show. Videos should be at least 30 seconds long. |
-| **break_duration** | Target duration for commercial breaks (seconds). Default: 120. |
-| **panscan** | Set to a float value (e.g., 1.0) to enable MPV panscan (fills top/bottom and left/right). |
-| **video_keepaspect** | Set to false to disable aspect ratio correction (default: true). |
-| **video_scramble_fx** | Set to one of: `horizontal_line`, `diagonal_lines`, `static_overlay`, `pixel_block`, `color_inversion`, `severe_noise`, `wavy`, `random_block`, `chunky_bloc to scramble the channel (see below). |
-| **station_fx** | A user defined video filter that is used for the channel - must be a well-formed FFMPEG video filter. Will be ignored if video_scramble_fx is set.
+**To actually run this channel:** You need to either:
+1. Add scheduled hours to at least one day (see Step 4 below), OR
+2. Add `"off_air_video": "runtime/pattern.mp4"` to show a looping video during off-air times
 
+Without scheduled content or an off-air pattern, the schedule builder will report an error.
 
-For more details and advanced usage, see the [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes) and [advanced scheduling options](https://github.com/shane-mason/FieldStation42/wiki/Advanced-Scheduling-Options).
+## Step-by-Step: Building a Complete Station
 
+Let's build a more realistic TV station configuration step by step.
 
-## Schedule Configuration
+### Step 1: Basic Information
 
-Schedules are set in the `monday` through `sunday` elements of the station configuration. Example:
+Every station starts with these basics (including all 7 days):
 
 ```json
-  "monday": {
-    "0": {"tags": "late"},
-    "1": {"tags": "late"},
-    "2": {"tags": "late"},
-    "3": {"event": "signoff"},
-    "7": {"tags": "cartoon"},
-    "8": {"tags": "cartoon"},
-    "9": {"tags": "sitcom"},
-    "10": {"tags": "gameshow"},
-    "11": {"tags": "gameshow"},
-    "12": {"tags": "movie"},
-    "13": {"tags": "movie"},
-    "14": {"tags": "sitcom"},
-    "15": {"tags": "sitcom"},
-    "16": {"tags": "sitcom"},
-    "17": {"tags": "movie"},
-    "18": {"tags": "movie"},
-    "18": {"tags": ["news", "gameshow"]},
-    "19": {"tags": ["gameshow", "sitcom"]},
-    "20": {"tags": "sitcom"},
-    "21": {"tags": "sitcom"},
-    "22": {"tags": "special", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"},
-    "23": {"tags": "movie"}
+{
+  "station_conf": {
+    "network_name": "Classic TV",
+    "channel_number": 4,
+    "content_dir": "catalog/classic_content",
+
+    "monday": {},
+    "tuesday": {},
+    "wednesday": {},
+    "thursday": {},
+    "friday": {},
+    "saturday": {},
+    "sunday": {}
   }
+}
 ```
 
-Each hour is a key, and the value is a tag or path (e.g., `catalog/channel1/tag`). Tags are hints for the scheduler to select content.
+- **network_name**: What viewers see (e.g., "HBO", "NBC", "My Music Channel")
+- **channel_number**: The channel number to tune to (must be unique)
+- **content_dir**: Folder where your video files are stored
+- **All 7 days**: Must be present for standard networks (we'll add schedules in Step 4)
 
-To split an hour, use an array of tags (e.g., `"18": {"tags": ["news", "gameshow"]}`). At 18:00, a video from `news` is selected; if it's under an hour, a video from `gameshow` is added.
+### Step 2: Add Scheduling Settings
 
-### Clip Shows
-Clip shows are made of short clips with commercials between them (useful for music videos, sketch comedy, etc.). To mark a directory as a clip show, you can just specify the path. The default duration is 1 hour, but can also specify a duration:
-
-  ```json
-  "clip_shows": [{"tags": "quickshow", "duration": 30}, "variety"]
-  ```
-Both `quickshow` and `variety` are directories in the stations content directory, so when they are referenced as tags in the timeslots, a clip show will be constructed. Quickshow will be 30 minutes long and variety will default to one hour.
-
-### Multiple Shows Per Slot
-If you use two tags in an array, the scheduler will:
-- Use the first tag for the first half-hour (`:00–:29.9`)
-- Use the second tag for the second half-hour (`:30–:59.9`)
-If the first show is longer than the slot, the second tag is skipped.
-
-
-### Start Bumps & End Bumps
-You can specify video files to play at the start and/or end of a programming block. This is useful for branded blocks (e.g., Toonami, Adult Swim).
-
-**Start and end bump in the same slot:**
-```json
-"20": {"tags": "adult_swim", "start_bump": "caps/sb.mp4", "end_bump": "caps/eb.mp4"}
-```
-
-**Start and end bump in different slots (wraps a block):**
-```json
-"22": {"tags": "adult_swim", "start_bump": "caps/sb.mp4"},
-"23": {"tags": "adult_swim"},
-"24": {"tags": "adult_swim", "end_bump": "caps/eb.mp4"}
-```
-
-Paths are relative to the station's content directory. Use a separate folder for these bumps (not your standard bump folder) and don't use it as a tag, or the bumps may be used in normal programming.
-
-**Note:** Base content duration + start/end bump duration must not exceed the time slot, or scheduling errors may occur.
-
-### Auto-Generated Bumps
-To use auto-generated bumps, just add an autobump configuration:
+Control how your shows are scheduled:
 
 ```json
-"autobump": {
-    "title": "Muzik TV",
-    "subtitle": "Just Music Videos",
-    "variation": "retro",
-    "detail1": "All day, every day",
-    "detail2": "80s and 90s hits",
-    "detail3": "On Channel 20",
-    "bg_music": "logo0.mp4",
-    "strategy": "both"
-},
-```
-There are 4 named variations (retro, terminal, modern and corporate) and lots of CSS theme overrides you can set in the config. FieldStation42 ships with 7 sound logos (logo0.mp4 - logo6.mp3) that you can use, or add your own. You can set background images as well as override all CSS. Strategy can be `both`, `start` (next up bump played at start or break, normal bump from bump_dir is played at end) or `end` (normal bump from bump_dir played at start of break and autobump at end of break). See the [autobump README](https://github.com/shane-mason/FieldStation42/blob/main/fs42/fs42_server/static/bump/README.md) for more details on how to use autobumps.
+{
+  "station_conf": {
+    "network_name": "Classic TV",
+    "channel_number": 4,
+    "content_dir": "catalog/classic_content",
 
-### Playing Series in Sequence
-You can play a series in order, based on the alphanumeric order of video files. Sequences are named, so you can have multiple sequences with the same name. Example:
+    "schedule_increment": 30,
+    "break_strategy": "standard",
+    "commercial_free": false,
+
+    "monday": {},
+    "tuesday": {},
+    "wednesday": {},
+    "thursday": {},
+    "friday": {},
+    "saturday": {},
+    "sunday": {}
+  }
+}
+```
+*This is a complete, valid configuration.*
+
+**What These Mean:**
+- **schedule_increment**: Minutes shows fit into (30 = half-hour blocks). Set to `0` for continuous play, no breaks.
+- **break_strategy**: Where commercials go:
+  - `"standard"` - spread throughout the show (like real TV)
+  - `"end"` - all at the end of the show
+  - `"center"` - one break in the middle
+- **commercial_free**: Set to `true` for no commercials (still uses bumps)
+
+### Step 3: Point to Your Media Folders
+
+Tell the station where to find commercials and bumps:
 
 ```json
-"21": {"tags": "my_show", "sequence": "my_sequence"}
+{
+  "station_conf": {
+    "network_name": "Classic TV",
+    "channel_number": 4,
+    "content_dir": "catalog/classic_content",
+
+    "schedule_increment": 30,
+    "break_strategy": "standard",
+    "commercial_free": false,
+
+    "commercial_dir": "commercial",
+    "bump_dir": "bump",
+
+    "monday": {},
+    "tuesday": {},
+    "wednesday": {},
+    "thursday": {},
+    "friday": {},
+    "saturday": {},
+    "sunday": {}
+  }
+}
+```
+*This is a complete, valid configuration.*
+
+**Folder Structure:**
+```
+catalog/classic_content/
+├── sitcoms/          ← your TV shows (organized by genre/type)
+├── movies/
+├── cartoons/
+├── commercial/       ← 15-90 second ad clips
+└── bump/             ← 2-90 second station promos
 ```
 
-For more, see: [Playing Series in Sequence](https://github.com/shane-mason/FieldStation42/wiki/Playing-Series-in-Sequence).
+**Note:** The `commercial_dir` and `bump_dir` are subfolders inside your `content_dir`.
 
+### Step 4: Add a Weekly Schedule
 
-## Additional Details
-
-
-### About schedule_increment
-`schedule_increment` controls how shows are buffered to end on even increments (in minutes). For example, traditional networks use 30-minute blocks, so most shows end on a 30-minute mark. Movie channels may use 5-minute increments. If set to 0, there is no buffering or breaks.
-
-- By default, shows end in 30-minute increments:
-  - 22 min video → buffered to 30 min
-  - 47 min video → buffered to 60 min
-  - 78 min video → buffered to 90 min
-- Set `schedule_increment=N` to use N-minute increments:
-  - N=5: 22 min → 25 min, 47 min → 50 min
-  - N=0: no buffering, no commercials/bumps
-
-
-### About Station Runtime Directories
-Each station's schedule is stored and read from its runtime directory. Create these directories if they do not exist.
-
-
-### About Station Catalogs
-Station catalogs are binary files representing the video files in each station's content directory. If a station does not have a `catalog.bin`, one is created by scanning the `content_dir` for video files. Each file is indexed by tag (directory name).
-
-**Note:** If you update your content, rebuild the catalog with:
-```bash
-python3 station_42.py --rebuild_catalog
-```
-
-
-### About Clip Shows
-By default, clip shows are 1 hour long. You can specify a different duration per show:
+Define what plays each hour. Hours are numbered 0-23 (midnight to 11 PM):
 
 ```json
-"clip_shows": [{"tags": "quickstop", "duration": 30}, "variety"]
-```
+{
+  "station_conf": {
+    "network_name": "Classic TV",
+    "channel_number": 4,
+    "content_dir": "catalog/classic_content",
+    "commercial_dir": "commercial",
+    "bump_dir": "bump",
 
-Or set both to 30 minutes:
+    "monday": {
+      "7": {"tags": "cartoons"},
+      "8": {"tags": "cartoons"},
+      "9": {"tags": "sitcoms"},
+      "12": {"tags": "movies"},
+      "20": {"tags": "sitcoms"},
+      "21": {"tags": "sitcoms"},
+      "23": {"tags": "movies"}
+    },
+    "tuesday": {
+      "7": {"tags": "cartoons"},
+      "20": {"tags": "sitcoms"}
+    },
+    "wednesday": {},
+    "thursday": {},
+    "friday": {},
+    "saturday": {},
+    "sunday": {}
+  }
+}
+```
+*Note: This example is abbreviated for clarity - only Monday and Tuesday have scheduled hours. The other days are empty (off-air).*
+
+**Understanding Tags:**
+- A **tag** is the name of a subfolder in your `content_dir`
+- If you have `catalog/classic_content/sitcoms/`, use `"tags": "sitcoms"`
+- The scheduler picks a random video from that folder
+
+**Understanding Hours:**
+- `"7"` = 7:00 AM
+- `"12"` = noon
+- `"20"` = 8:00 PM (use 24-hour format)
+- Hours must be **strings** (with quotes): `"7"` not `7`
+
+**Hours Not Listed = Off Air:**
+- In the example above, hours 0-6, 10-11, 13-19, 22 have no schedule
+- The station will be off-air during those times (shows a pattern or nothing)
+
+### Step 5: Copy Schedule Across Days Using Templates
+
+Instead of repeating the same schedule, create templates and reference them:
 
 ```json
-"clip_shows": [{"tags": "quickstop", "duration": 30}, {"tags": "variety", "duration": 30}]
-```
+{
+  "station_conf": {
+    "network_name": "Classic TV",
+    "channel_number": 4,
+    "content_dir": "catalog/classic_content",
+    "commercial_dir": "commercial",
+    "bump_dir": "bump",
 
-You can use them in the schedule like this:
+    "day_templates": {
+      "weekday": {
+        "7": {"tags": "cartoons"},
+        "12": {"tags": "movies"},
+        "20": {"tags": "sitcoms"}
+      },
+      "weekend": {
+        "8": {"tags": "cartoons"},
+        "20": {"tags": "movies"}
+      }
+    },
+
+    "monday": "weekday",
+    "tuesday": "weekday",
+    "wednesday": "weekday",
+    "thursday": "weekday",
+    "friday": "weekday",
+    "saturday": "weekend",
+    "sunday": "weekend"
+  }
+}
+```
+*This is valid JSON. Note that hours not listed (e.g., 0-6, 22, etc.) are off-air.*
+
+Now all weekdays use the "weekday" template, and weekends use the "weekend" template. **Note:** Days can only reference templates defined in `day_templates`, not other days directly.
+
+## Common Configuration Options
+
+Here's a reference table of the most common settings:
+
+| Setting | What It Does | Example Values | Default |
+|---------|--------------|----------------|---------|
+| `network_name` | **Required.** Display name for your channel | `"HBO"`, `"Music TV"` | - |
+| `channel_number` | **Required.** Channel number (must be unique) | `5`, `42`, `100` | - |
+| `content_dir` | Where your videos are stored | `"catalog/my_videos"` | - |
+| `commercial_dir` | Subfolder for commercials | `"commercial"` | - |
+| `bump_dir` | Subfolder for station bumps/promos | `"bump"` | - |
+| `schedule_increment` | Minutes for show blocks (0 = continuous) | `30`, `60`, `0` | `30` |
+| `break_strategy` | Where commercials play | `"standard"`, `"end"`, `"center"` | `"standard"` |
+| `commercial_free` | No commercials (bumps only) | `true`, `false` | `false` |
+| `break_duration` | Seconds of commercials per break | `120` (2 minutes) | `120` |
+| `hidden` | Hide channel from guide | `true`, `false` | `false` |
+| `standby_image` | Image shown when station has technical issues | `"runtime/standby.png"` | - |
+| `off_air_video` | Looping video when off-air | `"runtime/off_air.mp4"` | - |
+
+**All settings except `network_name` and `channel_number` are optional.** Settings with defaults will be automatically filled in if not specified.
+
+## Complete Example Configuration
+
+Here's a full working example you can copy and customize:
 
 ```json
-"11": {"tags": "quickstop"},
-"12": {"tags": ["variety", "quickstop"]},
-"13": {"tags": "variety"}
+{
+  "station_conf": {
+    "network_name": "Retro TV",
+    "channel_number": 8,
+    "content_dir": "catalog/retro_content",
+    "commercial_dir": "commercial",
+    "bump_dir": "bump",
+
+    "schedule_increment": 30,
+    "commercial_free": false,
+    "break_strategy": "standard",
+
+    "standby_image": "runtime/standby.png",
+    "off_air_video": "runtime/off_air_pattern.mp4",
+
+    "day_templates": {
+      "weekday": {
+        "6": {"tags": "news"},
+        "7": {"tags": "cartoons"},
+        "8": {"tags": "cartoons"},
+        "9": {"tags": "sitcoms"},
+        "12": {"tags": "movies"},
+        "18": {"tags": "news"},
+        "19": {"tags": "sitcoms"},
+        "20": {"tags": "sitcoms"},
+        "21": {"tags": "drama"},
+        "23": {"tags": "movies"}
+      },
+      "weekend": {
+        "8": {"tags": "cartoons"},
+        "12": {"tags": "movies"},
+        "20": {"tags": "movies"},
+        "23": {"tags": "movies"}
+      }
+    },
+
+    "monday": "weekday",
+    "tuesday": "weekday",
+    "wednesday": "weekday",
+    "thursday": "weekday",
+    "friday": "weekday",
+    "saturday": "weekend",
+    "sunday": "weekend"
+  }
+}
 ```
+*This is valid JSON. Hours not listed (e.g., 0-5, 10-11, 13-17, 22) are off-air.*
 
-The scheduler fills the slot with content and breaks according to your break strategy:
-- With commercials/bumps: ~73% content, rest breaks
-- Commercial-free: ~95% content
-- No breaks (`schedule_increment=0`): fills entire duration with content
+**Save this as:** `confs/retrotv.json`
 
+## Intermediate Features
 
-### About Sign Off Events
-Assign a time slot to `{"event": "signoff"}` to play the `sign_off_video` at the top of the hour. The rest of the hour is filled with `off_air_video` (if specified). You must provide your own video files for these events.
+### Playing Two Shows Per Hour
 
+Split an hour between two different tags:
 
-### About Off-Air Time
-If a time slot is not specified, it is considered off-air. If `off_air_video` is set, the slot is filled by looping that video.
-
-
-
----
-
-### About Scrambled Channels
-
-Scrambled channels apply an FFMPEG filter to the video stream. Available filters:
-- `horizontal_line`: classic cable horizontal line scrambling
-- `diagonal_lines`: deep scrambling, good obfuscation
-- `static_overlay`: static distortion overlay, rapid effects, pink saturation
-- `pixel_block`: heavy pixelation, random blocks
-- `color_inversion`: horizontal bars, inverted colors
-- `severe_noise`: intense noise, green saturation
-- `wavy`: wavy pattern, good obfuscation
-- `random_block`: random block replacement distortion
-- `chunky_scramble`: a complex and realistic scramble effect
-
-Example:
 ```json
-"video_scramble_fx": "horizontal_line"
+"18": {"tags": ["news", "sitcoms"]}
+```
+*This is a snippet showing a single time slot.*
+
+This plays:
+- **18:00-18:29** → video from `news` folder
+- **18:30-18:59** → video from `sitcoms` folder
+
+If the first show is longer than 30 minutes, the second tag is skipped.
+
+### Clip Shows (Music Videos, Sketches, etc.)
+
+For folders with many short clips, define them as clip shows:
+
+```json
+{
+  "station_conf": {
+    "content_dir": "catalog/music",
+    "clip_shows": ["music_videos", "comedy_shorts"]
+  }
+}
+```
+*This is a partial config snippet showing only the clip_shows property.*
+
+Then use them in your schedule:
+
+```json
+"14": {"tags": "music_videos"}
+```
+*This is a snippet showing a single time slot.*
+
+The scheduler will fill the hour with random clips from that folder, inserting commercials between them.
+
+**Custom Duration:**
+```json
+"clip_shows": [
+  {"tags": "music_videos", "duration": 30},
+  {"tags": "comedy_shorts", "duration": 60}
+]
+```
+*This is a snippet showing the clip_shows property.*
+
+### Sign-Off Event
+
+Play a special video (like a national anthem) then go off-air:
+
+```json
+{
+  "sign_off_video": "runtime/signoff.mp4",
+  "off_air_video": "runtime/off_air_pattern.mp4",
+
+  "monday": {
+    "3": {"event": "signoff"}
+  }
+}
+```
+*This is a partial config snippet. In a complete config, all 7 days would be defined.*
+
+At 3:00 AM, plays `signoff.mp4`, then loops `off_air_pattern.mp4` for the rest of the hour.
+
+### Special Bumps for Specific Shows
+
+Add custom bumps for branded programming blocks:
+
+```json
+"20": {
+  "tags": "adult_swim",
+  "start_bump": "caps/as_start.mp4",
+  "end_bump": "caps/as_end.mp4"
+}
+```
+*This is a snippet showing a single time slot.*
+
+**Important:** Place these bumps in a separate folder (not your regular `bump_dir`) so they don't play during other shows.
+
+## Testing Your Configuration
+
+### 1. Check Your JSON is Valid
+
+Before running FieldStation42, make sure your JSON is valid:
+
+**Online validators:**
+- https://jsonlint.com/
+- Copy/paste your config file to check for errors
+
+**Common error messages:**
+- "Expected comma" → You're missing a comma between items
+- "Unexpected token" → Usually a trailing comma or missing quote
+- "Duplicate key" → You have the same hour listed twice (e.g., two `"18"` entries)
+
+### 2. File Checklist
+
+Before starting your station:
+- [ ] Config file is in `confs/` directory
+- [ ] Config file ends with `.json`
+- [ ] Your `content_dir` folder exists and has video files
+- [ ] Video files are in subfolders (the subfolder names become your tags)
+- [ ] If not commercial-free: `commercial_dir` folder exists with videos
+- [ ] `bump_dir` folder exists with videos
+
+### 3. Folder Structure Example
+
+```
+FieldStation42/
+├── confs/
+│   └── mychannel.json          ← your config file
+└── catalog/
+    └── my_videos/              ← your content_dir
+        ├── sitcoms/            ← tag: "sitcoms"
+        │   ├── show1_ep1.mp4
+        │   └── show1_ep2.mp4
+        ├── movies/             ← tag: "movies"
+        │   ├── movie1.mp4
+        │   └── movie2.mp4
+        ├── commercial/         ← commercials
+        │   ├── ad1.mp4
+        │   └── ad2.mp4
+        └── bump/               ← station promos
+            ├── promo1.mp4
+            └── promo2.mp4
 ```
 
----
+## Troubleshooting
 
-- [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
-- [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
+### "Failed to load station configuration"
+- Your JSON has a syntax error
+- Copy/paste into https://jsonlint.com/ to find the problem
+- Common causes: trailing comma, missing quote, comment in file
+
+### "Content directory not found"
+- Check your `content_dir` path is correct
+- Paths use forward slashes `/` even on Windows
+- Path is relative to FieldStation42 root folder
+
+### "No videos scheduled"
+- Make sure your tag names match your subfolder names exactly (case-sensitive)
+- Check that hour numbers are strings: `"7"` not `7`
+- Verify your day names are lowercase: `"monday"` not `"Monday"`
+
+### Station shows nothing but off-air pattern
+- Check that you have scheduled hours for the current time
+- Remember: hour `"0"` = midnight, `"13"` = 1 PM, `"20"` = 8 PM
+- Hours not in your schedule = off-air
+
+## Next Steps
+
+Once you have a basic channel working, explore advanced features:
+
+### Advanced Features (see STATION_CONFIG_README.md)
+
+The complete technical reference includes documentation for:
+
+- **Sequences** - Play episodes in order with start/end points
+- **Marathons** - Probabilistic multi-episode blocks
+- **Slot Overrides** - Reusable configuration sets for special programming blocks
+- **Auto-generated Bumps** - Dynamic station promos with customizable themes
+- **Day Templates** - Advanced schedule reuse and management
+- **Other Network Types** - Web channels, program guides, streaming, and loop modes
+- **Logo/OSD Properties** - On-screen display and branding
+- **Video Effects** - Scrambling and custom filters
+
+### External Documentation
+
+- **Playing shows in order?** [Playing Series in Sequence](https://github.com/shane-mason/FieldStation42/wiki/Playing-Series-in-Sequence) wiki guide
+- **Recipe ideas?** [Channel Recipe Guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes) for creative configurations
+- **Auto-bump customization?** [Autobump README](https://github.com/shane-mason/FieldStation42/blob/main/fs42/fs42_server/static/bump/README.md) for themes and CSS
+- **Schedule mechanics?** [Advanced Scheduling Options](https://github.com/shane-mason/FieldStation42/wiki/Advanced-Scheduling-Options) for detailed timing control
+
+## Example Configurations
+
+FieldStation42 includes several example configs in `confs/examples/`:
+
+- **`indie42.json`** - Basic traditional network
+- **`movie_channel.json`** - Movie-focused channel
+- **`loop_channel.json`** - Simple looping channel
+- **`guide.json`** - Program guide setup
+
+Copy one of these to `confs/` and customize it for your needs!
