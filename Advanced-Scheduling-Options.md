@@ -1,6 +1,6 @@
 # Advanced Station Configuration Guide
 
-This guide builds on the [Station Configuration Guide](USER_CONFIG_V2.md) and covers advanced scheduling features for power users. If you haven't read the basic guide yet, start there first.
+This guide builds on the [Station Configuration Guide](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations) and covers advanced scheduling features for power users. If you haven't read the basic guide yet, start there first.
 
 **What you'll learn here:**
 - Playing shows in sequential order (sequences)
