@@ -110,7 +110,7 @@ These short clips make your channel feel like real TV! They're primarily used by
 
 **Best practices:**
 - Length: 2-60 seconds (shorter is better)
-- Variety: Add 10-20 different bumps minimum
+- Variety: Add 5 to 10 different bumps minimum
 - Content: Station IDs, "coming up next" messages, interstitials
 
 ### Commercials
