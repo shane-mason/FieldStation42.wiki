@@ -565,6 +565,5 @@ Now that your content is organized, you're ready to:
 - [3: Configure stations](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations)
 - [4: Generate schedules](https://github.com/shane-mason/FieldStation42/wiki/4:-Generate-Schedules)
 - [5: Watch TV](https://github.com/shane-mason/FieldStation42/wiki/5:-Watch-TV)
-   ```
 
 Good luck building your station! 📺
