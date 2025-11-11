@@ -27,8 +27,8 @@ The `confs/main_config.json` file is optional. If it doesn't exist, FieldStation
 |----------|------|---------|-------------|
 | `server_host` | string | `"0.0.0.0"` | Host address for the web server |
 | `server_port` | integer | `4242` | Port for the web server |
-| `channel_socket` | string | `"runtime/channel.socket"` | Unix socket for channel control |
-| `status_socket` | string | `"runtime/play_status.socket"` | Unix socket for status updates |
+| `channel_socket` | string | `"runtime/channel.socket"` | File based socket for channel control |
+| `status_socket` | string | `"runtime/play_status.socket"` | File based socket for status updates |
 | `time_format` | string | `"%H:%M"` | Format for displaying times (strftime format) |
 | `date_time_format` | string | `"%Y-%m-%dT%H:%M:%S"` | Format for date/time values (strftime format) |
 | `start_mpv` | boolean | `true` | Whether to start mpv player automatically |
