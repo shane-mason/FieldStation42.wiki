@@ -22,7 +22,7 @@ FieldStation42 runs on any modern Linux distribution, including Raspberry Pi OS 
   ```
 
 > **Note for Raspberry Pi users:**
-> Testing with the newest Pi OS (Trixie) is in progress, so for a seamless process, use might consider using Bookworm. A fresh install is recommended. 
+> Testing with the newest Pi OS (Trixie) is in progress, so for a seamless process, consider using the previous version (Bookworm). A fresh install is recommended. 
 
 **Known issue on Trixie**: If you can hear sound but not see video, or the video appears frozen, put the following lines into `~/.config/mpv/mpv.conf` (you may need to create it):
 ```
