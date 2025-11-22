@@ -54,6 +54,8 @@ sleep 30
 DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
 ```
 
+----
+
 Logos can now change automatically based on:
 
 - the **tag** of the scheduled content (e.g. `gameshow`, `awardshow`)
