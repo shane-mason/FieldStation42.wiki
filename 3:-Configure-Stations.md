@@ -486,7 +486,7 @@ FieldStation42/
 
 Once you have a basic channel working, explore advanced features:
 
-### Advanced Features (see [Station Configuration README](https://github.com/shane-mason/FieldStation42/blob/main/docs/STATION_CONFIG_README.md#video-effects))
+### Advanced Features (see [Station Configuration README](https://github.com/shane-mason/FieldStation42/blob/main/docs/STATION_CONFIG_README.md))
 
 The complete technical reference includes documentation for:
 
