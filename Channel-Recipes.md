@@ -145,6 +145,7 @@ Override any of these in your config:
   "images": [],
   "network_font_family": "Arial",
   "network_font_size": 12,
+  "network_width_divisor: 6,
   "schedule_font_family": "Arial",
   "schedule_font_size": 12,
   "schedule_highlight_fg": "yellow",
