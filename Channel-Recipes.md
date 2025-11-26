@@ -125,6 +125,9 @@ cp confs/examples/guide.json confs/
 }
 ```
 
+- If `sound_to_play` is a directory, it will search the directory for mp3 files and make a random playlist and loop forever
+- If `sound_to_play` is a list of files, it will play them in random order and loop forever
+
 ### Guide Channel Appearance Options
 
 Override any of these in your config:
@@ -155,6 +158,10 @@ Override any of these in your config:
   "footer_messages": ["You are watching FieldStation42", "Now with cable mode."],
   "footer_height": 50,
   "schedule_row_count": 3,
+  "top_section_ratio": 0.5,
+  "target_row_height": 60,
+  "min_row_height": 45,
+  "max_row_height": 75
   "normalize_title": true
 }
 ```
