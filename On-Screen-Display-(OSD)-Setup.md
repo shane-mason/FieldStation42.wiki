@@ -40,20 +40,13 @@ The OSD is highly configurable—location, font, color, and layout can all be cu
 
 ## 🚦 Startup Configuration
 
-To launch the OSD on boot, add this line to `hot_start.sh` (see the [Autostart guide](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)):
+To launch the OSD on boot, see the [Autostart guide](https://github.com/shane-mason/FieldStation42/wiki/Autostart-On-System-Login) to start it as a service. 
+
+For testing, you can use the following command to start the OSD server.
 
 ```sh
 DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
 ```
-
-> **Tip:** If it works from the command line but not from `hot_start.sh`, add a short sleep before starting:
-
-```sh
-# Start the field player, then wait
-sleep 30
-DISPLAY=:0 python3 fs42/osd/main.py 1>/dev/null 2>/dev/null & disown
-```
-
 ----
 
 ## Advanced Configurations
