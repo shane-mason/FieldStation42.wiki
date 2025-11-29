@@ -2,11 +2,98 @@ xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
 xterm -bg blue -fg white -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0; bash" &
 sleep 30
 
-# 🚀 Autostart FieldStation42 on Raspberry Pi
+# 🚀 Autostart FieldStation42
 
-There are several ways to auto-start programs on the Raspberry Pi. This guide covers the most user-friendly method: using the desktop environment's autostart folder.
+Once you have your install stable, you might want to set it up to start every time the system starts. There are several ways to auto-start programs on the Raspberry Pi (or any Linux distribution). This guide covers 2 approaches:
+
+The recommended approach: using Linux built-in systemd to start the player on login. This approach allows you to easily start, stop and restart the system. 
+The older way: using the desktop environment's autostart folder. This is a simple approach, but there are no easy way to stop or restart the system.
 
 ---
+# FieldStation42 systemd Services
+
+FieldStation42 can run as systemd user services, which means:
+- Automatically starts on login
+- Runs in background (no terminal windows)
+- Automatic restart on failure
+- Centralized logging via systemd journal
+- Easy management with systemctl commands
+
+## Installation
+
+**Important:** Only install systemd services after you have FieldStation42 configured and running stably. This is not part of the initial installation.
+
+When ready, run:
+
+```bash
+bash install/install_services.sh
+```
+
+The installer will prompt you to select which services to enable:
+- **Field Player** (fs42) - Core service, enabled by default
+- **Cable Box** (fs42-cable-box) - Optional, for cable box interface
+- **Remote Controller** (fs42-remote-controller) - Optional
+- **OSD** (fs42-osd) - Optional, on-screen display overlay
+
+Services are enabled but not started immediately. They will start automatically on next login, or you can start them manually.
+
+## Managing Services
+
+### Field Player (main service)
+
+The field player is the core service that manages content playback. You'll restart this most often:
+
+```bash
+# Start
+systemctl --user start fs42
+
+# Stop
+systemctl --user stop fs42
+
+# Restart (most common)
+systemctl --user restart fs42
+
+# Check status
+systemctl --user status fs42
+
+# View logs
+journalctl --user -u fs42 -f
+```
+
+### All Services
+
+```bash
+# Start all
+systemctl --user start fs42-*
+
+# Stop all
+systemctl --user stop fs42-*
+
+# Restart all
+systemctl --user restart fs42-*
+
+# Check status of all
+systemctl --user status fs42-*
+
+# View all logs
+journalctl --user -u fs42-* -f
+```
+
+### Individual Services
+
+- `fs42` - Field Player (main content playback)
+- `fs42-cable-box` - Cable Box interface
+- `fs42-remote-controller` - Remote Controller
+- `fs42-osd` - On-Screen Display (waits 30s before starting)
+
+## Uninstall
+
+```bash
+bash install/uninstall_services.sh
+```
+---
+
+# The Other Way
 
 ## 1. Create an Autostart Entry
 
