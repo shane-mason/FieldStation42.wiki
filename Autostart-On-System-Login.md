@@ -15,12 +15,12 @@ FieldStation42 can run as systemd user services, which means:
 - Centralized logging via systemd journal
 - Easy management with systemctl commands
 
+**Note to existing users:** if you are currently using the old way and want to move to the new way, just remove the desktop entry you created:
+
 ### Installation
 
 **Important:** Only install systemd services after you have FieldStation42 configured and running stably. This is not part of the initial installation.
 
-
-**Note to existing users:** if you are currently using the old way and want to move to the new way, just remove the desktop entry you created:
 ```
 sudo rm /etc/xdg/autostart/fieldstation42.desktop
 ```
