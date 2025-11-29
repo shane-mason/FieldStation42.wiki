@@ -19,6 +19,13 @@ FieldStation42 can run as systemd user services, which means:
 
 **Important:** Only install systemd services after you have FieldStation42 configured and running stably. This is not part of the initial installation.
 
+
+**Note to existing users:** if you are currently using the old way and want to move to the new way, just remove the desktop entry you created:
+```
+sudo rm /etc/xdg/autostart/fieldstation42.desktop
+```
+and follow the install instructions below.
+
 When ready, run:
 
 ```bash
@@ -88,6 +95,7 @@ journalctl --user -u fs42-* -f
 bash install/uninstall_services.sh
 ```
 ---
+
 
 ## The Other Way
 
