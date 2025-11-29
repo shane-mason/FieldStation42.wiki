@@ -3,7 +3,7 @@
 Once you have your install stable, you might want to set it up to start every time the system starts. There are several ways to auto-start programs on the Raspberry Pi (or any Linux distribution). This guide covers 2 approaches:
 
 * The recommended approach: using Linux built-in systemd to start the player on login. This approach allows you to easily start, stop and restart the system. 
-* The older way: using the desktop environment's autostart folder. This is a simple approach, but there are no easy way to stop or restart the system.
+* The older way: using the desktop environment's autostart folder. This is a simple approach, but there are no easy ways to stop or restart the system.
 
 ---
 ## FieldStation42 systemd Services
