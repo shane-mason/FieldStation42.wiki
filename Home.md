@@ -27,7 +27,7 @@ FieldStation42 is in early development (alpha), so setup takes a few steps and a
 - [🍳 Channel Recipes](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes)
 - [💻 Command Line Guide](https://github.com/shane-mason/FieldStation42/wiki/Command-Line-Guide)
 - [🖥️ API & Web GUI](https://github.com/shane-mason/FieldStation42/wiki/Web-Console-and-API)
-- [🔄 Autostart on Raspberry Pi](https://github.com/shane-mason/FieldStation42/wiki/Autostart-on-Rasberry-Pi)
+- [🔄 Autostart on System Login](https://github.com/shane-mason/FieldStation42/wiki/Autostart-On-System-Login)
 - [🖥️ On Screen Display (OSD)](https://github.com/shane-mason/FieldStation42/wiki/On-Screen-Display-(OSD)-Setup)
 - [🔀 Connecting A Remote Control](https://github.com/shane-mason/FieldStation42/wiki/Connecting-Remote-Controls)
 
