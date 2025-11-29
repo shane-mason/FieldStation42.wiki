@@ -1,7 +1,3 @@
-xterm -bg black -fg green -hold -e "python3 field_player.py; bash" &
-xterm -bg blue -fg white -hold -e "uvicorn fs42.remote.server:app --host 0.0.0.0; bash" &
-sleep 30
-
 # 🚀 Autostart FieldStation42
 
 Once you have your install stable, you might want to set it up to start every time the system starts. There are several ways to auto-start programs on the Raspberry Pi (or any Linux distribution). This guide covers 2 approaches:
