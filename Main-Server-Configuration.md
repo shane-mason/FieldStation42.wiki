@@ -66,7 +66,7 @@ AM/PM 12 hour Format:
 ```
 24 Hour Format:
 ```json
-"%H:%M"
+"time_format" : "%H:%M",
 ```
 ## Custom Title Patterns
 
