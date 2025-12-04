@@ -58,6 +58,16 @@ Day parts define time periods used for scheduling purposes. Each day part has a 
 
 When `end_hour` is less than `start_hour`, the period wraps around midnight. For example, `late` runs from 11 PM to 2 AM.
 
+## Time Formats:
+
+AM/PM 12 hour Format:
+```json
+"time_format" : "%I:%M %p",
+```
+24 Hour Format:
+```json
+"%H:%M"
+```
 ## Custom Title Patterns
 
 When `normalize_titles` is enabled, FieldStation42 automatically parses video filenames to extract clean, display-ready titles. You can add custom regex patterns to handle special naming conventions in your media library.
