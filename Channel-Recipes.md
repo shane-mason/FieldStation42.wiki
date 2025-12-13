@@ -315,3 +315,5 @@ Add it to `confs/main_config.json`:
 Without TMDB, you'll need to create NFO files manually.
 
 For testing, you can access at `http://localhost:4242/static/ppv/ppv.html?channel=42`
+
+See the [PPV README](https://github.com/shane-mason/FieldStation42/tree/main/fs42/fs42_server/static/ppv) for more details.
