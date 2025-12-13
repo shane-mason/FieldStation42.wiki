@@ -2,6 +2,16 @@
 
 FieldStation42 is powerful and flexible, but that can make configuration a bit complex. This guide provides easy-to-follow "recipes" for common channel behaviors—just copy, tweak, and go!
 
+- [Recipe 1: Traditional Network Television](#-recipe-1-traditional-network-television)
+- [Recipe 2: Movie Channel / Public Broadcasting](#-recipe-2-movie-channel--public-broadcasting)
+- [Recipe 3: No Breaks](#-recipe-3-no-breaks)
+- [Recipe 4: Looping Channels](#-recipe-4-looping-channels)
+- [Recipe 5: The Guide Channel](#-recipe-5-the-guide-channel)
+- [Recipe 6: Streaming Channels (IPTV)](#recipe-6-streaming-channels-iptv)
+- [Recipe 7: Web Channel](#-recipe-7-web-channel)
+- [Recipe 7: WeatherStar Channel](#-recipe-7-weatherstar-channel)
+- [Recipe 8: Pay-Per-View (PPV)](#-recipe-8-pay-per-view-ppv)
+
 ---
 
 ## 📺 Recipe 1: Traditional Network Television
