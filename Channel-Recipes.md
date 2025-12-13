@@ -274,3 +274,44 @@ Configure the channel to use a `network_type` of `web` and set the `web_url` par
     "web_url": "http://<IP_ADDRESS>:9090/<LONG_URL_PARAMS>&kiosk=true&settings-mediaPlaying-boolean=true"
 }}
 ```
+
+## Pay-Per-View (PPV)
+
+Video-on-demand interface for FieldStation42. Browse movies with page up/down keys, hit ENTER to play. Shows a slideshow with posters, titles, and descriptions.
+
+Metadata handling: checks for local NFO files first, falls back to TMDB API if missing. You can manually curate some content and automate the rest. Optimized for CRT displays.
+
+### Setup
+
+Create a station config file like `confs/ppv_movies.json`:
+
+```json
+{
+  "station_conf": {
+    "network_name": "Movie Library",
+    "channel_number": 42,
+    "network_type": "web",
+    "content_dir": "catalog/ppv",
+    "web_url": "/static/ppv/ppv.html"
+  }
+}
+```
+
+Drop your movie files directly in `catalog/ppv/` (or whatever `content_dir` you used). Supported: `.mp4`, `.avi`, `.mkv`, `.mov`, `.wmv`, `.flv`, `.webm`, `.m4v`
+
+For better TMDB matching, put the year in the filename: `The Matrix (1999).mp4`
+
+### TMDB Setup (optional)
+
+Get a free API key at https://www.themoviedb.org/signup (Settings → API → Request an API Key)
+
+Add it to `confs/main_config.json`:
+```json
+{
+  "tmdb_api_key": "your_api_key_here"
+}
+```
+
+Without TMDB, you'll need to create NFO files manually.
+
+For testing, you can access at `http://localhost:4242/static/ppv/ppv.html?channel=42`
