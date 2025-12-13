@@ -274,8 +274,8 @@ Configure the channel to use a `network_type` of `web` and set the `web_url` par
     "web_url": "http://<IP_ADDRESS>:9090/<LONG_URL_PARAMS>&kiosk=true&settings-mediaPlaying-boolean=true"
 }}
 ```
-
-## Pay-Per-View (PPV)
+---
+## 📺 Pay-Per-View (PPV)
 
 Video-on-demand interface for FieldStation42. Browse movies with page up/down keys, hit ENTER to play. Shows a slideshow with posters, titles, and descriptions.
 
