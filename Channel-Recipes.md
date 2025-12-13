@@ -275,7 +275,7 @@ Configure the channel to use a `network_type` of `web` and set the `web_url` par
 }}
 ```
 ---
-## 📺 Pay-Per-View (PPV)
+## 📺 Recipe 8: Pay-Per-View (PPV)
 
 Video-on-demand interface for FieldStation42. Browse movies with page up/down keys, hit ENTER to play. Shows a slideshow with posters, titles, and descriptions.
 
