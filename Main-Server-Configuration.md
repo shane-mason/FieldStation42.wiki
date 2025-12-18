@@ -35,6 +35,8 @@ The `confs/main_config.json` file is optional. If it doesn't exist, FieldStation
 | `db_path` | string | `"runtime/fs42_fluid.db"` | Path to the SQLite database |
 | `normalize_titles` | boolean | `false` | Enable automatic title normalization from filenames |
 | `title_patterns` | array | `[]` | Custom regex patterns for title parsing (see below) |
+| `"recall_last_channel" | boolean | true | Start on the last channel? |
+| `tmdb_api_key` | string | `0X9DSHU1` | The movie database API key for PPV |
 
 ## Day Parts
 
