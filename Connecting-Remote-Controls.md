@@ -127,6 +127,18 @@ FS42_PORT = '8080'
 - **FieldStation42** server running
 - **Flirc USB** (recommended) or keyboard access
 
+## Callback Scripts on Button Press
+If you want to execute callback scripts when a button is pressed, you can create a JSON file at `runtime/remote_callback_map.json` and specify scripts or applications to run if the mapped button is pressed. 
+
+```json
+{
+    "up" : "echo Up pressed",
+    "power_stop" : "path/to/power_pressed.sh"
+}
+```
+
+In the example above, when the up button is pressed, it will call the shell built-in `echo` to print out "Up Pressed" to stdout. When the power button is pressed, it will call a custom script. You should be able to use almost any valid shell command here, including invoking python scripts.
+
 ## 🐛 Troubleshooting
 
 ### "Permission denied" Error
@@ -160,6 +172,7 @@ sudo python3 remote_controller.py
 ---
 
 **Happy channel surfing! 📺✨**
+
 
 # 📡 Using channel.socket to change channels
 
