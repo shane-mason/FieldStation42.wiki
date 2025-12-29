@@ -308,7 +308,7 @@ Create a station config file like `confs/ppv_movies.json`:
     "channel_number": 42,
     "network_type": "web",
     "content_dir": "catalog/ppv",
-    "web_url": "/static/ppv/ppv.html"
+    "web_url": "http://<IP_ADRESS_OR_HOST>:9443/static/ppv/ppv.html"
   }
 }
 ```
