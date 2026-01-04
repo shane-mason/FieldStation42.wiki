@@ -9,8 +9,9 @@ FieldStation42 is powerful and flexible, but that can make configuration a bit c
 - [Recipe 5: The Guide Channel](#️-recipe-5-the-guide-channel)
 - [Recipe 6: Streaming Channels (IPTV)](#recipe-6-streaming-channels-iptv)
 - [Recipe 7: Web Channel](#-recipe-7-web-channel)
-- [Recipe 8: WeatherStar Channel](#️-recipe-8-weatherstar-channel)
-- [Recipe 9: Pay-Per-View (PPV)](#-recipe-9-pay-per-view-ppv)
+- [Recipe 8: Radio Channel](#-recipe-8-radio-music-channel-audio-with-now-playing-overlay)
+- [Recipe 8: WeatherStar Channel](#️-recipe-9-weatherstar-channel)
+- [Recipe 9: Pay-Per-View (PPV)](#-recipe-10-pay-per-view-ppv)
 
 ---
 
