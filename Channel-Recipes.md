@@ -54,8 +54,8 @@ FieldStation42 is powerful and flexible, but that can make configuration a bit c
   "commercial_free": true
 }
 ```
-- `schedule_increment: 5` = breaks < 5 min
-- `break_strategy: end` = all breaks at end
+- `schedule_increment: 5` = shows start at 5 minute increments
+- `break_strategy: end` = all breaks at end (between shows, not during)
 - `commercial_free: true` = only bumps
 
 ---
