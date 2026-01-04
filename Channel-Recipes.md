@@ -249,8 +249,29 @@ Note: Some Linux distributions may require additional dependencies. The followin
 ```
 sudo apt-get install libxcb-cursor0
 ```
+## 📻 Recipe 8: Radio Music Channel (Audio with Now Playing Overlay)
+Create a radio station that displays track information during playback, similar to digital radio displays. 
 
-## 🌤️ Recipe 8: WeatherStar Channel
+Features:
+* Displays "Now Playing" overlay in lower left corner showing Title, Artist, and Album
+* Album art automatically shown by MPV player
+* Overlay automatically scales for different screen resolutions (CRT to 4K) 
+
+Configuration is just a standard network that has `media_filter` set to audio so that it only looks for audio files.
+
+{
+  "name": "Music42",
+  "network_type": "standard",
+  "media_filter": "audio",
+  "content_dir": "catalog/music42/",
+  "commercial_dir": "commercials",
+  "bump_dir": "bumps"
+  ...
+}
+
+Otherwise, it works exactly like a standard station with commercials and bumps (station identifications) and tags to schedule time slots. If you want to mix audio and video, set `media_filter` to `mixed`. The overlay extracts metadata from ID3 tags and displays it with a semi-transparent gradient background. For tracks without metadata, the filename is used as the title.
+
+## 🌤️ Recipe 9: WeatherStar Channel
 To implement the weather channel, we will use `"network_type": "web"` configuration where we point the `web_url` to point to a WeatherStar installation. For this example, we will use [WeatherStar 4000+](https://github.com/netbymatt/ws4kp), but the [international version](https://github.com/mwood77/ws4kp-international) will work as well. 
 
 ### Install WeatherStar Docker
@@ -291,7 +312,7 @@ Configure the channel to use a `network_type` of `web` and set the `web_url` par
 }}
 ```
 ---
-## 📺 Recipe 9: Pay-Per-View (PPV)
+## 💳 Recipe 10: Pay-Per-View (PPV)
 
 Video-on-demand interface for FieldStation42. Browse movies with page up/down keys, hit ENTER to play. Shows a slideshow with posters, titles, and descriptions.
 
