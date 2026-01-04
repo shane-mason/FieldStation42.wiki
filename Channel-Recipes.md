@@ -100,10 +100,7 @@ cp confs/examples/loop.json confs/
     "network_name": "MyLoop",
     "network_type": "loop",
     "channel_number": 2,
-    "runtime_dir": "runtime/loop",
-    "content_dir": "catalog/loop",
-    "catalog_path": "catalog/loop.bin",
-    "schedule_path": "runtime/loop_schedule.bin"
+    "content_dir": "catalog/loop"
   }
 }
 ```
@@ -127,7 +124,6 @@ cp confs/examples/guide.json confs/
     "network_name": "Guide",
     "network_type": "guide",
     "channel_number": 3,
-    "runtime_dir": "runtime/guide",
     "play_sound": true,
     "sound_to_play": "runtime/path/file.mp3",
     "scroll_speed": 1.0
@@ -190,7 +186,6 @@ Override any of these in your config:
     "network_name": "Guide",
     "network_type": "guide",
     "channel_number": 3,
-    "runtime_dir": "runtime/guide",
     "content_dir": "catalog/indie42_catalog/commercial/December",
     "messages": ["FieldStation42\nCable Entertainment", "Cheers!\nFrom us to you!", "FieldStation42 Guide\nOn cable mode."],
     "images": ["runtime/guide/image0.png", "runtime/guide/image1.png", "runtime/guide/image2.png"]
@@ -207,10 +202,6 @@ This is a channel type that will let you play live video streams and web streams
     "network_name" : "Streamy",
     "network_type" : "streaming",
     "channel_number": 10,
-    "runtime_dir" : "runtime/steamy",
-    "content_dir" : "catalog/streamy_content",
-    "catalog_path": "catalog/streamy.bin",
-    "schedule_path": "runtime/streamy_schedule.bin",
     "network_long_name": "My Streamy Channel",
     "streams": [
         {"url": "https://content.jwplatform.com/manifests/vM7nH0Kl.m3u8", "duration": 30, "title": "Tears of Steel"},
@@ -258,9 +249,9 @@ Features:
 * Overlay automatically scales for different screen resolutions (CRT to 4K) 
 
 Configuration is just a standard network that has `media_filter` set to audio so that it only looks for audio files.
-
+```json
 {
-  "name": "Music42",
+  "network_name": "Music42",
   "network_type": "standard",
   "media_filter": "audio",
   "content_dir": "catalog/music42/",
@@ -268,7 +259,7 @@ Configuration is just a standard network that has `media_filter` set to audio so
   "bump_dir": "bumps"
   ...
 }
-
+```
 Otherwise, it works exactly like a standard station with commercials and bumps (station identifications) and tags to schedule time slots. If you want to mix audio and video, set `media_filter` to `mixed`. The overlay extracts metadata from ID3 tags and displays it with a semi-transparent gradient background. For tracks without metadata, the filename is used as the title.
 
 ## 🌤️ Recipe 9: WeatherStar Channel
@@ -293,7 +284,7 @@ Note on ports: the default is `8080:8080`, but since 8080 is often already taken
 
 ### Configuring the URL
 After deploying, visit the site in your web browser. Select all the options you want in your display in the check boxes and configuration. Then select `Copy Permalink` which will give you something like this:
-```
+```json
 http://<IP_ADDRESS_HERE>:9090/index.html?hazards-checkbox=true&current-weather-checkbox=true&latest-observations-checkbox=true&hourly-checkbox=true&hourly-graph-checkbox=true&travel-checkbox=true&regional-forecast-checkbox=true&local-forecast-checkbox=true&extended-forecast-checkbox=true&almanac-checkbox=true&spc-outlook-checkbox=true&radar-checkbox=true&settings-wide-checkbox=false&settings-kiosk-checkbox=false&settings-stickyKiosk-checkbox=false&settings-scanLines-checkbox=false&settings-customFeedEnable-checkbox=false&settings-speed-select=1.00&settings-scanLineMode-select=auto&settings-units-select=us&settings-mediaVolume-select=0.75&txtLocation=Seattle+WA+USA&settings-customFeed-string=&share-link-url=&latLonQuery=Seattle%2C+WA%2C+USA&latLon=%7B%22lat%22%3A47.6032%2C%22lon%22%3A-122.3302%7D
 ```
 To make the URL open in kiosk mode and to make it start autoplaying music, you will need to add the following to the end of the URL:
