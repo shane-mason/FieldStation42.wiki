@@ -9,6 +9,8 @@ This guide builds on the [Station Configuration Guide](https://github.com/shane-
 - Per-slot customization (bumps, commercials, effects)
 - Fine-tuning schedule timing
 
+NOTE: While this is an extensive document, it's still doesn't cover all the configuration options available. For a more detailed view, please see [STATION_CONFIG_README.md](https://github.com/shane-mason/FieldStation42/blob/main/docs/STATION_CONFIG_README.md)
+
 ---
 
 ## Table of Contents
