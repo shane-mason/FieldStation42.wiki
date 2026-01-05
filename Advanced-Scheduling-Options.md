@@ -393,7 +393,7 @@ Add visual effects to specific content (for "premium" or "scrambled" channels):
 ```
 *This is a snippet showing scramble effects on a time slot.*
 
-**Available effects:** `horizontal_line`, `diagonal_lines`, `static_overlay`, `pixel_block`, `color_inversion`, `severe_noise`, `wavy`, `random_block`, `chunky_scramble`
+**Available effects:** `horizontal_line`, `diagonal_lines`, `static_overlay`, `pixel_block`, `color_inversion`, `severe_noise`, `wavy`, `random_block`, `chunky_scramble` and `spicy`
 
 See [STATION_CONFIG_README.md](https://github.com/shane-mason/FieldStation42/blob/main/docs/STATION_CONFIG_README.md#video-effects) for detailed descriptions of each effect.
 
