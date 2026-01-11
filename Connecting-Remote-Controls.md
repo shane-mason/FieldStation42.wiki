@@ -139,7 +139,7 @@ If you want to execute callback scripts when a button is pressed, you can create
 
 In the example above, when the up button is pressed, it will call the shell built-in `echo` to print out "Up Pressed" to stdout. When the power button is pressed, it will call a custom script. You should be able to use almost any valid shell command here, including invoking python scripts.
 
-### Input Device Selection
+### ⌨️ Input Device Selection
 
 By default, the remote controller automatically finds your Flirc device. If you have multiple input devices or want to use a specific keyboard, you can specify which one to use:
 
