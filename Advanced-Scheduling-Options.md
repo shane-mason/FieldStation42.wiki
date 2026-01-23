@@ -275,6 +275,7 @@ Play **specific bump videos** at the start or end of a time slot:
 - **start_bump**: Plays before the show starts (like a title card)
 - **end_bump**: Plays after the show ends (like an outro)
 - Paths are relative to your `content_dir`
+- If `start_bump` or `end_bump` are directories, a random video from those directory will be selected.
 
 **Important:** Store these bumps in a **separate folder** (like `caps/`) that's not used as a tag, otherwise they might play randomly during other programming.
 
