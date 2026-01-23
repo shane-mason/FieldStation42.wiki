@@ -21,7 +21,7 @@ NOTE: While this is an extensive document, it's still doesn't cover all the conf
 4. [Reusable Configuration Blocks](#reusable-configuration-blocks-slot-overrides)
 5. [Fine-Tuning Schedule Timing](#fine-tuning-schedule-timing)
 6. [Advanced Day Templates](#advanced-day-templates)
-7. [Auto-Bumps](#auto-bumps)
+7. [Auto-Bumps](#automatic-bumps)
 8. [Complete Advanced Example](#complete-advanced-example)
 
 ---
