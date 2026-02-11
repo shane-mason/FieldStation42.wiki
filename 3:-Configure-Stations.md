@@ -383,12 +383,12 @@ Clip shows target 60 minute runtime by default. To set a custom duration, use th
 **Clip Bookends Duration:**
 
 If you want your clip show to start with a show opener or closer,use start_clip and end_clip options. If set, clip shows will start and end with exactly one randomly selected clip from the given tag. Useful for creating intro and outro sequences for clip shows.
-
+```json
 "clip_shows": [
   {"tags": "music_videos", "start_clip": "openers/music", "end_clip": "closers/music"},
   {"tags": "comedy_shorts", "start_clip": "openers/comedy", "end_clip": "closers/comedy"},
 ]
-
+```
 ### Sign-Off Event
 
 Play a special video (like a national anthem) then go off-air:
