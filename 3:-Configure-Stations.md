@@ -372,13 +372,20 @@ Then use them in your schedule:
 The scheduler will fill the hour with random clips from that folder, inserting commercials between them.
 
 **Custom Duration:**
+Clip shows target 60 minute runtime by default. To set a custom duration, use the `duration` property.
 ```json
 "clip_shows": [
   {"tags": "music_videos", "duration": 30},
-  {"tags": "comedy_shorts", "duration": 60}
+  {"tags": "comedy_shorts", "duration": 90}
 ]
 ```
-*This is a snippet showing the clip_shows property.*
+**Clip Bookends Duration:**
+If you want your clip show to start with a show opener or closer,use start_clip and end_clip options. If set, clip shows will start and end with exactly one randomly selected clip from the given tag. Useful for creating intro and outro sequences for clip shows.
+
+"clip_shows": [
+  {"tags": "music_videos", "start_clip": "openers/music", "end_clip": "closers/music"},
+  {"tags": "comedy_shorts", "start_clip": "openers/comedy", "end_clip": "closers/comedy"},
+]
 
 ### Sign-Off Event
 
@@ -394,7 +401,6 @@ Play a special video (like a national anthem) then go off-air:
   }
 }
 ```
-*This is a partial config snippet. In a complete config, all 7 days would be defined.*
 
 At 3:00 AM, plays `signoff.mp4`, then loops `off_air_pattern.mp4` for the rest of the hour.
 
