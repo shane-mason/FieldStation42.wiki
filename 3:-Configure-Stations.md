@@ -380,7 +380,7 @@ Clip shows target 60 minute runtime by default. To set a custom duration, use th
   {"tags": "comedy_shorts", "duration": 90}
 ]
 ```
-**Clip Bookends Duration:**
+**Clip Bookends:**
 
 If you want your clip show to start with a show opener or closer,use start_clip and end_clip options. If set, clip shows will start and end with exactly one randomly selected clip from the given tag. Useful for creating intro and outro sequences for clip shows.
 ```json
