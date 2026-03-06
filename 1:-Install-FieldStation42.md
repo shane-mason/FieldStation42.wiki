@@ -21,8 +21,7 @@ FieldStation42 runs on any modern Linux distribution, including Raspberry Pi OS 
   sudo apt-get install python3-venv
   ```
 
-** Ubuntu Distributions 
-Python's windowing toolkit needs to be installed using apt on some distributions.
+- ** Ubuntu distributions need to install Python's windowing toolkit `tkinter`
 ```bash
 sudo apt install python3-tk
 ```
