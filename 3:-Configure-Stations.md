@@ -333,20 +333,29 @@ Here's a full working example you can copy and customize:
 
 ## Intermediate Features
 
-### Playing Two Shows Per Hour
+### Playing Multiple Shows Per Hour
 
 Split an hour between two different tags:
 
 ```json
 "18": {"tags": ["news", "sitcoms"]}
 ```
-*This is a snippet showing a single time slot.*
-
-This plays:
+Since there are two items in the list, this will segment the hour into 30 minute blocks:
 - **18:00-18:29** → video from `news` folder
 - **18:30-18:59** → video from `sitcoms` folder
 
 If the first show is longer than 30 minutes, the second tag is skipped.
+
+Consider this example:
+```json
+"18": {"tags": ["showA", "showB", "showC"]}
+```
+Since there are three items in the list, this will segment the hour into three 20 minute blocks:
+- **18:00-18:19** → video from `showA` folder
+- **18:20-18:39** → video from `showB` folder
+- **18:40-18:59** → video from `showC` folder
+
+You'll want to make sure that the timings line up with your `schedule_increment` for precision programming.
 
 ### Clip Shows (Music Videos, Sketches, etc.)
 
