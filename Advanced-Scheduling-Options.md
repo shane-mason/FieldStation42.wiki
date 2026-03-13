@@ -796,6 +796,11 @@ Strategy: when to play bumps.
 
 Variations: sets the theme. Can be one of `"modern"`, `"retro"`, `"corporate"` or `"terminal"`
 
+You can test auto-bumps using URLs like the ones below:
+```
+http://localhost:4242/static/bump/bump.html?next_network=PublicDomainTV
+```
+
 ## Complete Advanced Example
 
 Here's a full configuration using many advanced features:
