@@ -239,6 +239,12 @@ catalog/retro_tv/
 
 To change these times, edit `conf/main_config.json` (applies to all channels).
 
+#### Day-of-Week Content
+Content in subfolders named after a day of the week (monday, tuesday, wednesday etc) will only be played on that day.
+
+Note: days are all lowercase
+
+
 ### Special Bump Subfolders: Pre & Post
 
 The bump folder supports two special subfolders for commercial break control:
