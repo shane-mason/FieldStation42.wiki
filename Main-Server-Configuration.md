@@ -33,7 +33,7 @@ The `confs/main_config.json` file is optional. If it doesn't exist, FieldStation
 | `date_time_format` | string | `"%Y-%m-%dT%H:%M:%S"` | Format for date/time values (strftime format) |
 | `start_mpv` | boolean | `true` | Whether to start mpv player automatically |
 | `db_path` | string | `"runtime/fs42_fluid.db"` | Path to the SQLite database |
-| `normalize_titles` | boolean | `false` | Enable automatic title normalization from filenames |
+| `normalize_titles` | boolean | `true` | Enable automatic title normalization from filenames |
 | `title_patterns` | array | `[]` | Custom regex patterns for title parsing (see below) |
 | `recall_last_channel` | boolean | true | Start on the last channel? |
 | `tmdb_api_key` | string | `None` | The movie database API key for PPV |
