@@ -1,5 +1,12 @@
 # 📺 Playing Series in Sequence
 
+
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
 FieldStation42 lets you play series in order, based on the alpha-numeric sorting of video files. Sequences are named, so you can have multiple independent episode progressions for the same show.
 
 ---
