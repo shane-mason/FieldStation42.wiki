@@ -1,5 +1,12 @@
 # Station Configuration Guide
 
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
+
 This guide will help you create your first TV station configuration. If you're new to JSON files, don't worry—we'll walk through everything step by step.
 
 **Note:** This guide focuses on **standard TV networks** (scheduled programming with commercials/bumps). FieldStation42 also supports other network types like web channels, program guides, looping playlists, and external streams. See [the Channel Recipe guide](https://github.com/shane-mason/FieldStation42/wiki/Channel-Recipes) and the [the detailed technical specification](https://github.com/shane-mason/FieldStation42/blob/main/docs/STATION_CONFIG_README.md#video-effects) for complete documentation on all network types.
