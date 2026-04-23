@@ -1,5 +1,12 @@
 # 🖥️ On-Screen Display (OSD) Setup
 
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
+
 FieldStation42 includes an On-Screen Display (OSD) feature to show the channel number and name when you change channels. (Future versions will integrate this with `field_player` startup, but for now, it runs separately.)
 
 ---
