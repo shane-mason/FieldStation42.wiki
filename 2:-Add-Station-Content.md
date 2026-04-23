@@ -1,5 +1,12 @@
 # Adding Content to Your Station
 
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
+
 This guide will help you set up your media library for FieldStation42. Don't worry if you're not familiar with organizing files on a computer—we'll explain everything step by step.
 
 ## Understanding the Catalog Directory
