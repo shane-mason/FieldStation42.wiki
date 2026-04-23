@@ -1,5 +1,12 @@
 # Advanced Station Configuration Guide
 
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
+
 This guide builds on the [Station Configuration Guide](https://github.com/shane-mason/FieldStation42/wiki/3:-Configure-Stations) and covers advanced scheduling features for power users. If you haven't read the basic guide yet, start there first.
 
 **What you'll learn here:**
