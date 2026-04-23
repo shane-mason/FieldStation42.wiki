@@ -1,7 +1,10 @@
 # 🎉 Welcome to the FieldStation42 Wiki!
 
+---
+
 **NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
 
+---
 
 FieldStation42 is a creative, community-driven TV simulator project. Whether you're a tinkerer, a retro TV fan, or just curious, you're in the right place! This wiki will help you get started, explore advanced features, and connect with other users.
 
