@@ -1,3 +1,9 @@
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
 <img width="282" height="370" alt="fs42_thumbsup" src="https://github.com/user-attachments/assets/8fd30b09-d9a2-4c31-a08d-f7b815ae43a2" />
 
 ## Step 0: Prepare Your System
