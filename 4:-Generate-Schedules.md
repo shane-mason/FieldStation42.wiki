@@ -1,6 +1,12 @@
 
 # Catalogs & Schedules
 
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
 FieldStation42 generates and plays schedules just like traditional TV. Before you can build a schedule though, FS42 needs to know what videos are available by building a catalog by by scanning the station's `content_dir` and mapping files to tags in the configuration. Schedules are built from each station's catalog.
 
 ## 1. Build the Catalog
