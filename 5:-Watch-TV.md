@@ -1,3 +1,9 @@
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
 
 # Watching TV with FieldStation42
 
