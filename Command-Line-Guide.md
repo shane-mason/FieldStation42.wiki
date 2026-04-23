@@ -1,3 +1,9 @@
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
 ![fs42_logo](https://github.com/user-attachments/assets/979f6d4b-c7e3-4381-abfe-db2cd98d3de5)
 
 # 🖥️ Command-Line Guide for FieldStation42
