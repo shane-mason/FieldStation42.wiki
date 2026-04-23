@@ -1,3 +1,10 @@
+---
+
+**NOTE:** The wiki documentation is deprecated and quickly becoming out of date. Please visit [fieldstation42.com](https://fieldstation42.com/) for complete documentation.
+
+---
+
+
 # 🍳 Channel Recipes for FieldStation42
 
 FieldStation42 is powerful and flexible, but that can make configuration a bit complex. This guide provides easy-to-follow "recipes" for common channel behaviors—just copy, tweak, and go!
